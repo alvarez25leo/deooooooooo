@@ -1,6 +1,7 @@
 import '@/styles/globals.css';
 import { Metadata, Viewport } from "next";
 import HeroBackground  from "@/components/background/HeroBackground";
+import Header from '@/components/layout/Header';
 import clsx from "clsx";
 
 import { Providers } from "./providers";
@@ -43,8 +44,7 @@ export default function RootLayout({
         <HeroBackground />
         <Providers themeProps={{ attribute: "class", defaultTheme: "light" }}>
           <div className="relative flex flex-col h-screen">
-            <header>
-            </header>
+            <Header />
             <main className="container mx-auto max-w-7xl pt-16 px-6 flex-grow">
               {children}
             </main>

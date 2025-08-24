@@ -1,0 +1,26 @@
+"use client";
+
+import Link from "next/link";
+import CTAButton from "@/features/home/components/CTAButton";
+import VocariaLogo from "@/common/svgs/logo/VocariaLogo";
+import * as React from "react";
+
+interface Props {
+    className?: string;
+    ctaHref?: string;
+}
+
+export default function Header({className, ctaHref = "/"}: Props) {
+  return (
+    <header
+        className={["w-full bg-transparent h-15 md:h-20 mt-10", className || ""].join(" ")}
+    >
+        <div className="mx-auto max-w-6xl px-4 py-4 md:py-6 flex items-center justify-between h-full">
+        <Link href="/" className="h-full w-auto">
+            <VocariaLogo />
+        </Link>
+        <CTAButton href={ctaHref} text="Empieza ahora" className="hidden md:flex" />
+        </div>
+    </header>
+    );
+}

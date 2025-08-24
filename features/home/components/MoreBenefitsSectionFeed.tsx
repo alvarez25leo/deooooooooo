@@ -34,7 +34,7 @@ export default function InstructionsFeed () {
     ];
 
     return (
-        <section className="w-full flex flex-col items-center gap-5 mx-auto max-w-6xl">
+        <section className="w-full flex flex-col items-center gap-5 mx-auto max-w-6xl mb-0 md:mb-10 ">
             {instructions.map((instruction, index) => (
                 <div
                     key={index}

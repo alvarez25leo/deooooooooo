@@ -4,7 +4,7 @@ import MoreBenefitsSectionFeed from "@/features/home/components/MoreBenefitsSect
 export default function MoreBenefitsSection() {
 
     return (
-        <section className="w-full flex flex-col md:flex-row gap-10 md:gap-10 mx-auto max-w-6xl my-30 md:my-40">
+        <section className="w-full flex flex-col  items-center md:items-end md:flex-row gap-10 md:gap-10 mx-auto max-w-6xl mt-0 md:mt-40">
             <div className="flex-1">
                 <MoreBenefitsSectionFeed />
             </div>

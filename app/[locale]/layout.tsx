@@ -1,7 +1,10 @@
 import '@/styles/globals.css';
 import { Metadata, Viewport } from "next";
 import HeroBackground  from "@/components/background/HeroBackground";
+import FooterBackground from "@/components/background/FooterBackground";
+import RegisterSection from '@/features/auth/components/RegisterSection'; 
 import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
 import clsx from "clsx";
 
 import { Providers } from "./providers";
@@ -48,8 +51,12 @@ export default function RootLayout({
             <main className="container mx-auto max-w-6xl mx-auto max-w-7xl pt-10 px-6 flex-grow">
               {children}
             </main>
-            <footer className="w-full flex items-center justify-center py-3">
-
+            <footer className="w-full flex flex-col items-center justify-center relative">
+              <FooterBackground />
+              <div className="container mx-auto max-w-6xl mx-auto max-w-7xl pt-10 px-6 flex-grow relative">
+                <RegisterSection />
+                <Footer />
+              </div>
             </footer>
           </div>
         </Providers>

@@ -58,35 +58,35 @@ export default function HeroBackground({
         <g clipPath="url(#clip0_1_102)">
           <rect width="1920" height="4360" fill={baseFill} />
 
-          <motion.g filter="url(#filter0_f_1_102)" style={boxStyle} {...float(80, 160, 12)}>
+          <motion.g filter="url(#filter0_f_1_102)" style={boxStyle} {...float(80, 160, 3)}>
             <path d="M1963 2339.78C1963 2524.78 1367.85 3016 1183.01 3016C998.17 3016 936 2645.96 936 2460.96C936 2275.96 1173.51 2142 1358.35 2142C1543.19 2142 1963 2154.78 1963 2339.78Z" fill="url(#paint0_linear_1_102)" fillOpacity="0.3"/>
           </motion.g>
 
-          <motion.g filter="url(#filter1_f_1_102)" style={boxStyle} {...float(70, 150, 13)}>
+          <motion.g filter="url(#filter1_f_1_102)" style={boxStyle} {...float(70, 150, 3.5)}>
             <path d="M317.274 1806.28C522.38 1790.06 1119.19 2407.31 1135.4 2612.39C1151.62 2817.47 746.821 2918.88 541.716 2935.1C336.611 2951.32 167.261 2699.55 151.045 2494.47C134.83 2289.39 112.169 1822.5 317.274 1806.28Z" fill="url(#paint1_linear_1_102)" fillOpacity="0.6"/>
           </motion.g>
 
-          <motion.g filter="url(#filter2_f_1_102)" style={boxStyle} {...float(90, 180, 14)}>
+          <motion.g filter="url(#filter2_f_1_102)" style={boxStyle} {...float(90, 180, 4)}>
             <path d="M866.12 3161.02C950.417 2973.34 1778.47 2746.38 1966.13 2830.67C2153.78 2914.95 2048.29 3318.71 1964 3506.39C1879.7 3694.08 1577.53 3721.67 1389.87 3637.39C1202.21 3553.1 781.823 3348.71 866.12 3161.02Z" fill="url(#paint2_linear_1_102)" fillOpacity="0.6"/>
           </motion.g>
 
-          <motion.g filter="url(#filter3_f_1_102)" style={boxStyle} {...float(60, 120, 15)}>
+          <motion.g filter="url(#filter3_f_1_102)" style={boxStyle} {...float(60, 120, 4.5)}>
             <path d="M2256.41 616.427C2151.47 783.229 1335.73 888.209 1168.92 783.263C1002.11 678.317 1155.9 309.381 1260.84 142.58C1365.78 -24.2222 1656.12 -10.1473 1822.93 94.7988C1989.74 199.745 2361.35 449.625 2256.41 616.427Z" fill="url(#paint3_linear_1_102)" fillOpacity="0.4"/>
           </motion.g>
 
-          <motion.g filter="url(#filter4_f_1_102)" style={boxStyle} {...float(75, 140, 12)}>
+          <motion.g filter="url(#filter4_f_1_102)" style={boxStyle} {...float(75, 140, 3)}>
             <path d="M2100.41 1849.43C1995.47 2016.23 1179.73 2121.21 1012.92 2016.26C846.107 1911.32 999.903 1542.38 1104.84 1375.58C1209.78 1208.78 1500.12 1222.85 1666.93 1327.8C1833.74 1432.74 2205.35 1682.62 2100.41 1849.43Z" fill="url(#paint4_linear_1_102)" fillOpacity="0.4"/>
           </motion.g>
 
-          <motion.g filter="url(#filter5_f_1_102)" style={boxStyle} {...float(95, 190, 16)}>
+          <motion.g filter="url(#filter5_f_1_102)" style={boxStyle} {...float(95, 190, 5)}>
             <path d="M1015.41 3945.43C910.471 4112.23 94.727 4217.21 -72.0832 4112.26C-238.893 4007.32 -85.0973 3638.38 19.8436 3471.58C124.784 3304.78 415.116 3318.85 581.926 3423.8C748.737 3528.74 1120.35 3778.62 1015.41 3945.43Z" fill="url(#paint5_linear_1_102)" fillOpacity="0.4"/>
           </motion.g>
 
-          <motion.g filter="url(#filter6_f_1_102)" style={boxStyle} {...float(65, 120, 11)}>
+          <motion.g filter="url(#filter6_f_1_102)" style={boxStyle} {...float(65, 120, 2.5)}>
             <path d="M851 608.782C851 793.783 255.847 1285 71.0088 1285C-113.83 1285 -176 914.96 -176 729.958C-176 544.956 61.5118 411 246.35 411C431.189 411 851 423.78 851 608.782Z" fill="url(#paint6_linear_1_102)" fillOpacity="0.3"/>
           </motion.g>
 
-          <motion.g filter="url(#filter7_f_1_102)" style={boxStyle} {...float(85, 160, 13)}>
+          <motion.g filter="url(#filter7_f_1_102)" style={boxStyle} {...float(85, 160, 3.5)}>
             <path d="M796.274 246.28C1001.38 230.062 1598.19 847.314 1614.4 1052.39C1630.62 1257.47 1225.82 1358.88 1020.72 1375.1C815.61 1391.32 646.261 1139.55 630.045 934.47C613.83 729.394 591.169 262.498 796.274 246.28Z" fill="url(#paint7_linear_1_102)" fillOpacity="0.6"/>
           </motion.g>
         </g>

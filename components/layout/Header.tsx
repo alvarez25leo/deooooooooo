@@ -13,7 +13,7 @@ interface Props {
 export default function Header({className, ctaHref = "/"}: Props) {
   return (
     <header
-        className={["w-full bg-transparent h-15 md:h-20 mt-10", className || ""].join(" ")}
+        className={["w-full bg-transparent h-15 md:h-20 mt-5", className || ""].join(" ")}
     >
         <div className="mx-auto max-w-6xl px-4 py-4 md:py-6 flex items-center justify-between h-full">
         <Link href="/" className="h-full w-auto">

@@ -4,16 +4,16 @@ import ArrowRightIcon from "@/common/icons/arrows/ArrowRightIcon";
 import * as React from "react";
 
 interface CTAButtonProps {
-  href: string;
+  onClick: () => void;
   text: string;
   className?: string;
 }
 
-export default function CTAButton({ href, text, className }: CTAButtonProps) {
+export default function CTAButton({ onClick, text, className }: CTAButtonProps) {
   return (
     <Button
-      as={Link as any}
-      href={href}
+      as="button"
+      onClick={onClick}
       radius="full"
       variant="flat"
       className={`h-11 pl-1 pr-4 gap-2 bg-white text-black shadow-sm ring-1 ring-black/5 ${className || ""}`}

@@ -27,6 +27,7 @@ export default function StepFrequency({ value, onChange, username, origin }: Ste
           nameField="name"
           onChange={(v) => console.log("single ->", v)}
           selectionMode="single"
+          CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
         />
       </div>
     </>

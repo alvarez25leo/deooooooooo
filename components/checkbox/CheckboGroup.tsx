@@ -26,6 +26,7 @@ type Props = {
   label?: string;
   orientation?: "horizontal" | "vertical";
   className?: string;
+  CustomCheckboxVariant?: "primary" | "secondary";
 };
 
 export default function CheckboxGroupComponent({
@@ -37,7 +38,8 @@ export default function CheckboxGroupComponent({
   onChange,
   label,
   orientation = "horizontal",
-  className
+  className,
+  CustomCheckboxVariant,
 }: Props) {
   const toArrayOfStrings = (v: Props["defaultSelected"]): string[] => {
     if (Array.isArray(v)) return v.map(String);
@@ -60,7 +62,7 @@ export default function CheckboxGroupComponent({
   };
 
   return (
-    <div className={["flex w-full flex-col items-center gap-1", className || ""].join(" ")}>
+    <div className={["flex w-full flex-col justify-center items-center gap-1", className || ""].join(" ")}>
       <CheckboxGroup
         className="gap-2 justify-center items-center"
         label={label}
@@ -72,7 +74,7 @@ export default function CheckboxGroupComponent({
           const keyVal = String(item[keyField]);
           const display = String(item[nameField] ?? item[keyField]);
           return (
-            <CustomCheckbox key={keyVal || idx} value={keyVal}>
+            <CustomCheckbox key={keyVal || idx} value={keyVal} variant={CustomCheckboxVariant}>
               {display}
             </CustomCheckbox>
           );

@@ -1,21 +1,25 @@
 import React from "react";
 
-export const CheckIcon = (props: React.SVGProps<SVGSVGElement>) => {
+export interface CheckIconProps {
+  fill?: string;
+}
+
+export const CheckIcon = ({ fill = "currentColor" }: CheckIconProps) => {
   return (
     <svg
-      aria-hidden="true"
-      fill="none"
-      focusable="false"
-      height="1em"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
+      width="24"
+      height="24"
       viewBox="0 0 24 24"
-      width="1em"
-      {...props}
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
     >
-      <polyline points="20 6 9 17 4 12" />
+      <path
+        d="M7 12.9L10.1429 16.5L12.1071 14.25M18 7.5L14.0714 12"
+        stroke={fill}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 };

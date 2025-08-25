@@ -26,6 +26,7 @@ export default function StepCommunication({ value, onChange, username, origin }:
           nameField="name"
           onChange={(v) => console.log("single ->", v)}
           selectionMode="single"
+          CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
         />
       </div>
     </>

@@ -1,5 +1,8 @@
+import { useEffect } from "react";
 import StepperHeader from "./StepperHeader";
-import CheckboxGroupComponent from "../../../../components/checkbox/CheckboGroup";
+import CheckboxGroupComponent from "@/components/checkbox/CheckboGroup";
+import {getTopics} from "@/features/auth/services/topics";
+import { getTopics1 } from "../../services/get-topics";
 
 interface StepInterestsProps {
     value: string;
@@ -9,6 +12,15 @@ interface StepInterestsProps {
 }
 
 export default function StepInterests({ value, onChange, username, origin }: StepInterestsProps) {
+  useEffect(() => {
+    const fetchData = async () => {
+      const topics = await getTopics();
+      // const topics1 = await getTopics1();
+      console.log("topics ->", topics);
+      // console.log("topics1 ->", topics1);
+    };
+    fetchData();
+  }, []);
   return (
     <>
       <StepperHeader
@@ -31,6 +43,7 @@ export default function StepInterests({ value, onChange, username, origin }: Ste
           defaultSelected={["wifi"]}
           onChange={(v) => console.log("multiple ->", v)} // v: string[]
           selectionMode="single"
+          CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
         />
       </div>
     </>

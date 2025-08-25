@@ -1,132 +1,105 @@
 "use client";
 
 import * as React from "react";
-import {Input} from "@heroui/input";
-import {Button} from "@heroui/button";
+import { Button } from "@heroui/button";
+import StepIdentity from "./steppers/StepIdentity";
+import StepInterests from "./steppers/StepInterests";
+import StepCommunication from "./steppers/StepCommunication";
+import StepFrequency from "./steppers/StepFrequency";
+import StepConfirmation from "./steppers/StepConfirmation";
 import ArrowRightIcon from "@/common/icons/arrows/ArrowRightIcon";
+import ArrowLeftIcon from "@/common/icons/arrows/ArrowLeftIcon";
 
-type Country = {
-  emoji: string;    // Ej: "🇵🇪"
-  dialCode: string; // Ej: "+51"
-  iso?: string;     // Ej: "PE"
-};
+export default function FormRegister({ origin }: { origin?: string }) {
+  const [step, setStep] = React.useState(0);
+  const [formData, setFormData] = React.useState({
+    fullName: "",
+    interests: "",
+    communication: "",
+    frequency: "",
+  });
 
-export type IdentityValues = {
-  fullName: string;
-  email: string;
-  phone: string; // sin validación, solo texto
-};
+  function handleChange(field: keyof typeof formData, value: string) {
+    setFormData(f => ({ ...f, [field]: value }));
+  }
 
-type Props = {
-  className?: string;
-  defaultCountry?: Country;
-  initialValues?: Partial<IdentityValues>;
-  loading?: boolean;
-  onSubmit?: (values: IdentityValues) => void | Promise<void>;
-};
+  function renderStep() {
+    switch (step) {
+      case 0:
+        return <StepIdentity value={formData.fullName} onChange={v => handleChange("fullName", v)} origin={origin} />;
+      case 1:
+        return <StepInterests value={formData.interests} onChange={v => handleChange("interests", v)} username={"consuelo"} origin={origin} />;
+      case 2:
+        return <StepCommunication value={formData.communication} onChange={v => handleChange("communication", v)} username={"consuelo"} origin={origin} />;
+      case 3:
+        return <StepFrequency value={formData.frequency} onChange={v => handleChange("frequency", v)} username={"consuelo"} origin={origin} />;
+      case 4:
+        return <StepConfirmation origin={origin} username="consuelo" />;
+      default:
+        return null;
+    }
+  }
 
-export default function StepIdentityFormMock({
-  className,
-  defaultCountry = {emoji: "🇵🇪", dialCode: "+51", iso: "PE"},
-  initialValues,
-  loading,
-  onSubmit
-}: Props) {
-  const [fullName, setFullName] = React.useState(initialValues?.fullName ?? "");
-  const [email, setEmail] = React.useState(initialValues?.email ?? "");
-  const [phone, setPhone] = React.useState(initialValues?.phone ?? "");
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleNext = (e: React.FormEvent) => {
     e.preventDefault();
-    await onSubmit?.({fullName, email, phone});
+    if (step < 4) setStep(s => s + 1);
+  };
+
+  const handlePrev = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (step > 0) setStep(s => s - 1);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    alert("Formulario enviado");
+    setStep(4);
   };
 
   return (
     <form
       onSubmit={handleSubmit}
-      className={[
-        "w-full relative rounded-2xl p-6 md:p-8",
-        "ring-1 ring-white/30",
-        "shadow-2xl shadow-black/40",
-        className || ""
-      ].join(" ")}
+      className="w-full flex flex-col gap-10"
     >
-      <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-white/10 [mask-image:linear-gradient(180deg,white,transparent)]" />
-
-      <header className="mb-15">
-        <h2 className="text-2xl md:text-3xl font-bold text-white">Identificación</h2>
-        <p className="text-base md:text-base text-white">Primero, cuéntanos quién eres</p>
-      </header>
-
-      <div className="space-y-4">
-        <Input
-          label="Nombre Completo"
-          aria-label="Nombre Completo"
-          radius="full"
-          variant="faded"
-          value={fullName}
-          onChange={(e) => setFullName(e.target.value)}
-          autoComplete="name"
-          classNames={{
-            inputWrapper: "bg-white/10 backdrop-blur-md shadow-lg",
-            label: "text-white",
-            input: "text-white",
-          }}
-        />
-
-        <Input
-          type="email"
-          label="Correo electrónico"
-          aria-label="Correo electrónico"
-          radius="full"
-          variant="faded"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          autoComplete="email"
-          classNames={{
-            inputWrapper: "bg-white/10 data-[hover=true]:bg-white/15",
-            label: "text-white",
-            input: "text-white",
-          }}
-        />
-        
-
-        <Input
-          type="tel"
-          inputMode="tel"
-          label="Número de WhatsApp"
-          aria-label="Número de WhatsApp"
-          placeholder="9 876 5432"
-          radius="full"
-          variant="faded"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          startContent={
-            <div className="flex items-center gap-2 pl-1 pr-2">
-              <span className="text-lg leading-none">{defaultCountry.emoji}</span>
-              <span className="text-white/90">{defaultCountry.dialCode}</span>
-            </div>
-          }
-          classNames={{
-            inputWrapper: "bg-white/10 data-[hover=true]:bg-white/15",
-            label: "text-white/80",
-            input: "text-white",
-          }}
-        />
-      </div>
-
-      <div className="mt-10 flex justify-center">
-        <Button
-          type="submit"
-          radius="full"
-          isDisabled={!!loading}
-          className="bg-[#FD88FF] text-white"
-        >
-          <span className="font-medium">Continuar</span>
-          <span className="inline-flex items-center justify-center rounded-full">
-            <ArrowRightIcon />
-          </span>
-        </Button>
+      <div className="w-full">{renderStep()}</div>
+      <div className="flex flex-col sm:flex-row justify-end gap-2 sm:gap-6">
+        {step === 0 && (
+          <Button
+            color="primary"
+            radius="full"
+            className="w-full sm:w-auto"
+            onClick={(e) => handleNext(e)}
+          >
+              <span className="font-medium">Continuar</span>
+              <ArrowRightIcon />
+          </Button>
+        )}
+        {step > 0 && step < 4 && (
+          <>
+            <Button
+              variant={origin === "footer" ? undefined : "flat"}
+              radius="full"
+              color={origin === "footer" ? "secondary" : undefined}
+              onClick={(e) => handlePrev(e)}
+              className={origin === "footer"
+                ? "w-full sm:w-auto ring-1 ring-white/30"
+                : "w-full sm:w-auto bg-white/40 ring-1 ring-white"}
+            >
+              <ArrowLeftIcon />
+              <span >Regresar</span>
+            </Button>
+            <Button
+              color="primary"
+              type={step === 3 ? "submit" : "button"}
+              radius="full"
+              className="w-full sm:w-auto"
+              onClick={step === 3 ? undefined : (e) => handleNext(e)}
+            >
+              <span className="font-medium">Continuar</span>
+              <ArrowRightIcon />
+            </Button>
+          </>
+        )}
       </div>
     </form>
   );

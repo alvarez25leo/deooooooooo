@@ -9,6 +9,14 @@ const config = {
   ],
   theme: {
     extend: {
+      colors: {
+        primary: {
+          DEFAULT: '#FD88FF',
+        },
+        secondary: {
+          DEFAULT: 'rgba(255, 255, 255, 0.1)',
+        },
+      },
       fontFamily: {
         sans: ["var(--font-sans)"],
         mono: ["var(--font-mono)"],

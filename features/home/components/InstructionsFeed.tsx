@@ -34,7 +34,7 @@ export default function InstructionsFeed () {
                     key={index}
                     className={
                         index === 1
-                            ? "w-full lg:ml-32"
+                            ? "w-full "
                             : "w-full"
                     }
                 >

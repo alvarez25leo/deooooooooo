@@ -19,7 +19,7 @@ export default function Header({className, ctaHref = "/"}: Props) {
         <Link href="/" className="h-full w-auto">
             <VocariaLogo />
         </Link>
-        <CTAButton href={ctaHref} text="Empieza ahora" className="hidden md:flex" />
+            <CTAButton href={ctaHref} text="Empieza ahora" className="hidden md:flex" />
         </div>
     </header>
     );

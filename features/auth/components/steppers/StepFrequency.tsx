@@ -1,16 +1,16 @@
 import StepperHeader from "./StepperHeader";
 import { frequencyItems } from "../../enums/frequency";
-import CheckboxGroupComponent from "../../../../components/checkbox/CheckboGroup";
+import CheckboxGroupComponent from "@/components/checkbox/CheckboGroup";
+import ErrorMessage from "@/components/errors/ErrorMessage";
 
 
 interface StepFrequencyProps {
-  value: string;
-  onChange: (v: string) => void;
   username?: string;
   origin?: string;
+  formik?: any;
 }
 
-export default function StepFrequency({ value, onChange, username, origin }: StepFrequencyProps) {
+export default function StepFrequency({ username, origin, formik }: StepFrequencyProps) {
   return (
     <>
       <StepperHeader
@@ -20,15 +20,18 @@ export default function StepFrequency({ value, onChange, username, origin }: Ste
         titleClassName={origin === "footer" ? "text-white" : ""}
         descriptionClassName={origin === "footer" ? "text-white" : ""}
       />
-      <div className="flex flex-col md:flex-row  gap-4 md:gap-4">
+      <div className="flex flex-col  gap-4 md:gap-4">
         <CheckboxGroupComponent
           items={frequencyItems}
           keyField="id"
           nameField="name"
-          onChange={(v) => console.log("single ->", v)}
+          onChange={(v) => formik.setFieldValue("frequency", v)}
           selectionMode="single"
           CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
         />
+          {!!formik.errors.frequency && formik.touched.frequency && (
+            <ErrorMessage message={formik.errors.frequency} />
+          )}
       </div>
     </>
   );

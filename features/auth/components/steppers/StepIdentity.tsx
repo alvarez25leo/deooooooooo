@@ -4,12 +4,11 @@ import PEFlagIcon from "@/common/icons/flags/PEFlagIcon";
 import StepperHeader from "./StepperHeader";
 
 interface StepIdentityProps {
-  value: string;
-  onChange: (v: string) => void;
+  formik: any;
   origin?: string;
 }
 
-export default function StepIdentity({ value, onChange, origin }: StepIdentityProps) {
+export default function StepIdentity({ formik, origin }: StepIdentityProps) {
   return (
     <>
       <StepperHeader
@@ -25,12 +24,20 @@ export default function StepIdentity({ value, onChange, origin }: StepIdentityPr
           label="Nombre Completo"
           name='fullName'
           theme={origin === "footer" ? "secondary" : "primary"}
+          onChange={formik.handleChange}
+          value={formik.values.fullName}
+          errorMessage={formik.touched.fullName ? formik.errors.fullName : undefined}
+          isInvalid={!!formik.errors.fullName && formik.touched.fullName}
         />
         <CustomInput
           isRequired
           label="Correo electrónico"
           name='email'
           theme={origin === "footer" ? "secondary" : "primary"}
+          value={formik.values.email}
+          onChange={formik.handleChange}
+          errorMessage={formik.touched.email ? formik.errors.email : undefined}
+          isInvalid={!!formik.errors.email && formik.touched.email}
         />
         <CustomInput
           isRequired
@@ -42,6 +49,10 @@ export default function StepIdentity({ value, onChange, origin }: StepIdentityPr
               <span className={origin === "footer" ? "text-white" : "text-[#555555]"}>+51</span>
             </div>
           }
+          onChange={formik.handleChange}
+          value={formik.values.phone}
+          errorMessage={formik.touched.phone ? formik.errors.phone : undefined}
+          isInvalid={!!formik.errors.phone && formik.touched.phone}
         />
       </div>
     </>

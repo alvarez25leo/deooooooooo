@@ -6,3 +6,5 @@
 :root {
   --font-namdhinggo: 'Namdhinggo', sans-serif;
 }
+
+@config "../tailwind.config.js"

@@ -62,6 +62,9 @@ export const CustomCheckbox = ({variant = "primary", ...props}: Props) => {
     ...props,
   });
 
+  const labelProps = getLabelProps();
+  const { ref, ...safeLabelProps } = labelProps;
+
   const styles = checkbox({isSelected, isFocusVisible, variant});
 
   return (
@@ -77,7 +80,7 @@ export const CustomCheckbox = ({variant = "primary", ...props}: Props) => {
         color={variant === "secondary" ? "secondary" : "primary"}
         startContent={isSelected ? <CheckIcon fill={variant === "secondary" ? "white" : "#555555"} /> : null}
         variant={variant === "primary" ? "flat" : undefined}
-        {...getLabelProps()}
+        {...safeLabelProps}
       >
         {children ? children : isSelected ? "Enabled" : "Disabled"}
       </Chip>

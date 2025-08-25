@@ -1,4 +1,7 @@
 import StepperHeader from "./StepperHeader";
+import { frequencyItems } from "../../enums/frequency";
+import CheckboxGroupComponent from "../../../../components/checkbox/CheckboGroup";
+
 
 interface StepFrequencyProps {
   value: string;
@@ -18,7 +21,13 @@ export default function StepFrequency({ value, onChange, username, origin }: Ste
         descriptionClassName={origin === "footer" ? "text-white" : ""}
       />
       <div className="flex flex-col md:flex-row  gap-4 md:gap-4">
-
+        <CheckboxGroupComponent
+          items={frequencyItems}
+          keyField="id"
+          nameField="name"
+          onChange={(v) => console.log("single ->", v)}
+          selectionMode="single"
+        />
       </div>
     </>
   );

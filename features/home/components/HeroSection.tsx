@@ -26,7 +26,7 @@ export default function HeroSection() {
       </h1>
       {!startedFromCta ? (
         <>
-          <p className="text-center max-w-lg text-base font-light">
+          <p className="text-center max-w-lg text-base">
             Recibe palabras y conceptos breves, con ejemplos claros y adaptados a tu estilo. Todo en mensajes cortos, sin apps nuevas y sin esfuerzo extra.
           </p>
           <CTAButton onClick={handleShowRegister} text="Empieza ahora" className="mt-4" />

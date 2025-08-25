@@ -26,7 +26,8 @@ type Values = {
 const validationSchema = Yup.object({
   fullName: Yup.string().trim().min(3, "Ingresa tu nombre completo").required("El nombre es obligatorio"),
   email: Yup.string().trim().email("Ingresa un correo electrónico válido").required("El correo electrónico es obligatorio"),
-  phone: Yup.string().trim().min(9, "Ingresa un número de teléfono válido").required("El número de teléfono es obligatorio"),
+  phone: Yup.string().trim().matches(/^9\d{8}$/, "El número de celular debe tener 9 dígitos y empezar con 9")
+    .required("El número de celular es obligatorio"),
   interests: Yup.array().min(1, "Selecciona al menos un interés").required("Selecciona al menos un interés"),
   communication: Yup.string().trim().required("Selecciona un estilo de comunicación"),
   frequency: Yup.string().trim().required("Selecciona una frecuencia"),
@@ -61,6 +62,7 @@ export default function FormRegister({origin}: {origin?: string}) {
   });
 
   const firstName = formik.values.fullName.split(" ")[0] || "";
+  const firstNameCapitalized = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
 
   useEffect(() => {
     console.log("Formik values:", formik.values);
@@ -78,7 +80,7 @@ export default function FormRegister({origin}: {origin?: string}) {
       case 1:
         return (
           <StepInterests
-            username={firstName}
+            username={firstNameCapitalized}
             origin={origin}
             formik={formik}
           />
@@ -86,7 +88,7 @@ export default function FormRegister({origin}: {origin?: string}) {
       case 2:
         return (
           <StepCommunication
-            username={firstName}
+            username={firstNameCapitalized}
             origin={origin}
             formik={formik}
           />
@@ -95,12 +97,12 @@ export default function FormRegister({origin}: {origin?: string}) {
         return (
           <StepFrequency
             formik={formik}
-            username={firstName}
+            username={firstNameCapitalized}
             origin={origin}
           />
         );
       case 4:
-        return <StepConfirmation origin={origin} username={formik.values.fullName} />;
+        return <StepConfirmation origin={origin} username={firstNameCapitalized} />;
       default:
         return null;
     }
@@ -114,7 +116,6 @@ export default function FormRegister({origin}: {origin?: string}) {
       true
     );
     const errors = await formik.validateForm();
-    console.log("Errores de validación en el paso", step, formik.errors);
     const hasErrors = fields.some((f) => !!errors[f]);
     if (!hasErrors && step < 4) setStep((s) => s + 1);
   };

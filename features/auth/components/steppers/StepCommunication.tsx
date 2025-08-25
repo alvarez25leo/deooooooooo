@@ -27,6 +27,7 @@ export default function StepCommunication({ formik, username, origin }: StepComm
           onChange={(v) => formik.setFieldValue("communication", v)}
           selectionMode="single"
           CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
+          defaultSelected={[formik.values.communication]}
         />
         {!!formik.errors.communication && formik.touched.communication && (
           <ErrorMessage message={formik.errors.communication} />

@@ -10,7 +10,7 @@ import clsx from "clsx";
 import { Providers } from "./providers";
 
 import { siteConfig } from "@/config/site";
-import { fontSans } from "@/config/fonts";
+import { fontCairo } from "@/config/fonts";
 
 export const metadata: Metadata = {
   title: {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   icons: {
-    icon: "/favicon.ico",
+    icon: "/vocaria.ico",
   },
 };
 
@@ -41,7 +41,7 @@ export default function RootLayout({
       <body
         className={clsx(
           "min-h-screen font-sans antialiased relative",
-          fontSans.variable,
+          fontCairo.variable,
         )}
       >
         <Providers themeProps={{ attribute: "class", defaultTheme: "light" }}>

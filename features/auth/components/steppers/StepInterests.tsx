@@ -42,6 +42,7 @@ export default function StepInterests({ username, origin, formik }: StepInterest
           nameField="name"
           onChange={(v) => formik.setFieldValue("interests", v)}
           selectionMode="multiple"
+          defaultSelected={formik.values.interests}
           CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
         />
           {!!formik.errors.interests && formik.touched.interests && (

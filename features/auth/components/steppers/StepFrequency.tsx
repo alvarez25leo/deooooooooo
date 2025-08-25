@@ -28,6 +28,7 @@ export default function StepFrequency({ username, origin, formik }: StepFrequenc
           onChange={(v) => formik.setFieldValue("frequency", v)}
           selectionMode="single"
           CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
+          defaultSelected={[formik.values.frequency]}
         />
           {!!formik.errors.frequency && formik.touched.frequency && (
             <ErrorMessage message={formik.errors.frequency} />

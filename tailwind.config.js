@@ -18,8 +18,10 @@ const config = {
         },
       },
       fontFamily: {
+        cairo: ["var(--font-cairo)"],
         sans: ["var(--font-sans)"],
         mono: ["var(--font-mono)"],
+        namdhinggo: ["var(--font-namdhinggo)"],
       },
     },
   },

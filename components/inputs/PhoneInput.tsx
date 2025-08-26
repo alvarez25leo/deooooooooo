@@ -11,6 +11,7 @@ interface PhoneInputProps {
   touched?: boolean;
 }
 
+//Rule
 const formatPhone = (val: string) => {
   const digits = val.replace(/\D/g, "").slice(0, 9);
   return digits.replace(/(\d{3})/g, "$1 ").trim();

@@ -15,7 +15,9 @@ export default function HeroBackground({
   animated = true
 }: Props) {
   const prefersReduced = useReducedMotion();
-  const enable = animated && !prefersReduced;
+  // Detectar si es móvil
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+  const enable = animated && !prefersReduced && !isMobile;
 
   const float = (dx: number, dy: number, duration: number) =>
     enable

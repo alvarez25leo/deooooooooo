@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import StepperHeader from "./StepperHeader";
 import CheckboxGroupComponent from "@/components/checkbox/CheckboGroup";
 import ErrorMessage from "@/components/errors/ErrorMessage";
+import { topicItems } from "@/features/auth/enums/topics";
 import {getTopics} from "@/features/auth/services/topics";
 import { getTopics1 } from "../../services/get-topics";
 
@@ -33,11 +34,7 @@ export default function StepInterests({ username, origin, formik }: StepInterest
       <div className="flex flex-col  gap-4 md:gap-4">
         
         <CheckboxGroupComponent
-          items={[
-            {id: "wifi", name: "Wifi"},
-            {id: "tv", name: "TV"},
-            {id: "kitchen", name: "Kitchen"},
-          ]}
+          items={topicItems}
           keyField="id"
           nameField="name"
           onChange={(v) => formik.setFieldValue("interests", v)}

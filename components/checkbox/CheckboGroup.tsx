@@ -62,23 +62,24 @@ export default function CheckboxGroupComponent({
   };
 
   return (
-    <div className={["flex w-full flex-col justify-center items-center gap-1", className || ""].join(" ")}>
+    <div className={["w-full", className || ""].join(" ")}>
       <CheckboxGroup
-        className="gap-2 justify-center items-center"
         label={label}
         orientation={orientation}
         value={selected}
         onChange={handleChange}
       >
-        {items.map((item, idx) => {
-          const keyVal = String(item[keyField]);
-          const display = String(item[nameField] ?? item[keyField]);
-          return (
-            <CustomCheckbox key={keyVal || idx} value={keyVal} variant={CustomCheckboxVariant}>
-              {display}
-            </CustomCheckbox>
-          );
-        })}
+        <div className="flex justify-center items-center gap-2 flex-wrap w-full">
+          {items.map((item, idx) => {
+            const keyVal = String(item[keyField]);
+            const display = String(item[nameField] ?? item[keyField]);
+            return (
+              <CustomCheckbox key={keyVal || idx} value={keyVal} variant={CustomCheckboxVariant}>
+                {display}
+              </CustomCheckbox>
+            );
+          })}
+        </div>
       </CheckboxGroup>
     </div>
   );

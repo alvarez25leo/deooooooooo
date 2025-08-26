@@ -2,8 +2,7 @@
 
 import * as React from "react";
 import LearningBubble from "./LearningBubble";
-
-
+import SineFloat from "@/components/animations/SineFloat";
 
 export default function InstructionsFeed () {
     const instructions = [
@@ -26,26 +25,29 @@ export default function InstructionsFeed () {
             logoPosition: "left" as const
         },
     ];
+        const AMPLITUDE = 20;
+    const DURATION = 4.2;
 
     return (
-        <section className="w-full flex flex-col items-center gap-5 mx-auto max-w-6xl">
+        <section className="w-full flex flex-col items-center gap-5 mx-auto max-w-6xl px-10 md:px-0 lg:px-20">
             {instructions.map((instruction, index) => (
-                <div
+                <SineFloat
                     key={index}
-                    className={
-                        index === 1
-                            ? "w-full "
-                            : "w-full"
-                    }
+                    inverted={index === 1}
+                    amplitude={AMPLITUDE}
+                    duration={DURATION}
+                    orientation="horizontal"
+                    className="w-full"
                 >
                     <LearningBubble
-                        className="max-w-sm mx-auto bg-white/20 shadow-xl shadow-black/5"
+                        className="w-full bg-white/20 shadow-xl shadow-black/5 p-2"
                         title={instruction.title}
                         avatar={instruction.avatar}
                         text={instruction.text}
                         logoPosition={instruction.logoPosition}
                     />
-                </div>
+                </SineFloat>
+
             ))}
         </section>
     );

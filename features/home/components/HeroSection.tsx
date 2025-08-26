@@ -4,6 +4,8 @@ import CTAButton from "@/features/home/components/CTAButton";
 import LearningFeed from "@/features/home/components/LearningFeed";
 import FormRegister from "@/features/auth/components/FormRegister";
 import { useCtaStore } from "@/features/auth/stores/cta";
+import HeadlineRise from "@/components/animations/HeadlineRise";
+
 
 export default function HeroSection() {
   const startedFromCta = useCtaStore((s) => s.startedFromCta);
@@ -17,19 +19,23 @@ export default function HeroSection() {
   return (
     <section className="w-full flex gap-2 items-center justify-center flex-col">
       {!startedFromCta && (
-        <div className="bg-white shadow-lg p-2 rounded-full text-center">
+        <div className="bg-white shadow-lg p-2 rounded-full text-center mb-4">
           MICROAPRENDIZAJE PERSONALIZADO EN WHATSAPP
         </div>
       )}
-      <h1 className="text-center text-5xl max-w-lg mx-auto font-bold leading-tight">
-        Aprende lo que importa, sin perder tiempo buscando.
-      </h1>
+      
+      <HeadlineRise from="up">
+        <h1 className="text-center text-5xl max-w-md mx-auto font-bold font-namdhinggo">
+          Aprende lo que importa, sin perder tiempo buscando.
+        </h1>
+      </HeadlineRise>
+
       {!startedFromCta ? (
         <>
-          <p className="text-center max-w-lg text-base">
+          <p className="text-center max-w-lg text-base my-2">
             Recibe palabras y conceptos breves, con ejemplos claros y adaptados a tu estilo. Todo en mensajes cortos, sin apps nuevas y sin esfuerzo extra.
           </p>
-          <CTAButton onClick={handleShowRegister} text="Empieza ahora" className="mt-4" />
+          <CTAButton onClick={handleShowRegister} text="Empieza ahora" className="mt-4" animate={true} />
           <LearningFeed />
         </>
       ) : (

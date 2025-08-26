@@ -6,18 +6,6 @@ import { Avatar } from '@heroui/avatar';
 
 type LogoProps = { className?: string; fill?: string };
 
-// Logo por defecto (círculo rosa + marca simple)
-function DefaultLogo({className, fill = "white"}: LogoProps) {
-  return (
-    <div className={["inline-flex items-center justify-center rounded-full bg-pink-500", className].join(" ")}>
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-        {/* Marca minimal (puedes reemplazar por tu SVG real) */}
-        <path d="M7 4h4v6H7V4zm6 0h4v10a4 4 0 0 1-4 4H9v-4h4a2 2 0 0 0 2-2V4z" fill={fill}/>
-      </svg>
-    </div>
-  );
-}
-
 export type LearningBubbleProps = {
   className?: string;
   title: string;
@@ -25,7 +13,6 @@ export type LearningBubbleProps = {
   text: string;
   logoPosition?: "left" | "right";
   Logo?: React.ComponentType<LogoProps>;
-  logoAriaLabel?: string;
 };
 
 export default function LearningBubble({
@@ -34,15 +21,7 @@ export default function LearningBubble({
   avatar,
   text,
   logoPosition = "right",
-  Logo = DefaultLogo,
-  logoAriaLabel = "logo"
 }: LearningBubbleProps) {
-  const LogoEl = (
-    <Logo
-      className="size-10 shrink-0 shadow-sm"
-      fill="white"
-    />
-  );
 
   const flexDirection = logoPosition === "right" ? "flex-row-reverse" : "flex-row";
   const textAlign = logoPosition === "right" ? "text-right" : "text-left";

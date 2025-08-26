@@ -13,15 +13,15 @@ interface StepInterestsProps {
 }
 
 export default function StepInterests({ username, origin, formik }: StepInterestsProps) {
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     const topics = await getTopics();
-  //     // const topics1 = await getTopics1();
-  //     console.log("topics ->", topics);
-  //     // console.log("topics1 ->", topics1);
-  //   };
-  //   fetchData();
-  // }, []);
+  useEffect(() => {
+    const fetchData = async () => {
+      const topics = await getTopics();
+      // const topics1 = await getTopics1();
+      console.log("topics ->", topics);
+      // console.log("topics1 ->", topics1);
+    };
+    fetchData();
+  }, []);
   return (
     <>
       <StepperHeader

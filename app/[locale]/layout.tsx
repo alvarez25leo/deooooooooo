@@ -2,7 +2,6 @@ import '@/styles/globals.css';
 import { Metadata, Viewport } from "next";
 import HeroBackground  from "@/components/background/HeroBackground";
 import FooterBackground from "@/components/background/FooterBackground";
-import RegisterSection from '@/features/auth/components/RegisterSection'; 
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import clsx from "clsx";
@@ -11,6 +10,7 @@ import { Providers } from "./providers";
 
 import { siteConfig } from "@/config/site";
 import { fontCairo } from "@/config/fonts";
+import RegisterSection from '@/features/auth/components/RegisterSection';
 
 export const metadata: Metadata = {
   title: {

@@ -10,7 +10,7 @@ import { Providers } from "./providers";
 
 import { siteConfig } from "@/config/site";
 import { fontCairo } from "@/config/fonts";
-import RegisterSection from '@/features/auth/components/registerSection';
+import RegisterSection from '@/features/auth/components/RegisterSection';
 
 export const metadata: Metadata = {
   title: {

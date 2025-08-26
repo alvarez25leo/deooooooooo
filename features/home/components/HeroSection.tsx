@@ -2,7 +2,7 @@
 import * as React from "react";
 import CTAButton from "@/features/home/components/CTAButton";
 import LearningFeed from "@/features/home/components/LearningFeed";
-import FormRegister from "@/features/auth/components/formRegister";
+import FormRegister from "@/features/auth/components/FormRegister";
 import { useCtaStore } from "@/features/auth/stores/cta";
 
 export default function HeroSection() {

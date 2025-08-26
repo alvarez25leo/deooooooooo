@@ -1,5 +1,6 @@
 import * as React from "react";
-import FormRegister from "@/features/auth/components/FormRegister";
+import FormRegister from "./formRegister";
+
 
 export default function RegisterSection() {
 

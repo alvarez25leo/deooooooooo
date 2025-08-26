@@ -1,6 +1,6 @@
 import { Input } from "@heroui/input";
 import CustomInput from "@/components/inputs/CustomInput";
-import PEFlagIcon from "@/common/icons/flags/PEFlagIcon";
+import PhoneInput from "@/components/inputs/PhoneInput";
 import StepperHeader from "./StepperHeader";
 
 interface StepIdentityProps {
@@ -39,21 +39,14 @@ export default function StepIdentity({ formik, origin }: StepIdentityProps) {
           errorMessage={formik.touched.email ? formik.errors.email : undefined}
           isInvalid={!!formik.errors.email && formik.touched.email}
         />
-        <CustomInput
-          isRequired
-          name='phone'
-          theme={origin === "footer" ? "secondary" : "primary"}
-          startContent={
-            <div className="flex items-center gap-2 pl-1 pr-2">
-              <span className="flex w-5"><PEFlagIcon /></span>
-              <span className={origin === "footer" ? "text-white" : "text-[#555555]"}>+51</span>
-            </div>
-          }
-          onChange={formik.handleChange}
-          value={formik.values.phone}
-          errorMessage={formik.touched.phone ? formik.errors.phone : undefined}
-          isInvalid={!!formik.errors.phone && formik.touched.phone}
-        />
+            <PhoneInput
+              value={formik.values.phone}
+              onChange={formik.handleChange}
+              errorMessage={formik.touched.phone ? formik.errors.phone : undefined}
+              isInvalid={!!formik.errors.phone && formik.touched.phone}
+              theme={origin === "footer" ? "secondary" : "primary"}
+              touched={formik.touched.phone}
+            />
       </div>
     </>
   );

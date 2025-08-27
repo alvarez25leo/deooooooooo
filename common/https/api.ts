@@ -14,7 +14,7 @@ export class ApiError extends Error {
 }
 
 const baseURL =
-  process.env.NEXT_PUBLIC_API_URL ?? "https://api.vocaria.pe/api/v1";
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://core.vocaria.pe/api/v1";
 
 export const api: AxiosInstance = axios.create({
   baseURL,

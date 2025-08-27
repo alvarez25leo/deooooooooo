@@ -1,13 +1,10 @@
-// features/topics/services/get-topics.ts
 import axios from "axios";
+import { BASE_URL, AXIOS_HEADERS } from "@/common/config/config";
+import { TopicsResponse } from "@/features/auth/interfaces/topics";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL!; // ej: https://api.vocaria.pe/api/v1
-
-export type TopicDTO = { id: string | number; name: string };
-
-export async function getTopics1() {
-  const { data } = await axios.get<TopicDTO[]>(`${BASE_URL}/topics`, {
-    headers: { Accept: "application/json" },
+export async function getTopics() {
+  const { data } = await axios.get<TopicsResponse>(`${BASE_URL}/topics/`, {
+    headers: AXIOS_HEADERS,
   });
   return data;
 }

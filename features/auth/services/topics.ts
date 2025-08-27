@@ -1,10 +1,5 @@
-import {getJSON} from "@/common/http/api";
+import {getJSON} from "@/common/https/api";
 
-export type TopicDTO = {
-  id: string | number;
-  name: string;
-};
-
-export async function getTopics(params?: { q?: string; page?: number }) {
-  return await getJSON<TopicDTO[]>("/topics", { params });
+export async function getTopics() {
+  return await getJSON<any>("topics");
 }

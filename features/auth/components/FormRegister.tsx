@@ -10,9 +10,14 @@ import StepFrequency from "./steppers/StepFrequency";
 import StepConfirmation from "./steppers/StepConfirmation";
 import ArrowRightIcon from "@/common/icons/arrows/ArrowRightIcon";
 import ArrowLeftIcon from "@/common/icons/arrows/ArrowLeftIcon";
+import { getTopics } from "@/features/auth/services/get-topics";
+import { TopicsResponse } from "@/features/auth/interfaces/topics";
+import { registerUser } from "@/features/auth/services/register-user";
+import { registerSubscription } from "@/features/auth/services/register-subscription";
 
 import {useFormik} from "formik";
 import * as Yup from "yup";
+import { s } from "framer-motion/dist/types.d-Cjd591yU";
 
 type Values = {
   fullName: string;
@@ -43,6 +48,9 @@ const STEP_FIELDS: Record<number, (keyof Values)[]> = {
 
 export default function FormRegister({origin}: {origin?: string}) {
   const [step, setStep] = React.useState(0);
+  const [topics, setTopics] = React.useState<TopicsResponse>([]);
+  const [userId, setUserId] = React.useState<string | null>(null);
+  const [loading, setLoading] = React.useState<boolean>(false);
 
   const formik = useFormik<Values>({
     initialValues: {
@@ -54,9 +62,7 @@ export default function FormRegister({origin}: {origin?: string}) {
       frequency: "",
     },
     validationSchema,
-    onSubmit: async (values) => {
-      setStep(4);
-    },
+    onSubmit: () => {},
     validateOnBlur: true,
     validateOnChange: false,
   });
@@ -64,9 +70,32 @@ export default function FormRegister({origin}: {origin?: string}) {
   const firstName = formik.values.fullName.split(" ")[0] || "";
   const firstNameCapitalized = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
 
+  const handleRegisterStep1 = async () => {
+    if (userId) return;
+    const { fullName, email, phone } = formik.values;
+    const response = await registerUser({
+      name: fullName,
+      email,
+      phone_number: phone,
+      dial_code: "+51",
+      job: "",
+      language: "es",
+      origin: "web"
+    });
+
+    if (response && response["user_id"]) {
+      setUserId(response["user_id"]);
+    }
+    console.log(step);
+  };
+
   useEffect(() => {
-    console.log("Formik values:", formik.values);
-  }, [formik.values]);
+    const fetchData = async () => {
+      const topics = await getTopics();
+      setTopics(topics);
+    };
+    fetchData();
+  }, []);
 
   function renderStep() {
     switch (step) {
@@ -83,6 +112,7 @@ export default function FormRegister({origin}: {origin?: string}) {
             username={firstNameCapitalized}
             origin={origin}
             formik={formik}
+            topics={topics}
           />
         );
       case 2:
@@ -108,17 +138,58 @@ export default function FormRegister({origin}: {origin?: string}) {
     }
   }
 
-  const validateAndNext = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const fields = STEP_FIELDS[step] ?? [];
-    formik.setTouched(
-      fields.reduce((acc, f) => ({ ...acc, [f]: true }), {} as Record<string, boolean>),
-      true
-    );
-    const errors = await formik.validateForm();
-    const hasErrors = fields.some((f) => !!errors[f]);
-    if (!hasErrors && step < 4) setStep((s) => s + 1);
+
+
+const handleRegisterSubscriptionStep = async (step: number) => {
+  let payload: any = {
+    user_id: userId,
+    subscription_id: userId,
+    topic_ids: null,
+    frequency: null,
+    response_detail: null,
+    explanation_type: null,
+    communication_style: null,
+    language: "es"
   };
+  if (step === 1) {
+    payload.topic_ids = formik.values.interests.map(Number);
+  }
+  if (step === 2) {
+    payload.communication_style = formik.values.communication;
+  }
+  if (step === 3) {
+    payload.frequency = formik.values.frequency;
+  }
+  try {
+    await registerSubscription(payload);
+  } catch (err) {
+    // Optionally handle error (show message, etc.)
+  }
+};
+
+const validateAndNext = async (e: React.FormEvent) => {
+  e.preventDefault();
+  const fields = STEP_FIELDS[step] ?? [];
+  formik.setTouched(
+    fields.reduce((acc, f) => ({ ...acc, [f]: true }), {} as Record<string, boolean>),
+    true
+  );
+  const errors = await formik.validateForm();
+  const hasErrors = fields.some((f) => !!errors[f]);
+  if (!hasErrors && step < 4) {
+    if (step === 0) {
+      setLoading(true);
+      await handleRegisterStep1();
+      setLoading(false);
+    }
+    if (step > 0 && step < 4 && userId) {
+      setLoading(true);
+      await handleRegisterSubscriptionStep(step);
+      setLoading(false);
+    }
+    setStep((s) => s + 1);
+  }
+};
 
   const handlePrev = (e: React.FormEvent) => {
     e.preventDefault();
@@ -165,9 +236,9 @@ export default function FormRegister({origin}: {origin?: string}) {
               color="primary"
               radius="full"
               className="w-full sm:w-auto"
-              type={step === 3 ? "submit" : "button"}
-              onClick={step === 3 ? undefined : (e) => {validateAndNext(e)}}
-              isLoading={formik.isSubmitting}
+              type="button"
+              onClick={(e) => {validateAndNext(e)}}
+              isLoading={loading}
             >
               <span className="font-medium">{step === 3 ? "Enviar" : "Continuar"}</span>
               <ArrowRightIcon />

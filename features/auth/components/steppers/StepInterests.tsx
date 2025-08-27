@@ -2,26 +2,18 @@ import { useEffect } from "react";
 import StepperHeader from "./StepperHeader";
 import CheckboxGroupComponent from "@/components/checkbox/CheckboGroup";
 import ErrorMessage from "@/components/errors/ErrorMessage";
-import { topicItems } from "@/features/auth/enums/topics";
-import {getTopics} from "@/features/auth/services/topics";
-import { getTopics1 } from "../../services/get-topics";
+import { TopicsResponse } from "../../interfaces/topics";
+import { Topic } from "../../enums/topics";
 
 interface StepInterestsProps {
     username?: string;
     origin?: string;
     formik?: any;
+    topics?: TopicsResponse | [];
 }
 
-export default function StepInterests({ username, origin, formik }: StepInterestsProps) {
-  useEffect(() => {
-    const fetchData = async () => {
-      const topics = await getTopics();
-      // const topics1 = await getTopics1();
-      console.log("topics ->", topics);
-      // console.log("topics1 ->", topics1);
-    };
-    fetchData();
-  }, []);
+export default function StepInterests({ username, origin, formik, topics = [] }: StepInterestsProps) {
+
   return (
     <>
       <StepperHeader
@@ -34,8 +26,8 @@ export default function StepInterests({ username, origin, formik }: StepInterest
       <div className="flex flex-col  gap-4 md:gap-4">
         
         <CheckboxGroupComponent
-          items={topicItems}
-          keyField="id"
+          items={topics}
+          keyField="topic_id"
           nameField="name"
           onChange={(v) => formik.setFieldValue("interests", v)}
           selectionMode="multiple"

@@ -17,7 +17,7 @@ export default function StepConfirmation({ origin, username }: StepConfirmationP
     <div className="flex flex-col">
         <StepperHeader
         title={`¡Listo, ${username}🎉!`}
-        description="Tu perfil está configurado. En breve recibirás tu primer concepto personalizado en WhatsApp."
+        description="Tu perfil ya está configurado y en unos segundos recibirás en WhatsApp tu primer concepto hecho a tu medida ✨. Prepárate, porque lo que viene te va a encantar 😍."
         showStepDots={origin === "footer" ? false : true}
         titleClassName={origin === "footer" ? "text-white" : ""}
         descriptionClassName={origin === "footer" ? "text-white" : ""}

@@ -5,8 +5,8 @@ type CustomInputProps = {
 
 } & React.ComponentProps<typeof Input>;
 
-export default function CustomInput({ theme = "primary", ...props }: CustomInputProps) {
-  const themeStyles =
+export default function CustomInput({ theme = "primary", isError, ...props }: CustomInputProps & { isError?: boolean }) {
+  let themeStyles =
     theme === "primary"
       ? {
           inputWrapper: "bg-white/40 backdrop-blur-md shadow-lg border-0 ring-1 ring-white h-14",
@@ -19,12 +19,21 @@ export default function CustomInput({ theme = "primary", ...props }: CustomInput
           input: "text-white",
         };
 
+  if (isError) {
+    themeStyles = {
+      ...themeStyles,
+      inputWrapper: `${themeStyles.inputWrapper} bg-[#E8243866]`,
+      label: "text-white",
+      input: "text-white",
+    };
+  }
+
   return (
     <Input
         labelPlacement="inside"
         radius="full"
         variant="faded"
-        {...(theme === "secondary" ? { color: "primary" } : {})}
+        {...(theme === "secondary" || isError ? { color: "primary" } : {})}
         classNames={themeStyles}
         {...props}
     />

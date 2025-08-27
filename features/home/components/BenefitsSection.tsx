@@ -20,14 +20,16 @@ export default function BenefitsSection() {
     return (
         <section className="w-full flex flex-col justify-center gap-5 md:gap-20 mx-auto max-w-6xl my-30 md:my-40">
             <div className="flex items-end gap-10 md:gap-30 flex-col md:flex-row">
-                <div className="text-5xl">
+                <div className="text-5xl flex-1">
                     <HeadlineRise from="left">
-                        <span className="font-bold">Aprende sin presión</span> 
+                        <span className="font-bold">Aprende sin presión, </span> 
                         <span className="font-extralight">solo mensajes breves y claros</span>
                     </HeadlineRise>
                 </div>
-                <p>
-                    Vocaria está hecho para personas curiosas que quieren aprender todos los días de manera práctica, sin apps nuevas y sin perder tiempo.
+                <p className="font-semibold text-lg flex-1">
+                    <div className="md:pl-30">
+                        Vocaria está hecho para personas curiosas que quieren aprender todos los días de manera práctica, sin apps nuevas y sin perder tiempo.
+                    </div>
                 </p>
             </div>
             <div className="flex flex-col md:flex-row gap-5 md:gap-20">

@@ -17,7 +17,6 @@ import { registerSubscription } from "@/features/auth/services/register-subscrip
 
 import {useFormik} from "formik";
 import * as Yup from "yup";
-import { s } from "framer-motion/dist/types.d-Cjd591yU";
 
 type Values = {
   fullName: string;
@@ -70,24 +69,31 @@ export default function FormRegister({origin}: {origin?: string}) {
   const firstName = formik.values.fullName.split(" ")[0] || "";
   const firstNameCapitalized = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
 
-  const handleRegisterStep1 = async () => {
-    if (userId) return;
-    const { fullName, email, phone } = formik.values;
-    const response = await registerUser({
-      name: fullName,
-      email,
-      phone_number: phone,
-      dial_code: "+51",
-      job: "",
-      language: "es",
-      origin: "web"
-    });
-
-    if (response && response["user_id"]) {
-      setUserId(response["user_id"]);
-    }
-    console.log(step);
+const handleRegisterStep1 = async () => {
+  if (userId) {
+    setStep(1);
+    return;
   };
+  const { fullName, email, phone } = formik.values;
+  const response = await registerUser({
+    name: fullName,
+    email,
+    phone_number: phone,
+    dial_code: "+51",
+    job: "",
+    language: "es",
+    origin: "web"
+  });
+
+  if (response && response["user_id"]) {
+      setUserId(response["user_id"]);
+      if(response["missing_fields"]) {
+        shouldRedirectStepByMissingFields(response["missing_fields"]);
+      }
+    }else{
+      setStep(1);
+  }
+};
 
   useEffect(() => {
     const fetchData = async () => {
@@ -167,6 +173,21 @@ const handleRegisterSubscriptionStep = async (step: number) => {
   }
 };
 
+function shouldRedirectStepByMissingFields(missingFields: string[]) {
+  if (missingFields && Array.isArray(missingFields)) {
+    if (missingFields.includes("user_subscription_topics")) {
+      setStep(1);
+    }
+    else if (missingFields.includes("communication_style")) {
+      setStep(2);
+    } else if (missingFields.includes("frequency")) {
+      setStep(3);
+    } else {
+      setStep(4);
+    }
+  }
+}
+
 const validateAndNext = async (e: React.FormEvent) => {
   e.preventDefault();
   const fields = STEP_FIELDS[step] ?? [];
@@ -182,12 +203,13 @@ const validateAndNext = async (e: React.FormEvent) => {
       await handleRegisterStep1();
       setLoading(false);
     }
-    if (step > 0 && step < 4 && userId) {
+    if (step > 0 && step < 4) {
       setLoading(true);
       await handleRegisterSubscriptionStep(step);
       setLoading(false);
+      setStep((s) => s + 1);
     }
-    setStep((s) => s + 1);
+
   }
 };
 
@@ -208,6 +230,7 @@ const validateAndNext = async (e: React.FormEvent) => {
             className="w-full sm:w-auto"
             type="button"
             onClick={(e) => {validateAndNext(e)}}
+            isLoading={loading}
           >
             <span className="font-medium">Continuar</span>
             <ArrowRightIcon />

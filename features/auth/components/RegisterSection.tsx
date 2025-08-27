@@ -6,7 +6,7 @@ import HeadlineRise from "@/components/animations/HeadlineRise";
 export default function RegisterSection() {
 
     return (
-        <section className="w-full flex flex-col md:flex-row gap-10 md:gap-15 mx-auto max-w-6xl my-30 md:my-15">
+        <section className="w-full flex flex-col items-center md:flex-row gap-10 md:gap-15 mx-auto max-w-6xl my-30 md:my-15">
             <div className="text-white flex flex-1 flex-col gap-2">
                 <div className="text-5xl">
                     <HeadlineRise from="left">

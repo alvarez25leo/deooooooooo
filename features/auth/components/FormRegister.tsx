@@ -197,18 +197,23 @@ const validateAndNext = async (e: React.FormEvent) => {
   );
   const errors = await formik.validateForm();
   const hasErrors = fields.some((f) => !!errors[f]);
-  if (!hasErrors && step < 4) {
-    if (step === 0) {
-      setLoading(true);
-      await handleRegisterStep1();
-      setLoading(false);
-    }
-    if (step > 0 && step < 4) {
-      setLoading(true);
-      await handleRegisterSubscriptionStep(step);
-      setLoading(false);
-      setStep((s) => s + 1);
-    }
+    if (!hasErrors && step < 4) {
+      if (step === 0) {
+        setLoading(true);
+        await handleRegisterStep1();
+        setLoading(false);
+      }
+      if (step > 0 && step < 4) {
+        setLoading(true);
+        await handleRegisterSubscriptionStep(step);
+        setLoading(false);
+        setStep((s) => {
+          if (s + 1 === 4) {
+            formik.resetForm();
+          }
+          return s + 1;
+        });
+      }
 
   }
 };

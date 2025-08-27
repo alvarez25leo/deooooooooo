@@ -27,7 +27,7 @@ export default function BenefitsSection() {
                     </HeadlineRise>
                 </div>
                 <div className="font-semibold text-lg flex-1">
-                    <div className="md:pl-30">
+                    <div className="md:pl-30 text-justify">
                         Vocaria está hecho para personas curiosas que quieren aprender todos los días de manera práctica, sin apps nuevas y sin perder tiempo.
                     </div>
                 </div>
@@ -38,7 +38,7 @@ export default function BenefitsSection() {
                         <div className="font-bold">
                             {benefit.title}
                         </div>
-                        <p className="font-normal text-sm">{benefit.description}</p>
+                        <p className="font-normal text-sm text-justify">{benefit.description}</p>
                     </div>
                 ))}
             </div>

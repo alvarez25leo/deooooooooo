@@ -22,7 +22,7 @@ export default function CustomInput({ theme = "primary", isError, ...props }: Cu
   if (isError) {
     themeStyles = {
       ...themeStyles,
-      inputWrapper: `${themeStyles.inputWrapper} ${theme === "primary" ? "ring-0 bg-brand/40 shadow-brand/12" : "ring-brand/60 bg-brand/20 shadow-brand/12"} `,
+      inputWrapper: `${themeStyles.inputWrapper} ${theme === "primary" ? "ring-0 bg-brand/40 shadow-brand/12" : "ring-1 ring-brand/60 bg-brand/20 shadow-brand/12"} `,
       label: "text-white",
       input: "text-white",
     };

@@ -40,7 +40,7 @@ export default function InstructionsFeed () {
                     className="w-full"
                 >
                     <LearningBubble
-                        className="w-full bg-white/20 shadow-xl shadow-black/5 p-2"
+                        className="bg-white/40 shadow-black/5 p-2"
                         title={instruction.title}
                         avatar={instruction.avatar}
                         text={instruction.text}

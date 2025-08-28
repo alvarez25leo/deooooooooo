@@ -43,12 +43,12 @@ export default function LearningFeed() {
                 text: "Dame un ejemplo de <i><b>call to action</b></i>",
                 logoPosition: "left" as const
             },
-        {
-            userName: "Vocaria",
-            userAvatar: "/users/vocaria.svg",
-            text: "Un CTA es una frase que invita a actuar. Ejemplo: “<i><b>Regístrate gratis hoy” o “Compra ahora y obtén 10% de descuento</b></i>.",
-            logoPosition: "right" as const,
-        }
+            {
+                userName: "Vocaria",
+                userAvatar: "/users/vocaria.svg",
+                text: "Un CTA es una frase que invita a actuar. Ejemplo: “<i><b>Regístrate gratis hoy” o “Compra ahora y obtén 10% de descuento</b></i>.",
+                logoPosition: "right" as const,
+            }
         ]
     ];
 

@@ -30,7 +30,7 @@ export default function LearningBubble({
     <Card
       shadow="sm"
       radius="lg"
-      className={["w-full backdrop-blur bg-white/90 ring-1 ring-black/5", className || ""].join(" ")}
+      className={["w-full backdrop-blur-xl bg-white shadow-[0px_8px_32px_0px_#23272F1F]", className || ""].join(" ")}
     >
       <CardBody className="p-4 w-full">
         <div className={`flex items-start gap-3 ${flexDirection}`}>

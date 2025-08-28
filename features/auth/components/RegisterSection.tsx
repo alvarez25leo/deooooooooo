@@ -14,8 +14,8 @@ export default function RegisterSection() {
                         <span className="font-extralight">a tu manera</span>
                     </HeadlineRise>
                 </div>
-                <p>Queremos conocerte un poco para que Vocaria se adapte a ti.</p>
-                <p>Elige cómo quieres que te hable, qué temas prefieres y la dificultad que más te convenga.</p>
+                <p className="mt-8">Queremos conocerte un poco para que Vocaria se adapte a ti.</p>
+                <p className="mt-2">Elige cómo quieres que te hable, qué temas prefieres y la dificultad que más te convenga.</p>
             </div>
             <div className="flex flex-1 flex-col md:flex-row gap-5 md:gap-20">
                 <div className="w-full rounded-2xl p-6 md:p-8 ring-1 ring-white/30 shadow-2xl shadow-black/40">

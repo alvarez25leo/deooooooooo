@@ -27,7 +27,7 @@ export default function StepperHeader({
       className={["mb-15 flex flex-row space-between", className].join(" ")}>
       <div className="w-full">
         <h2 className={["text-2xl md:text-3xl font-bold", titleClassName].join(" ")}>{title}</h2>
-        <p className={["text-base md:text-base text-[#555555]", descriptionClassName].join(" ")}>{description}</p>
+        <p className={["text-base md:text-lg text-[#555555] mt-4", descriptionClassName].join(" ")}>{description}</p>
       </div>
       {showStepDots && (
         <div className="mb-2">

@@ -14,7 +14,7 @@ export default function CustomInput({ theme = "primary", isError, ...props }: Cu
           input: "text-[#555555]",
         }
       : {
-          inputWrapper: "bg-white/10 backdrop-blur-md shadow-lg border-0 ring-1 ring-white/30 h-14",
+          inputWrapper: "bg-white/10 backdrop-blur-md shadow-lg border-0 h-14",
           label: "text-white",
           input: "text-white",
         };
@@ -22,7 +22,7 @@ export default function CustomInput({ theme = "primary", isError, ...props }: Cu
   if (isError) {
     themeStyles = {
       ...themeStyles,
-      inputWrapper: `${themeStyles.inputWrapper} bg-[#E8243866]`,
+      inputWrapper: `${themeStyles.inputWrapper} ${theme === "primary" ? "ring-0 bg-brand/40 shadow-brand/12" : "ring-brand/60 bg-brand/20 shadow-brand/12"} `,
       label: "text-white",
       input: "text-white",
     };

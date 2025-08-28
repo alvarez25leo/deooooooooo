@@ -15,17 +15,10 @@ import { TopicsResponse } from "@/features/auth/interfaces/topics";
 import { registerUser } from "@/features/auth/services/register-user";
 import { registerSubscription } from "@/features/auth/services/register-subscription";
 
+
 import {useFormik} from "formik";
 import * as Yup from "yup";
-
-type Values = {
-  fullName: string;
-  email: string;
-  phone: string;
-  interests: string[];
-  communication: string;
-  frequency: string;
-};
+import { RegisterFormDefaults, registerFormInitialValues } from "@/features/auth/interfaces/RegisterForm";
 
 const validationSchema = Yup.object({
   fullName: Yup.string().trim().min(3, "Ingresa tu nombre completo").required("El nombre es obligatorio"),
@@ -37,7 +30,7 @@ const validationSchema = Yup.object({
   frequency: Yup.string().trim().required("Selecciona una frecuencia"),
 });
 
-const STEP_FIELDS: Record<number, (keyof Values)[]> = {
+const STEP_FIELDS: Record<number, (keyof RegisterFormDefaults)[]> = {
   0: ["fullName", "email", "phone"],
   1: ["interests"],
   2: ["communication"],
@@ -48,18 +41,12 @@ const STEP_FIELDS: Record<number, (keyof Values)[]> = {
 export default function FormRegister({origin}: {origin?: string}) {
   const [step, setStep] = React.useState(0);
   const [topics, setTopics] = React.useState<TopicsResponse>([]);
+  const [formInitialValues, setFormInitialValues] = React.useState<RegisterFormDefaults>(registerFormInitialValues);
   const [userId, setUserId] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState<boolean>(false);
 
-  const formik = useFormik<Values>({
-    initialValues: {
-      fullName: "",
-      email: "",
-      phone: "",
-      interests: [],
-      communication: "",
-      frequency: "",
-    },
+  const formik = useFormik<RegisterFormDefaults>({
+    initialValues: formInitialValues,
     validationSchema,
     onSubmit: () => {},
     validateOnBlur: true,
@@ -86,12 +73,13 @@ const handleRegisterStep1 = async () => {
   });
 
   if (response && response["user_id"]) {
-      setUserId(response["user_id"]);
-      if(response["missing_fields"]) {
-        shouldRedirectStepByMissingFields(response["missing_fields"]);
-      }
+    updateInitialValuesFromApi(response);
+    setUserId(response["user_id"]);
+    if(response["missing_fields"]) {
+      shouldRedirectStepByMissingFields(response["missing_fields"]);
     }else{
       setStep(1);
+    }
   }
 };
 
@@ -144,6 +132,18 @@ const handleRegisterStep1 = async () => {
     }
   }
 
+  const updateInitialValuesFromApi = (apiResponse: any) => {
+    if (!apiResponse?.filled_fields) return;
+    const filled = apiResponse.filled_fields;
+    const updatedValues: RegisterFormDefaults = {
+      ...formik.values,
+      ...(filled.communication_style && { communication: filled.communication_style }),
+      ...(Array.isArray(filled.user_subscription_topics) && { interests: filled.user_subscription_topics.map(String) }),
+      ...(filled.frequency && { frequency: filled.frequency }),
+    };
+    setFormInitialValues(updatedValues);
+    formik.setValues(updatedValues);
+  };
 
 
 const handleRegisterSubscriptionStep = async (step: number) => {
@@ -207,12 +207,7 @@ const validateAndNext = async (e: React.FormEvent) => {
         setLoading(true);
         await handleRegisterSubscriptionStep(step);
         setLoading(false);
-        setStep((s) => {
-          if (s + 1 === 4) {
-            formik.resetForm();
-          }
-          return s + 1;
-        });
+        setStep((s) => s + 1);
       }
 
   }
@@ -227,7 +222,7 @@ const validateAndNext = async (e: React.FormEvent) => {
     <form onSubmit={formik.handleSubmit} className="flex w-full flex-col gap-10">
       <div className="w-full">{renderStep()}</div>
 
-      <div className="flex flex-col justify-end gap-4 sm:flex-row sm:gap-6">
+      <div className={`flex flex-col justify-end gap-4 sm:flex-row sm:gap-6 ${origin === "footer" ? "md:justify-center" : ""}`}>
         {step === 0 && (
           <Button
             color="primary"
@@ -237,7 +232,7 @@ const validateAndNext = async (e: React.FormEvent) => {
             onClick={(e) => {validateAndNext(e)}}
             isLoading={loading}
           >
-            <span className="font-medium">Continuar</span>
+            <span className="font-semibold">Continuar</span>
             <ArrowRightIcon />
           </Button>
         )}
@@ -252,8 +247,8 @@ const validateAndNext = async (e: React.FormEvent) => {
               onClick={(e) => {handlePrev(e)}}
               className={
                 origin === "footer"
-                  ? "w-full sm:w-auto ring-1 ring-white/30"
-                  : "w-full sm:w-auto bg-white/40 ring-1 ring-white"
+                  ? "w-full sm:w-auto font-semibold ring-1 ring-white/30"
+                  : "w-full sm:w-auto font-semibold bg-white/40 ring-1 ring-white"
               }
             >
               <ArrowLeftIcon />
@@ -263,7 +258,7 @@ const validateAndNext = async (e: React.FormEvent) => {
             <Button
               color="primary"
               radius="full"
-              className="w-full sm:w-auto"
+              className="w-full sm:w-auto font-semibold"
               type="button"
               onClick={(e) => {validateAndNext(e)}}
               isLoading={loading}

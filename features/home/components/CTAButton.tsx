@@ -47,7 +47,7 @@ export default function CTAButton({
         <span className="inline-flex size-8 items-center justify-center rounded-full bg-black text-white">
           <ArrowRightIcon/>
         </span>
-        <span className="font-medium">{text}</span>
+        <span className="font-semibold">{text}</span>
       </Button>
     </motion.div>
   );

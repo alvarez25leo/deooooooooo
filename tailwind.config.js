@@ -16,6 +16,9 @@ const config = {
         secondary: {
           DEFAULT: 'rgba(255, 255, 255, 0.1)',
         },
+        brand: {
+          DEFAULT: '#E82438',
+        },
       },
       fontFamily: {
         cairo: ["var(--font-cairo)"],

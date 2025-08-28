@@ -15,10 +15,11 @@ export default function WhatsAppButton({ children, className, handleClick }: Wha
       radius="full"
       color={"secondary"}
       onClick={handleClick}
-      className={`bg-[#1DAB6133] text-[#555555] ring-1 ring-white h-14 w-full sm:w-auto hover:bg-[#1DAB6180] hover:text-white ${className || ""}`}
+      className={`bg-[#1DAB6196] font-semibold text-white h-14 px-10 w-full sm:w-auto shadow-[0px_8px_32px_-3px_#1DAB61BD,0px_2px_32px_6px_#1DAB6133] ${className || ""}`}
     >
-      {children || "Empezar ahora"}
+      {children || "Descúbrelo en WhatsApp"}
       <WhatsAppLogo />
     </Button>
   );
+
 }

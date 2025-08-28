@@ -5,7 +5,7 @@ import HeadlineRise from "@/components/animations/HeadlineRise";
 export default function InstructionsSection() {
 
     return (
-        <section className="w-full flex flex-col md:flex-row gap-10 md:gap-10 mx-auto max-w-6xl my-30 md:my-40 wrap">
+        <section className="w-full flex flex-col items-center md:flex-row gap-10 md:gap-10 mx-auto max-w-6xl my-30 md:my-40 wrap">
             <div className="text-5xl flex-1">
                 <HeadlineRise from="left">
                     <span className="font-bold">Aprende en 3 pasos simples,</span>

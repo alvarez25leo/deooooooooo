@@ -24,18 +24,18 @@ export default function StepperHeader({
 }: StepperHeaderProps) {
   return (
     <div
-      className={["mb-15 flex flex-row space-between", className].join(" ")}>
+      className={["mb-10 flex flex-row space-between", className].join(" ")}>
       <div className="w-full">
         <h2 className={["text-2xl md:text-3xl font-bold", titleClassName].join(" ")}>{title}</h2>
-        <p className={["text-base md:text-lg text-[#555555] mt-4", descriptionClassName].join(" ")}>{description}</p>
+        <p className={["text-base md:text-lg text-[#555555] mt-2", descriptionClassName].join(" ")}>{description}</p>
       </div>
       {showStepDots && (
         <div className="mb-2">
           <StepDots
             total={stepDotTotal ?? 0}
             current={stepDotCurrent ?? 0}
-            colorActive="#FD88FF66"
-            colorDefault="#ffffff"
+            colorActive="#FD88FF"
+            colorDefault="#9494944D"
           />
         </div>
       )}

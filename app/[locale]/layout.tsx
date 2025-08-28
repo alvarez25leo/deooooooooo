@@ -40,7 +40,7 @@ export default function RootLayout({
       <head />
       <body
         className={clsx(
-          "min-h-screen font-sans antialiased relative",
+          "min-h-screen font-cairo antialiased relative",
           fontCairo.variable,
         )}
       >

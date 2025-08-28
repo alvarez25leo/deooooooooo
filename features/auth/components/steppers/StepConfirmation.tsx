@@ -14,15 +14,15 @@ export default function StepConfirmation({ origin, username }: StepConfirmationP
   };
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col w-50%">
         <StepperHeader
-        title={`¡Listo, ${username}🎉!`}
-        description="Tu perfil ya está configurado y en unos segundos recibirás en WhatsApp tu primer concepto hecho a tu medida ✨. Prepárate, porque lo que viene te va a encantar 😍."
-        showStepDots={origin === "footer" ? false : true}
-        titleClassName={origin === "footer" ? "text-white" : ""}
-        descriptionClassName={origin === "footer" ? "text-white" : ""}
+          title={`¡Listo, ${username}🎉!`}
+          description="Tu perfil ya está configurado y en unos segundos recibirás en WhatsApp tu primer concepto hecho a tu medida ✨. Prepárate, porque lo que viene te va a encantar 😍."
+          showStepDots={origin === "footer" ? false : true}
+          titleClassName={origin === "footer" ? "text-white text-center text-3xl mt-10" : "text-center text-3xl"}
+          descriptionClassName={origin === "footer" ? "text-white text-center font-semibold mt-5" : "text-center font-semibold mt-10"}
         />
-        <div className="flex justify-center">
+        <div className="flex justify-center mb-10">
             <WhatsAppButton  handleClick={handleWhatsApp} className={origin === "footer" ? "text-white ring-0" : ""} />
         </div>
 

@@ -19,6 +19,9 @@ const config = {
         brand: {
           DEFAULT: '#E82438',
         },
+        dark: {
+          DEFAULT: '#1E1E1E',
+        },
       },
       fontFamily: {
         cairo: ["var(--font-cairo)"],

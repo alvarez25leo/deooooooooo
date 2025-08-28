@@ -10,12 +10,17 @@ interface StepIdentityProps {
 }
 
 export default function StepIdentity({ formik, origin }: StepIdentityProps) {
+
+  const classNameError = origin === "footer" ? "text-white text-center px-2 py-4 rounded-2xl bg-brand/10 mb-5" : "";
+
   return (
     <>
       <StepperHeader
         title="Identificación"
         description="Primero, cuéntanos quién eres"
         showStepDots={true}
+        stepDotTotal={4}
+        stepDotCurrent={1}
         titleClassName={origin === "footer" ? "text-white" : ""}
         descriptionClassName={origin === "footer" ? "text-white" : ""}
       />
@@ -50,7 +55,7 @@ export default function StepIdentity({ formik, origin }: StepIdentityProps) {
           {(!!formik.errors.fullName && formik.touched.fullName || 
             !!formik.errors.email && formik.touched.email ||
             !!formik.errors.phone && formik.touched.phone)  && (
-            <ErrorMessage className={origin === "footer" ? "mb-3 mx-10 text-center" : ""} message="Parece que hay algunos campos que no están completos 😅." />
+            <ErrorMessage className={classNameError} message="¡Casi lo logras! Solo falta completar todos los campos obligatorios ✍️." />
           )}
       </div>
     </>

@@ -41,7 +41,7 @@ export default function HeroSection() {
       ) : (
         <div className="w-full mx-auto max-w-6xl mx-auto max-w-7xl pt-10 px-6">
           <div  
-            className="w-full rounded-2xl p-6 md:p-8 ring-1 ring-white/30"
+            className="w-full rounded-2xl p-6 md:p-8 bg-white/70"
             style={{
               boxShadow: "0px 8px 45.1px 34px #FD88FF26, 0px -8px 45px 34px #FFA88826"
             }}

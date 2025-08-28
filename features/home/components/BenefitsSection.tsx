@@ -26,7 +26,7 @@ export default function BenefitsSection() {
                         <span className="font-extralight">solo mensajes breves y claros</span>
                     </HeadlineRise>
                 </div>
-                <div className="font-semibold text-lg flex-1">
+                <div className="font-semibold text-xl flex-1">
                     <div className="md:pl-30 text-justify">
                         Vocaria está hecho para personas curiosas que quieren aprender todos los días de manera práctica, sin apps nuevas y sin perder tiempo.
                     </div>
@@ -35,10 +35,10 @@ export default function BenefitsSection() {
             <div className="flex flex-col md:flex-row gap-5 md:gap-20">
                 {benefits.map((benefit, idx) => (
                     <div key={idx} className="flex flex-1 flex-col gap-1">
-                        <div className="font-bold">
+                        <div className="font-bold text-lg">
                             {benefit.title}
                         </div>
-                        <p className="font-normal text-sm text-justify">{benefit.description}</p>
+                        <p className="text-base text-justify">{benefit.description}</p>
                     </div>
                 ))}
             </div>

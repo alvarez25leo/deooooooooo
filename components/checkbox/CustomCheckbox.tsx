@@ -13,14 +13,14 @@ export const CustomCheckbox = ({variant = "primary", ...props}: Props) => {
   const checkbox = tv({
     slots: {
       // ——— estilos base por defecto (primary) ———
-      base: "border-0 bg-white/40 ring-1 ring-white/50 hover:bg-white/50 h-12 shadow-md",
-      content: "text-[#555555]",
+      base: "border-0 bg-white hover:bg-primary h-14 shadow-md",
+      content: "text-dark font-semibold",
     },
     variants: {
       isSelected: {
         true: {
-          base: "border-primary bg-primary bg-[#FD88FF33] hover:bg-[#FD88FF33]",
-          content: "text-[#555555]",
+          base: "border-primary bg-primary",
+          content: "text-dark",
         },
       },
       isFocusVisible: {
@@ -44,7 +44,7 @@ export const CustomCheckbox = ({variant = "primary", ...props}: Props) => {
         variant: "secondary",
         isSelected: true,
         class: {
-            base: "bg-[#FD88FF33]",
+            base: "bg-primary",
             content: "text-white",
         },
       },
@@ -78,7 +78,6 @@ export const CustomCheckbox = ({variant = "primary", ...props}: Props) => {
           content: styles.content(),
         }}
         color={variant === "secondary" ? "secondary" : "primary"}
-        startContent={isSelected ? <CheckIcon fill={variant === "secondary" ? "white" : "#555555"} /> : null}
         variant={variant === "primary" ? "flat" : undefined}
         {...safeLabelProps}
       >

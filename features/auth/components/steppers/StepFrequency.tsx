@@ -16,9 +16,11 @@ export default function StepFrequency({ username, origin, formik }: StepFrequenc
       <StepperHeader
         title={`${username}, ¿Cada cuánto quieres recibir tus aprendizajes?`}
         description="Elige el tono de comunicación que más encaje contigo."
-        showStepDots={origin === "footer" ? false : true}
         titleClassName={origin === "footer" ? "text-white" : ""}
         descriptionClassName={origin === "footer" ? "text-white" : ""}
+        showStepDots={origin === "footer" ? false : true}
+        stepDotTotal={4}
+        stepDotCurrent={4}
       />
       <div className="flex flex-col  gap-4 md:gap-4">
         <CheckboxGroupComponent

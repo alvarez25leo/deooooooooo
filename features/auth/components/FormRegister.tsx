@@ -221,54 +221,61 @@ const validateAndNext = async (e: React.FormEvent) => {
   return (
     <form onSubmit={formik.handleSubmit} className="flex w-full flex-col gap-10">
       <div className="w-full">{renderStep()}</div>
-
-      <div className={`flex flex-col justify-end gap-4 sm:flex-row sm:gap-6 ${origin === "footer" ? "md:justify-center" : ""}`}>
-        {step === 0 && (
+      {step === 0 && (
+        <div className="flex flex-col justify-end gap-4 sm:flex-row sm:gap-6">
           <Button
             color="primary"
             radius="full"
-            className="w-full sm:w-auto"
+            className={
+              origin === "footer"
+                ? "w-full sm:w-auto font-semibold text-dark"
+                : "w-full sm:w-auto font-semibold bg-dark text-white"
+            }
             type="button"
             onClick={(e) => {validateAndNext(e)}}
             isLoading={loading}
           >
-            <span className="font-semibold">Continuar</span>
-            <ArrowRightIcon />
+            <span>Continuar</span>
+            <ArrowRightIcon fill="currentColor"/>
           </Button>
-        )}
+        </div>
+      )}
 
-        {step > 0 && step < 4 && (
-          <>
-            <Button
-              type="button"
-              variant={origin === "footer" ? undefined : "flat"}
-              radius="full"
-              color={origin === "footer" ? "secondary" : undefined}
-              onClick={(e) => {handlePrev(e)}}
-              className={
-                origin === "footer"
-                  ? "w-full sm:w-auto font-semibold ring-1 ring-white/30"
-                  : "w-full sm:w-auto font-semibold bg-white/40 ring-1 ring-white"
-              }
-            >
-              <ArrowLeftIcon />
-              <span>Regresar</span>
-            </Button>
+      {step > 0 && step < 4 && (
+        <div className="flex flex-col justify-end gap-4 sm:flex-row sm:gap-6">
+          <Button
+            type="button"
+            variant={origin === "footer" ? undefined : undefined}
+            radius="full"
+            color={origin === "footer" ? "secondary" : undefined}
+            onClick={(e) => {handlePrev(e)}}
+            className={
+              origin === "footer"
+                ? "w-full sm:w-auto font-semibold text-primary border-2 border-primary"
+                : "w-full sm:w-auto font-semibold bg-[#97979775]"
+            }
+          >
+            <ArrowLeftIcon />
+            <span>Regresar</span>
+          </Button>
 
-            <Button
-              color="primary"
-              radius="full"
-              className="w-full sm:w-auto font-semibold"
-              type="button"
-              onClick={(e) => {validateAndNext(e)}}
-              isLoading={loading}
-            >
-              <span className="font-medium">{step === 3 ? "Enviar" : "Continuar"}</span>
-              <ArrowRightIcon />
-            </Button>
-          </>
-        )}
-      </div>
+          <Button
+            color="primary"
+            radius="full"
+            className={
+              origin === "footer"
+                ? "w-full sm:w-auto font-semibold text-dark"
+                : "w-full sm:w-auto font-semibold bg-dark text-white"
+            }
+            type="button"
+            onClick={(e) => {validateAndNext(e)}}
+            isLoading={loading}
+          >
+            <span>Continuar</span>
+            <ArrowRightIcon fill="currentColor"/>
+          </Button>
+        </div>
+      )}
     </form>
   );
 }

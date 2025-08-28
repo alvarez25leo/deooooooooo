@@ -18,7 +18,7 @@ export default function RegisterSection() {
                 <p className="mt-2">Elige cómo quieres que te hable, qué temas prefieres y la dificultad que más te convenga.</p>
             </div>
             <div className="flex flex-1 flex-col md:flex-row gap-5 md:gap-20">
-                <div className="w-full rounded-2xl p-6 md:p-8 ring-1 ring-white/30 shadow-2xl shadow-black/40">
+                <div className="w-full rounded-2xl p-6 md:p-8 shadow-2xl shadow-[0px_-31px_126.4px_-6px_#FD88FF4D] bg-dark/80">
                     <FormRegister origin="footer"/>
                 </div>
             </div>

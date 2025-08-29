@@ -13,6 +13,12 @@ interface StepIdentityProps {
 
 export default function StepIdentity({ formik, origin, errorPhone, errorEmail, errorApi }: StepIdentityProps) {
 
+  const clearFieldError = (field: string) => {
+    if (formik.errors[field]) {
+      formik.setFieldError(field, undefined);
+    }
+  };
+
   return (
     <>
       <StepperHeader
@@ -33,6 +39,7 @@ export default function StepIdentity({ formik, origin, errorPhone, errorEmail, e
             onChange={formik.handleChange}
             value={formik.values.fullName}
             isError={!!formik.errors.fullName && formik.touched.fullName}
+            onFocus={() => clearFieldError('fullName')}
           />
           <CustomInput
             placeholder="Correo electrónico"
@@ -41,6 +48,7 @@ export default function StepIdentity({ formik, origin, errorPhone, errorEmail, e
             value={formik.values.email}
             onChange={formik.handleChange}
             isError={(!!formik.errors.email && formik.touched.email)||errorEmail}
+            onFocus={() => clearFieldError('email')}
           />
           <PhoneInput
             value={formik.values.phone}
@@ -48,6 +56,7 @@ export default function StepIdentity({ formik, origin, errorPhone, errorEmail, e
             isError={(!!formik.errors.phone && formik.touched.phone)||errorPhone}
             theme={origin === "footer" ? "secondary" : "primary"}
             touched={formik.touched.phone}
+            onFocus={() => clearFieldError('phone')}
           />
         </div>
         {origin === "footer" && (

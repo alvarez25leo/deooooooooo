@@ -10,6 +10,7 @@ interface PhoneInputProps {
   theme?: "primary" | "secondary";
   touched?: boolean;
   isError?: boolean;
+  onFocus?: (e: React.FocusEvent<HTMLInputElement>) => void;
 }
 
 //Rule
@@ -25,7 +26,8 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
   isInvalid,
   theme = "primary",
   touched,
-  isError
+  isError,
+  onFocus,
 }) => (
   <CustomInput
     isRequired
@@ -52,6 +54,8 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
     maxLength={11}
     inputMode="numeric"
     pattern="[0-9 ]*"
+    onFocus={onFocus}
+    
   />
 );
 

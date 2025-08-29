@@ -44,14 +44,10 @@ export default function StepDots({
 
         const activeStyle: React.CSSProperties = {
           background: colorActive,
-          boxShadow: `4px 4px 4px 0px #0000000D`,
         };
 
         const inactiveStyle: React.CSSProperties = {
           background: colorDefault,
-          boxShadow: `4px 4px 4px 0px #0000000D`,
-          border: `1px solid ${colorDefault}`,
-          opacity: 0.6
         };
 
         return (

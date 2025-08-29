@@ -9,31 +9,29 @@ export default function CustomInput({ theme = "primary", isError, ...props }: Cu
   let themeStyles =
     theme === "primary"
       ? {
-          inputWrapper: "bg-white/40 backdrop-blur-md shadow-lg border-0 ring-1 ring-white h-14",
+          inputWrapper: "bg-white shadow-[0_8px_32px_0_rgba(35,39,47,0.06)] border-0 h-14",
           label: "text-[#555555]",
-          input: "text-[#555555]",
+          input: "text-[#555555] placeholder:text-[#555555]",
         }
       : {
-          inputWrapper: "bg-white/10 backdrop-blur-md shadow-lg border-0 h-14",
-          label: "text-white",
-          input: "text-white",
+          inputWrapper: "bg-white/10 border-0 h-14",
+          label: "text-white ",
+          input: "text-white placeholder:text-white",
         };
 
   if (isError) {
     themeStyles = {
       ...themeStyles,
-      inputWrapper: `${themeStyles.inputWrapper} ${theme === "primary" ? "ring-0 bg-brand/40 shadow-brand/12" : "border-2 border-[#E02D3C] bg-brand/10 shadow-brand/12 focus:outline-none focus:ring-0"} `,
-      label: "text-white",
-      input: "text-white",
+      inputWrapper: `${themeStyles.inputWrapper} ${theme === "primary" ? "bg-brand/8 border-0 ring-2 ring-brand/60" : "bg-brand/10 ring-2 ring-brand"} `,
+      input: `${theme === "primary" ? "" : "text-white placeholder:text-white"}`,
     };
   }
 
   return (
     <Input
-        labelPlacement="inside"
+        color="secondary"
         radius="full"
         variant="faded"
-        {...(theme === "secondary" || isError ? { color: "primary" } : {})}
         classNames={themeStyles}
         {...props}
     />

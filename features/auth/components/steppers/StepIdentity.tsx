@@ -18,7 +18,7 @@ export default function StepIdentity({ formik, origin }: StepIdentityProps) {
       <StepperHeader
         title="Identificación"
         description="Primero, cuéntanos quién eres"
-        showStepDots={true}
+        showStepDots={origin === "footer" ? false : true}
         stepDotTotal={4}
         stepDotCurrent={1}
         titleClassName={origin === "footer" ? "text-white" : ""}
@@ -27,8 +27,7 @@ export default function StepIdentity({ formik, origin }: StepIdentityProps) {
       <div className={origin === "footer" ? "flex flex-col-reverse gap-2" : "flex flex-col gap-2"}>
         <div className={origin === "footer" ? "flex flex-col gap-4" : "flex flex-col md:flex-row gap-4 md:gap-4"}>
           <CustomInput
-            isRequired
-            label="Nombre Completo"
+            placeholder="Nombre Completo"
             name='fullName'
             theme={origin === "footer" ? "secondary" : "primary"}
             onChange={formik.handleChange}
@@ -36,8 +35,7 @@ export default function StepIdentity({ formik, origin }: StepIdentityProps) {
             isError={!!formik.errors.fullName && formik.touched.fullName}
           />
           <CustomInput
-            isRequired
-            label="Correo electrónico"
+            placeholder="Correo electrónico"
             name='email'
             theme={origin === "footer" ? "secondary" : "primary"}
             value={formik.values.email}

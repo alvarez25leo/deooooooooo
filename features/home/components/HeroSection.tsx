@@ -19,7 +19,7 @@ export default function HeroSection() {
   return (
     <section className="w-full flex gap-2 items-center justify-center flex-col">
       {!startedFromCta && (
-        <div className="bg-white shadow-lg p-2 rounded-full text-center mb-4">
+        <div className="bg-white shadow-lg px-4 py-3 rounded-full text-center mb-4">
           MICROAPRENDIZAJE PERSONALIZADO EN WHATSAPP
         </div>
       )}
@@ -32,9 +32,11 @@ export default function HeroSection() {
 
       {!startedFromCta ? (
         <>
-          <p className="text-center max-w-lg text-base my-2">
-            Recibe palabras y conceptos breves, con ejemplos claros y adaptados a tu estilo. Todo en mensajes cortos, sin apps nuevas y sin esfuerzo extra.
-          </p>
+          <HeadlineRise from="up">
+            <p className="text-center max-w-2xl text-lg my-2">
+              Recibe palabras y conceptos breves, con ejemplos claros y adaptados a tu estilo. Todo en mensajes cortos, sin apps nuevas y sin esfuerzo extra.
+            </p>
+          </HeadlineRise>
           <CTAButton onClick={handleShowRegister} text="Empieza ahora" className="mt-4" animate={true} />
           <LearningFeed />
         </>

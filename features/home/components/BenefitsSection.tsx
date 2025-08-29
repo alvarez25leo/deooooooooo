@@ -27,19 +27,23 @@ export default function BenefitsSection() {
                     </HeadlineRise>
                 </div>
                 <div className="font-semibold text-xl flex-1">
+                    <HeadlineRise from="right">
                     <div className="md:pl-30 text-justify">
                         Vocaria está hecho para personas curiosas que quieren aprender todos los días de manera práctica, sin apps nuevas y sin perder tiempo.
                     </div>
+                    </HeadlineRise>
                 </div>
             </div>
             <div className="flex flex-col md:flex-row gap-5 md:gap-20">
                 {benefits.map((benefit, idx) => (
+                    <HeadlineRise from="up" key={idx}>
                     <div key={idx} className="flex flex-1 flex-col gap-1">
                         <div className="font-bold text-lg">
                             {benefit.title}
                         </div>
                         <p className="text-base text-justify">{benefit.description}</p>
                     </div>
+                    </HeadlineRise>
                 ))}
             </div>
         </section>

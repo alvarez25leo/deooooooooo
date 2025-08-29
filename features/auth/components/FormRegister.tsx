@@ -63,7 +63,6 @@ export default function FormRegister({origin}: {origin?: string}) {
   const firstNameCapitalized = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
 
 const handleRegisterStep1 = async () => {
-  console.log("Register Step 1", isStepDirty(0));
   if (userId && !isStepDirty(0)) {
     setStep(1);
     resetErrors();
@@ -91,9 +90,10 @@ const handleRegisterStep1 = async () => {
       }
     }
   } catch (err: any) {
-    if (err?.error) {
-      setErrorPhone(!!err.error.phone_exists);
-      setErrorEmail(!!err.error.email_exists);
+    const errDetail = err?.response?.data?.detail;
+    if (errDetail) {
+      setErrorPhone(!!errDetail.phone_exists);
+      setErrorEmail(!!errDetail.email_exists);
     } else {
       setErrorApi(true);
     }
@@ -225,15 +225,14 @@ const validateAndNext = async (e: React.FormEvent) => {
         setLoading(false);
       }
       if (step > 0 && step < 4) {
-        console.log("Register Step 2", isStepDirty(1));
-          if (isStepDirty(step)) {
-            setLoading(true);
-            await handleRegisterSubscriptionStep(step);
-            setFormInitialValues(formik.values);
-            setLoading(false);
-          }
-          setStep((s) => s + 1);
-          resetErrors();
+        if (isStepDirty(step)) {
+          setLoading(true);
+          await handleRegisterSubscriptionStep(step);
+          setFormInitialValues(formik.values);
+          setLoading(false);
+        }
+        setStep((s) => s + 1);
+        resetErrors();
       }
     }
 };
@@ -271,7 +270,7 @@ const validateAndNext = async (e: React.FormEvent) => {
               circle1="text-white opacity-100"
             />
           )}
-          {origin !== "footer" && (
+          {(origin !== "footer") && !loading && (
             <div className="flex-1">
               <StepIdentityError
                 formik={formik}

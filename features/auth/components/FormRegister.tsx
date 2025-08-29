@@ -56,13 +56,15 @@ export default function FormRegister({origin}: {origin?: string}) {
     onSubmit: () => {},
     validateOnBlur: true,
     validateOnChange: false,
+    enableReinitialize: true
   });
 
   const firstName = formik.values.fullName.split(" ")[0] || "";
   const firstNameCapitalized = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
 
 const handleRegisterStep1 = async () => {
-  if (userId) {
+  console.log("Register Step 1", isStepDirty(0));
+  if (userId && !isStepDirty(0)) {
     setStep(1);
     resetErrors();
     return;
@@ -84,7 +86,7 @@ const handleRegisterStep1 = async () => {
       if(response["missing_fields"]) {
         shouldRedirectStepByMissingFields(response["missing_fields"]);
       }else{
-        setStep(4);
+        setStep(1);
         resetErrors();
       }
     }
@@ -223,14 +225,17 @@ const validateAndNext = async (e: React.FormEvent) => {
         setLoading(false);
       }
       if (step > 0 && step < 4) {
-        setLoading(true);
-        await handleRegisterSubscriptionStep(step);
-        setLoading(false);
-        setStep((s) => s + 1);
-        resetErrors();
+        console.log("Register Step 2", isStepDirty(1));
+          if (isStepDirty(step)) {
+            setLoading(true);
+            await handleRegisterSubscriptionStep(step);
+            setFormInitialValues(formik.values);
+            setLoading(false);
+          }
+          setStep((s) => s + 1);
+          resetErrors();
       }
-
-  }
+    }
 };
 
   const handlePrev = (e: React.FormEvent) => {
@@ -238,6 +243,13 @@ const validateAndNext = async (e: React.FormEvent) => {
     if (step > 0) setStep((s) => s - 1);
     resetErrors();
   };
+
+  function isStepDirty(step: number): boolean {
+    const fields = STEP_FIELDS[step] ?? [];
+    return fields.some(
+      (field) => formik.values[field] !== formik.initialValues[field]
+    );
+  }
 
   const resetErrors = () => {
     if (errorPhone || errorEmail || errorApi) {

@@ -19,6 +19,8 @@ import { registerSubscription } from "@/features/auth/services/register-subscrip
 import {useFormik} from "formik";
 import * as Yup from "yup";
 import { RegisterFormDefaults, registerFormInitialValues } from "@/features/auth/interfaces/RegisterForm";
+import StepIdentityError from "./steppers/StepRegisterError";
+import Loading from "@/components/loadings/loading";
 
 const validationSchema = Yup.object({
   fullName: Yup.string().trim().min(3, "Ingresa tu nombre completo").required("El nombre es obligatorio"),
@@ -44,6 +46,9 @@ export default function FormRegister({origin}: {origin?: string}) {
   const [formInitialValues, setFormInitialValues] = React.useState<RegisterFormDefaults>(registerFormInitialValues);
   const [userId, setUserId] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState<boolean>(false);
+  const [errorPhone, setErrorPhone] = React.useState<boolean>(false);
+  const [errorEmail, setErrorEmail] = React.useState<boolean>(false);
+  const [errorApi, setErrorApi] = React.useState<boolean>(false);
 
   const formik = useFormik<RegisterFormDefaults>({
     initialValues: formInitialValues,
@@ -59,26 +64,36 @@ export default function FormRegister({origin}: {origin?: string}) {
 const handleRegisterStep1 = async () => {
   if (userId) {
     setStep(1);
+    resetErrors();
     return;
-  };
+  }
   const { fullName, email, phone } = formik.values;
-  const response = await registerUser({
-    name: fullName,
-    email,
-    phone_number: phone,
-    dial_code: "+51",
-    job: "",
-    language: "es",
-    origin: "web"
-  });
-
-  if (response && response["user_id"]) {
-    updateInitialValuesFromApi(response);
-    setUserId(response["user_id"]);
-    if(response["missing_fields"]) {
-      shouldRedirectStepByMissingFields(response["missing_fields"]);
-    }else{
-      setStep(1);
+  try {
+    const response = await registerUser({
+      name: fullName,
+      email,
+      phone_number: phone,
+      dial_code: "+51",
+      job: "",
+      language: "es",
+      origin: "web"
+    });
+    if (response && response["user_id"]) {
+      updateInitialValuesFromApi(response);
+      setUserId(response["user_id"]);
+      if(response["missing_fields"]) {
+        shouldRedirectStepByMissingFields(response["missing_fields"]);
+      }else{
+        setStep(4);
+        resetErrors();
+      }
+    }
+  } catch (err: any) {
+    if (err?.error) {
+      setErrorPhone(!!err.error.phone_exists);
+      setErrorEmail(!!err.error.email_exists);
+    } else {
+      setErrorApi(true);
     }
   }
 };
@@ -98,6 +113,9 @@ const handleRegisterStep1 = async () => {
           <StepIdentity
             formik={formik}
             origin={origin}
+            errorPhone={errorPhone}
+            errorEmail={errorEmail}
+            errorApi={errorApi}
           />
         );
       case 1:
@@ -169,7 +187,7 @@ const handleRegisterSubscriptionStep = async (step: number) => {
   try {
     await registerSubscription(payload);
   } catch (err) {
-    // Optionally handle error (show message, etc.)
+    setErrorApi
   }
 };
 
@@ -185,6 +203,7 @@ function shouldRedirectStepByMissingFields(missingFields: string[]) {
     } else {
       setStep(4);
     }
+    resetErrors();
   }
 }
 
@@ -208,6 +227,7 @@ const validateAndNext = async (e: React.FormEvent) => {
         await handleRegisterSubscriptionStep(step);
         setLoading(false);
         setStep((s) => s + 1);
+        resetErrors();
       }
 
   }
@@ -216,64 +236,95 @@ const validateAndNext = async (e: React.FormEvent) => {
   const handlePrev = (e: React.FormEvent) => {
     e.preventDefault();
     if (step > 0) setStep((s) => s - 1);
+    resetErrors();
+  };
+
+  const resetErrors = () => {
+    if (errorPhone || errorEmail || errorApi) {
+      setErrorPhone(false);
+      setErrorEmail(false);
+      setErrorApi(false);
+    }
   };
 
   return (
     <form onSubmit={formik.handleSubmit} className="flex w-full flex-col gap-10">
       <div className="w-full">{renderStep()}</div>
-      {step === 0 && (
-        <div className="flex flex-col justify-end gap-4 sm:flex-row sm:gap-6">
-          <Button
-            color="primary"
-            radius="full"
-            className={
-              origin === "footer"
-                ? "w-full sm:w-auto font-semibold text-dark"
-                : "w-full sm:w-auto font-semibold bg-dark text-white"
-            }
-            type="button"
-            onClick={(e) => {validateAndNext(e)}}
-            isLoading={loading}
-          >
-            <span>Continuar</span>
-            <ArrowRightIcon fill="currentColor"/>
-          </Button>
-        </div>
-      )}
+      {step !== 4 && (
+        <div className="flex flex-col md:flex-row justify-between align-center gap-4">
+          {loading && (
+            <Loading 
+              variant="simple" 
+              className="bg-dark/5 p-3 rounded-xl max-w-18 mx-auto" 
+              circle1="text-white opacity-100"
+            />
+          )}
+          {origin !== "footer" && (
+            <div className="flex-1">
+              <StepIdentityError
+                formik={formik}
+                errorPhone={errorPhone}
+                errorEmail={errorEmail}
+                errorApi={errorApi}
+                origin={origin}
+            />
+            </div>
+          )}
+          <div className="flex flex-col justify-end gap-4 sm:flex-row sm:gap-6 flex-1 items-center">
+            {step === 0 && (
+              <Button
+                color="primary"
+                radius="full"
+                className={
+                  origin === "footer"
+                    ? "w-full sm:w-auto font-semibold text-dark"
+                    : "w-full sm:w-auto font-semibold bg-dark text-white"
+                }
+                type="button"
+                onClick={(e) => {validateAndNext(e)}}
+                isLoading={loading}
+              >
+                <span>Continuar</span>
+                <ArrowRightIcon fill="currentColor"/>
+              </Button>
+            )}
 
-      {step > 0 && step < 4 && (
-        <div className="flex flex-col justify-end gap-4 sm:flex-row sm:gap-6">
-          <Button
-            type="button"
-            variant={origin === "footer" ? undefined : undefined}
-            radius="full"
-            color={origin === "footer" ? "secondary" : undefined}
-            onClick={(e) => {handlePrev(e)}}
-            className={
-              origin === "footer"
-                ? "w-full sm:w-auto font-semibold text-primary border-2 border-primary"
-                : "w-full sm:w-auto font-semibold bg-[#97979775]"
-            }
-          >
-            <ArrowLeftIcon />
-            <span>Regresar</span>
-          </Button>
+            {step > 0 && step < 4 && (
+              <>
+                <Button
+                  type="button"
+                  variant={origin === "footer" ? undefined : undefined}
+                  radius="full"
+                  color={origin === "footer" ? "secondary" : undefined}
+                  onClick={(e) => {handlePrev(e)}}
+                  className={
+                    origin === "footer"
+                      ? "w-full sm:w-auto font-semibold text-primary border-2 border-primary"
+                      : "w-full sm:w-auto font-semibold bg-[#97979775]"
+                  }
+                >
+                  <ArrowLeftIcon />
+                  <span>Regresar</span>
+                </Button>
 
-          <Button
-            color="primary"
-            radius="full"
-            className={
-              origin === "footer"
-                ? "w-full sm:w-auto font-semibold text-dark"
-                : "w-full sm:w-auto font-semibold bg-dark text-white"
-            }
-            type="button"
-            onClick={(e) => {validateAndNext(e)}}
-            isLoading={loading}
-          >
-            <span>Continuar</span>
-            <ArrowRightIcon fill="currentColor"/>
-          </Button>
+                <Button
+                  color="primary"
+                  radius="full"
+                  className={
+                    origin === "footer"
+                      ? "w-full sm:w-auto font-semibold text-dark"
+                      : "w-full sm:w-auto font-semibold bg-dark text-white"
+                  }
+                  type="button"
+                  onClick={(e) => {validateAndNext(e)}}
+                  isDisabled={loading}
+                >
+                  <span>Continuar</span>
+                  <ArrowRightIcon fill="currentColor"/>
+                </Button>
+              </>
+            )}
+          </div>
         </div>
       )}
     </form>

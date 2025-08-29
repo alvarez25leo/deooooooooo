@@ -1,17 +1,17 @@
-import { Input } from "@heroui/input";
 import CustomInput from "@/components/inputs/CustomInput";
 import PhoneInput from "@/components/inputs/PhoneInput";
 import StepperHeader from "./StepperHeader";
-import ErrorMessage from "@/components/errors/ErrorMessage";
+import StepRegisterError from "./StepRegisterError";
 
 interface StepIdentityProps {
   formik: any;
   origin?: string;
+  errorPhone?: boolean;
+  errorEmail?: boolean;
+  errorApi?: boolean;
 }
 
-export default function StepIdentity({ formik, origin }: StepIdentityProps) {
-
-  const classNameError = origin === "footer" ? "text-white text-center px-2 py-4 rounded-2xl bg-brand/10 mb-5" : "";
+export default function StepIdentity({ formik, origin, errorPhone, errorEmail, errorApi }: StepIdentityProps) {
 
   return (
     <>
@@ -40,21 +40,25 @@ export default function StepIdentity({ formik, origin }: StepIdentityProps) {
             theme={origin === "footer" ? "secondary" : "primary"}
             value={formik.values.email}
             onChange={formik.handleChange}
-            isError={!!formik.errors.email && formik.touched.email}
+            isError={(!!formik.errors.email && formik.touched.email)||errorEmail}
           />
           <PhoneInput
             value={formik.values.phone}
             onChange={formik.handleChange}
-            isError={!!formik.errors.phone && formik.touched.phone}
+            isError={(!!formik.errors.phone && formik.touched.phone)||errorPhone}
             theme={origin === "footer" ? "secondary" : "primary"}
             touched={formik.touched.phone}
           />
         </div>
-          {(!!formik.errors.fullName && formik.touched.fullName || 
-            !!formik.errors.email && formik.touched.email ||
-            !!formik.errors.phone && formik.touched.phone)  && (
-            <ErrorMessage className={classNameError} message="¡Casi lo logras! Solo falta completar todos los campos obligatorios ✍️." />
-          )}
+        {origin === "footer" && (
+          <StepRegisterError
+            formik={formik}
+            errorPhone={errorPhone}
+            errorEmail={errorEmail}
+            errorApi={errorApi}
+            origin={origin}
+          />
+        )}
       </div>
     </>
   );

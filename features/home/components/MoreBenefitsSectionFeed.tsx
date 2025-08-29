@@ -9,25 +9,25 @@ export default function InstructionsFeed () {
     const instructions = [
         {
             title: " Fácil acceso:",
-            avatar: "/illustrations/emoji-phone.png",
+            avatar: "/illustrations/emoji-phone.webp",
             text: "Todo llega directo a tu WhatsApp.",
             logoPosition: "left" as const
         },
         {
             title: "Aprendizaje rápido:",
-            avatar: "/illustrations/emoji-ray.png",
+            avatar: "/illustrations/emoji-ray.webp",
             text: "Conceptos en minutos, no en horas.",
             logoPosition: "left" as const
         },
         {
             title: "Aprende Contenido personalizado:",
-            avatar: "/illustrations/emoji-happy.png",
+            avatar: "/illustrations/emoji-happy.webp",
             text: "Según tus intereses y tu estilo.",
             logoPosition: "left" as const
         },
         {
             title: "Recordatorios automáticos:",
-            avatar: "/illustrations/emoji-watch.png",
+            avatar: "/illustrations/emoji-watch.webp",
             text: "Para que no pierdas la constancia.",
             logoPosition: "left" as const
         },

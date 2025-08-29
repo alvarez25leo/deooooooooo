@@ -15,7 +15,7 @@ export default function MoreBenefitsSection() {
                     className="w-[70%] h-auto mx-auto"
                 />
                 <img
-                    src="/illustrations/phone.svg"
+                    src="/illustrations/phone.webp"
                     alt="Conversación en WhatsApp"
                     className="w-full h-auto mx-auto"
                 />

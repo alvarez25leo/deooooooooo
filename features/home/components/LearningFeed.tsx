@@ -11,13 +11,13 @@ export default function LearningFeed() {
         [
         {
                 userName: "Carlos Rodriguez",
-                userAvatar: "/users/user1.jpg",
+                userAvatar: "/users/user1.webp",
                 text: "¿Qué significa <i><b>churn rate</b></i> en ventas?",
                 logoPosition: "left" as const
             },
             {
                 userName: "Vocaria",
-                userAvatar: "/users/vocaria.svg",
+                userAvatar: "/users/vocaria.webp",
                 text: "Es la tasa de clientes que dejan de usar tu servicio en un período. Medirla ayuda a identificar fuga de clientes.",
                 logoPosition: "right" as const
             }
@@ -25,13 +25,13 @@ export default function LearningFeed() {
         [
             {
                 userName: "Paul Cam",
-                userAvatar: "/users/user2.jpg",
+                userAvatar: "/users/user2.webp",
                 text: "¿Qué es un <i><b>benchmark</b></i>?",
                 logoPosition: "left" as const
             },
         {
                 userName: "Vocaria",
-                userAvatar: "/users/vocaria.svg",
+                userAvatar: "/users/vocaria.webp",
                 text: "Aprendí Es comparar tu desempeño con el de empresas referentes de tu sector para encontrar mejoras. el ciclo de vida de los componentes.",
                 logoPosition: "right" as const
             }
@@ -39,13 +39,13 @@ export default function LearningFeed() {
         [
             {
                 userName: "Andrea De Las Casas",
-                userAvatar: "/users/user3.jpg",
+                userAvatar: "/users/user3.webp",
                 text: "Dame un ejemplo de <i><b>call to action</b></i>",
                 logoPosition: "left" as const
             },
             {
                 userName: "Vocaria",
-                userAvatar: "/users/vocaria.svg",
+                userAvatar: "/users/vocaria.webp",
                 text: "Un CTA es una frase que invita a actuar. Ejemplo: “<i><b>Regístrate gratis hoy” o “Compra ahora y obtén 10% de descuento</b></i>.",
                 logoPosition: "right" as const,
             }

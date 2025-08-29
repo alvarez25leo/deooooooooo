@@ -1,0 +1,7 @@
+
+input.autofill-dark:-webkit-autofill {
+  -webkit-text-fill-color: #555555 !important;
+}
+input.autofill-white:-webkit-autofill {
+  -webkit-text-fill-color: white !important;
+}

@@ -11,12 +11,12 @@ export default function CustomInput({ theme = "primary", isError, ...props }: Cu
       ? {
           inputWrapper: "bg-white shadow-[0_8px_32px_0_rgba(35,39,47,0.06)] border-0 h-14",
           label: "text-[#555555]",
-          input: "text-[#555555] placeholder:text-[#555555]",
+          input: "text-[#555555] placeholder:text-[#555555] autofill-dark",
         }
       : {
           inputWrapper: "bg-white/10 border-0 h-14",
           label: "text-white ",
-          input: "text-white placeholder:text-white",
+          input: "text-white placeholder:text-white autofill-white",
         };
 
   if (isError) {

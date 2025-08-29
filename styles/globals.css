@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./autofill.css";
 
 @import "@fontsource/namdhinggo/400.css";
 @import "@fontsource/namdhinggo/700.css";

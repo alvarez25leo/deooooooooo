@@ -329,7 +329,7 @@ const validateAndNext = async (e: React.FormEvent) => {
                   }
                   type="button"
                   onClick={(e) => {validateAndNext(e)}}
-                  isDisabled={loading}
+                  isLoading={loading}
                 >
                   <span>Continuar</span>
                   <ArrowRightIcon fill="currentColor"/>

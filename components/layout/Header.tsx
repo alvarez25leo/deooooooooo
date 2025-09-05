@@ -13,16 +13,20 @@ interface Props {
 
 export default function Header({className}: Props) {
     const setStartedFromCta = useCtaStore((s) => s.setStartedFromCta);
+    const startedFromCta = useCtaStore((s) => s.startedFromCta);
     const handleShowRegister = () => {
-        setStartedFromCta(true);
+        if (!startedFromCta) setStartedFromCta(true);
     };
+    const handleShowHome = () => {
+        if (startedFromCta) setStartedFromCta(false);
+    }
     return (
         <header
             className={["w-full bg-transparent h-15 md:h-20", className || ""].join(" ")}
         >
             <div className="mx-auto max-w-6xl px-4 py-4 md:py-6 flex items-center justify-between h-full">
-            <Link href="/" className="h-full w-auto">
-                <VocariaLogo />
+            <Link href="/" className="h-full w-auto" onClick={handleShowHome}>
+                <VocariaLogo/>
             </Link>
                 <CTAButton onClick={handleShowRegister} text="Empieza ahora" className="hidden md:flex" />
             </div>

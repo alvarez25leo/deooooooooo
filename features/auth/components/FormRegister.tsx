@@ -77,11 +77,11 @@ const handleRegisterStep1 = async () => {
       dial_code: "+51",
       job: "",
       language: "es",
-      origin: "web"
+      channel: "web"
     });
-    if (response && response["user_id"]) {
+    if (response && response["user_uuid"]) {
       updateInitialValuesFromApi(response);
-      setUserId(response["user_id"]);
+      setUserId(response["user_uuid"]);
       if(response["missing_fields"]) {
         shouldRedirectStepByMissingFields(response["missing_fields"]);
       }else{
@@ -169,7 +169,6 @@ const handleRegisterStep1 = async () => {
 const handleRegisterSubscriptionStep = async (step: number) => {
   let payload: any = {
     user_id: userId,
-    subscription_id: userId,
     topic_ids: null,
     frequency: null,
     response_detail: null,

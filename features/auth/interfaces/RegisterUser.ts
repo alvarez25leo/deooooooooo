@@ -5,5 +5,5 @@ export interface RegisterUserDTO {
   email: string;
   job: string;
   language: "es" | "en";
-  origin: "web";
+  channel: "web";
 }

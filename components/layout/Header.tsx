@@ -5,6 +5,8 @@ import CTAButton from "@/features/home/components/CTAButton";
 import VocariaLogo from "@/common/svgs/logo/VocariaLogo";
 import * as React from "react";
 import { useCtaStore } from "@/features/auth/stores/cta";
+import LoginModal from "@/features/auth/components/modals/LoginModal";
+import { useDisclosure } from "@heroui/modal";
 
 interface Props {
     className?: string;
@@ -12,11 +14,9 @@ interface Props {
 }
 
 export default function Header({className}: Props) {
+    const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const setStartedFromCta = useCtaStore((s) => s.setStartedFromCta);
     const startedFromCta = useCtaStore((s) => s.startedFromCta);
-    const handleShowRegister = () => {
-        if (!startedFromCta) setStartedFromCta(true);
-    };
     const handleShowHome = () => {
         if (startedFromCta) setStartedFromCta(false);
     }
@@ -28,8 +28,12 @@ export default function Header({className}: Props) {
             <Link href="/" className="h-full w-auto" onClick={handleShowHome}>
                 <VocariaLogo/>
             </Link>
-                <CTAButton onClick={handleShowRegister} text="Empieza ahora" className="hidden md:flex" />
+            <CTAButton onPress={onOpen} text="Iniciar sesión" className="hidden md:flex" />
             </div>
+            <LoginModal 
+              isOpen={isOpen}
+              onOpenChange={onOpenChange}
+            />
         </header>
     );
 }

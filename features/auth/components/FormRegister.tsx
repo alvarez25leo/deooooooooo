@@ -12,6 +12,7 @@ import ArrowRightIcon from "@/common/icons/arrows/ArrowRightIcon";
 import ArrowLeftIcon from "@/common/icons/arrows/ArrowLeftIcon";
 import { getTopics } from "@/features/auth/services/get-topics";
 import { TopicsResponse } from "@/features/auth/interfaces/topics";
+import { RegisterUserResponse } from "@/features/auth/interfaces/RegisterUser";
 import { registerUser } from "@/features/auth/services/register-user";
 import { registerSubscription } from "@/features/auth/services/register-subscription";
 
@@ -44,7 +45,7 @@ export default function FormRegister({origin}: {origin?: string}) {
   const [step, setStep] = React.useState(0);
   const [topics, setTopics] = React.useState<TopicsResponse>([]);
   const [formInitialValues, setFormInitialValues] = React.useState<RegisterFormDefaults>(registerFormInitialValues);
-  const [userId, setUserId] = React.useState<string | null>(null);
+  const [userId, setUserId] = React.useState<string | undefined>(undefined);
   const [loading, setLoading] = React.useState<boolean>(false);
   const [errorPhone, setErrorPhone] = React.useState<boolean>(false);
   const [errorEmail, setErrorEmail] = React.useState<boolean>(false);
@@ -70,7 +71,7 @@ const handleRegisterStep1 = async () => {
   }
   const { fullName, email, phone } = formik.values;
   try {
-    const response = await registerUser({
+    const response: RegisterUserResponse = await registerUser({
       name: fullName,
       email,
       phone_number: phone,
@@ -79,9 +80,9 @@ const handleRegisterStep1 = async () => {
       language: "es",
       channel: "web"
     });
-    if (response && response["user_uuid"]) {
+    if (response && (response["user_id"]|| response["user_uuid"])) {
       updateInitialValuesFromApi(response);
-      setUserId(response["user_uuid"]);
+      setUserId(response["user_id"] ?? response["user_uuid"]);
       if(response["missing_fields"]) {
         shouldRedirectStepByMissingFields(response["missing_fields"]);
       }else{
@@ -127,6 +128,7 @@ const handleRegisterStep1 = async () => {
             origin={origin}
             formik={formik}
             topics={topics}
+            errorApi={errorApi}
           />
         );
       case 2:
@@ -135,6 +137,7 @@ const handleRegisterStep1 = async () => {
             username={firstNameCapitalized}
             origin={origin}
             formik={formik}
+            errorApi={errorApi}
           />
         );
       case 3:
@@ -143,6 +146,7 @@ const handleRegisterStep1 = async () => {
             formik={formik}
             username={firstNameCapitalized}
             origin={origin}
+            errorApi={errorApi}
           />
         );
       case 4:
@@ -187,8 +191,10 @@ const handleRegisterSubscriptionStep = async (step: number) => {
   }
   try {
     await registerSubscription(payload);
+    setStep((s) => s + 1);
+    resetErrors();
   } catch (err) {
-    setErrorApi
+    setErrorApi(true);
   }
 };
 
@@ -230,8 +236,6 @@ const validateAndNext = async (e: React.FormEvent) => {
           setFormInitialValues(formik.values);
           setLoading(false);
         }
-        setStep((s) => s + 1);
-        resetErrors();
       }
     }
 };

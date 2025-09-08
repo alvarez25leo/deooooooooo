@@ -1,18 +1,17 @@
-import { useEffect } from "react";
 import StepperHeader from "./StepperHeader";
 import CheckboxGroupComponent from "@/components/checkbox/CheckboGroup";
-import ErrorMessage from "@/components/errors/ErrorMessage";
+import StepRegisterError from "./StepRegisterError";
 import { TopicsResponse } from "../../interfaces/topics";
-import { Topic } from "../../enums/topics";
 
 interface StepInterestsProps {
     username?: string;
     origin?: string;
     formik?: any;
     topics?: TopicsResponse | [];
+    errorApi?: boolean;
 }
 
-export default function StepInterests({ username, origin, formik, topics = [] }: StepInterestsProps) {
+export default function StepInterests({ username, origin, formik, topics = [], errorApi }: StepInterestsProps) {
 
   return (
     <>
@@ -25,8 +24,14 @@ export default function StepInterests({ username, origin, formik, topics = [] }:
         stepDotTotal={4}
         stepDotCurrent={2}
       />
-      <div className="flex flex-col  gap-4 md:gap-4">
-        
+      <div className="flex flex-col gap-2">
+        {origin === "footer" && (
+          <StepRegisterError
+            formik={formik}
+            errorApi={errorApi}
+            origin={origin}
+          />
+        )}
         <CheckboxGroupComponent
           items={topics}
           keyField="topic_id"
@@ -36,9 +41,6 @@ export default function StepInterests({ username, origin, formik, topics = [] }:
           defaultSelected={formik.values.interests}
           CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
         />
-          {!!formik.errors.interests && formik.touched.interests && (
-            <ErrorMessage message={formik.errors.interests} />
-          )}
       </div>
     </>
   );

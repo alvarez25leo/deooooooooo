@@ -1,15 +1,16 @@
 import StepperHeader from "@/features/auth/components/steppers/StepperHeader";
 import CheckboxGroupComponent from "@/components/checkbox/CheckboGroup";
 import { communicationStyleItems } from "@/features/auth/enums/communication-style";
-import ErrorMessage from "@/components/errors/ErrorMessage";
+import StepRegisterError from "./StepRegisterError";
 
 interface StepCommunicationProps {
   formik: any;
   username?: string;
   origin?: string;
+  errorApi?: boolean;
 }
 
-export default function StepCommunication({ formik, username, origin }: StepCommunicationProps) {
+export default function StepCommunication({ formik, username, origin, errorApi }: StepCommunicationProps) {
   return (
     <>
       <StepperHeader
@@ -21,7 +22,14 @@ export default function StepCommunication({ formik, username, origin }: StepComm
         stepDotTotal={4}
         stepDotCurrent={3}
       />
-      <div className="flex flex-col justify-center align-center gap-4 md:gap-4">
+      <div className="flex flex-col gap-2">
+        {origin === "footer" && (
+          <StepRegisterError
+            formik={formik}
+            errorApi={errorApi}
+            origin={origin}
+          />
+        )}
         <CheckboxGroupComponent
           items={communicationStyleItems}
           keyField="id"
@@ -31,9 +39,6 @@ export default function StepCommunication({ formik, username, origin }: StepComm
           CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
           defaultSelected={[formik.values.communication]}
         />
-        {!!formik.errors.communication && formik.touched.communication && (
-          <ErrorMessage message={formik.errors.communication} />
-        )}
       </div>
     </>
   );

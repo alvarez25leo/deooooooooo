@@ -11,6 +11,15 @@ interface StepRegisterErrorProps {
 
 export default function StepRegisterError({ formik, errorPhone, errorEmail, errorApi, origin }: StepRegisterErrorProps) {
   function getErrorMessage() {
+    if(!!formik.errors.interests && formik.touched.interests){ 
+      return "¡Casi lo logras! Solo falta seleccionar que te gustaría aprender ✍️.";
+    };
+    if(!!formik.errors.communication && formik.touched.communication){ 
+      return "¡Casi lo logras! Solo falta seleccionar como prefieres que te hable tu bot ✍️.";
+    };
+    if(!!formik.errors.frequency && formik.touched.frequency){ 
+      return "¡Casi lo logras! Solo falta seleccionar una frecuencia para recibir tus aprendizajes ✍️.";
+    };
     if ((!!formik.errors.email && formik.touched.email) || (!!formik.errors.phone && formik.touched.phone) || (!!formik.errors.fullName && formik.touched.fullName)) {
       return "¡Casi lo logras! Solo falta completar todos los campos obligatorios ✍️.";
     }

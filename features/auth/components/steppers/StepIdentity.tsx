@@ -30,7 +30,16 @@ export default function StepIdentity({ formik, origin, errorPhone, errorEmail, e
         titleClassName={origin === "footer" ? "text-white" : ""}
         descriptionClassName={origin === "footer" ? "text-white" : ""}
       />
-      <div className={origin === "footer" ? "flex flex-col-reverse gap-2" : "flex flex-col gap-2"}>
+      <div className="flex flex-col gap-2">
+        {origin === "footer" && (
+          <StepRegisterError
+            formik={formik}
+            errorPhone={errorPhone}
+            errorEmail={errorEmail}
+            errorApi={errorApi}
+            origin={origin}
+          />
+        )}
         <div className={origin === "footer" ? "flex flex-col gap-4" : "flex flex-col md:flex-row gap-4 md:gap-4"}>
           <CustomInput
             placeholder="Nombre Completo"
@@ -59,15 +68,6 @@ export default function StepIdentity({ formik, origin, errorPhone, errorEmail, e
             onFocus={() => clearFieldError('phone')}
           />
         </div>
-        {origin === "footer" && (
-          <StepRegisterError
-            formik={formik}
-            errorPhone={errorPhone}
-            errorEmail={errorEmail}
-            errorApi={errorApi}
-            origin={origin}
-          />
-        )}
       </div>
     </>
   );

@@ -8,7 +8,7 @@ import { Button } from "@heroui/button";
 export default function SignInForm () {
 
     return (
-        <section className="flex flex-col gap-10 w-full">
+        <section className="flex flex-col gap-6 w-full">
             <TitleSection
                 title="Iniciar sesión"
                 description="Recibe beneficios por las millas recorridas."
@@ -28,7 +28,7 @@ export default function SignInForm () {
                     <Button
                     color="primary"
                     radius="full"
-                    className="w-full font-semibold bg-dark text-white mt-6"
+                    className="w-full font-semibold bg-dark text-white mt-4"
                     type="button"
                     >
                     Ingresar

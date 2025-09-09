@@ -10,7 +10,7 @@ export default function TitleSection({ title, description }: TitleSectionProps) 
   return (
     <div>
       <h1 className="text-2xl md:text-3xl font-bold">{title}</h1>
-      <p className="mt-4 text-base md:text-xl text-gray">{description}</p>
+      <p className="mt-2 text-base md:text-xl text-gray">{description}</p>
     </div>
   );
 }

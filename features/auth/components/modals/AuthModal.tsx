@@ -1,53 +1,60 @@
 "use client";
 import React from "react";
-import { Modal, ModalContent, ModalBody } from "@heroui/modal";
-import SimpleHeroBackground from "@/components/background/SimpleHeroBackground";
-import VocariaLogoShort from "@/common/svgs/logo/VocariaLogoShort";
+import AuthLayoutModal from "@/features/auth/components/modals/AuthLayoutModal";
+import SignInForm from "@/features/SignIn/components/SignInForm";
+import PasswordRecoveryForm from "@/features/PasswordRecovery/components/PasswordRecoveryForm";
+import SignUnForm from "@/features/SignUn/components/SignUnForm";
+import ForgotPasswordForm from "@/features/PasswordRecovery/components/ForgotPasswordForm";
+import { AuthStep } from "@/features/auth/enums/authStep";
+import { useState, useEffect } from "react";
 
 interface AuthModalProps {
-  firstRow: React.ReactNode;
-  children?: React.ReactNode;
   isOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
 
-export default function AuthModal({
-    firstRow,
-    children,
-    isOpen,
-    onOpenChange
-}: AuthModalProps) {
+export default function AuthModal({ isOpen, onOpenChange }: AuthModalProps) {
+  const [activeView, setActiveView] = useState<AuthStep>(AuthStep.SignIn);
+
+  const handleChangeStep = (step: AuthStep) => {
+    setActiveView(step);
+  };
+
+  let ActiveComponent;
+  switch (activeView) {
+    case AuthStep.SignUp:
+      ActiveComponent = <SignUnForm />;
+      break;
+    case AuthStep.PasswordRecovery:
+      ActiveComponent = <PasswordRecoveryForm onChangeStep={handleChangeStep} />;
+      break;
+    case AuthStep.ForgotPassword:
+      ActiveComponent = <ForgotPasswordForm onChangeStep={handleChangeStep}/>;
+      break;
+    case AuthStep.SignIn:
+    default:
+      ActiveComponent = <SignInForm onChangeStep={handleChangeStep}/>;
+      break;
+  }
+
+  useEffect(() => {
+    if (isOpen) {
+      setActiveView(AuthStep.SignIn);
+    }
+  }, [isOpen]);
+
   return (
-    <Modal
-        isOpen={isOpen} 
-        onOpenChange={onOpenChange} 
-        radius="lg" 
-        size="5xl" 
-        hideCloseButton={true}
-        classNames={{
-            body: "p-0 relative",
-        }}
-      >
-        <ModalContent>
-            <div className="h-full w-full absolute overflow-hidden">
-                <SimpleHeroBackground />
-            </div>
-            <ModalBody>
-                <div className="flex flex-row gap-2 w-full h-[90vh]">
-                    <div className="flex-1 p-10 justify-center relative">
-                        <div className="absolute top-10 left-10 h-20">
-                            <VocariaLogoShort fill="#FFFFFF66" />
-                        </div>
-                        <div className="flex flex-col justify-center h-full">
-                            {firstRow}
-                        </div>
-                    </div>
-                    <div className="flex-1 flex justify-center items-center bg-white p-10">
-                        {children}
-                    </div>
-                </div>
-            </ModalBody>
-        </ModalContent>
-    </Modal>
+    <AuthLayoutModal
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
+      firstRow={
+        <>
+          <h1 className="text-2xl md:text-3xl font-bold">Aprendizaje Personalizado</h1>
+          <p className="text-base md:text-xl text-[#777777] mt-4">Impulsa tu aprendizaje con nuestra plataforma adaptativa.</p>
+        </>
+      }
+    >
+      {ActiveComponent}
+    </AuthLayoutModal>
   );
 }

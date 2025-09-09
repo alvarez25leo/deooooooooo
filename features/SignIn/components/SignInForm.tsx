@@ -4,8 +4,17 @@ import TitleSection from "@/features/SignIn/components/TitleSection";
 import CustomInputForm from "@/components/inputs/CustomInputForm";
 import { Form } from "formik";
 import { Button } from "@heroui/button";
+import { AuthStep } from "@/features/auth/enums/authStep";
 
-export default function SignInForm () {
+interface SignInFormProps {
+  onRegister?: () => void;
+  onForgotPassword?: () => void;
+  onSignIn?: () => void;
+  onChangeStep?: (step: AuthStep) => void;
+}
+
+
+export default function SignInForm ({ onRegister, onForgotPassword, onSignIn, onChangeStep }: SignInFormProps) {
 
     return (
         <section className="flex flex-col gap-6 w-full">
@@ -18,6 +27,7 @@ export default function SignInForm () {
                     type="email"
                     name="email"
                     placeholder="Correo electrónico"
+                    isError={true}
                 />
                 <CustomInputForm
                     type="password"
@@ -30,15 +40,16 @@ export default function SignInForm () {
                     radius="full"
                     className="w-full font-semibold bg-dark text-white mt-4"
                     type="button"
+                    onPress={onSignIn}
                     >
-                    Ingresar
+                        Ingresar
                     </Button>
                 </div>
   
             </form>
             <div className="text-[#0C0E3E]">
-                <p>¿No tienes una cuenta? <a href="/" className="text-primary">Regístrate</a></p>
-                <p>¿Has olvidado tu contraseña? <a href="/" className="text-primary">Recuperar tu contraseña</a></p>
+                <p>¿No tienes una cuenta? <a href="#" onClick={() => onChangeStep?.(AuthStep.SignUp)} className="text-primary">Regístrate</a></p>
+                <p>¿Has olvidado tu contraseña? <a href="#" onClick={() => onChangeStep?.(AuthStep.ForgotPassword)} className="text-primary">Recuperar tu contraseña</a></p>
             </div>
         </section>
     );

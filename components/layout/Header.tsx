@@ -5,7 +5,7 @@ import CTAButton from "@/features/home/components/CTAButton";
 import VocariaLogo from "@/common/svgs/logo/VocariaLogo";
 import * as React from "react";
 import { useCtaStore } from "@/features/auth/stores/cta";
-import SignInModal from "@/features/SignIn/components/modals/SignInModal";
+import AuthModal from "@/features/auth/components/modals/AuthModal";
 import { useDisclosure } from "@heroui/modal";
 
 interface Props {
@@ -30,7 +30,7 @@ export default function Header({className}: Props) {
             </Link>
             <CTAButton onPress={onOpen} text="Iniciar sesión" className="hidden md:flex" />
             </div>
-            <SignInModal 
+            <AuthModal 
               isOpen={isOpen}
               onOpenChange={onOpenChange}
             />

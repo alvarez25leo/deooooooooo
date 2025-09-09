@@ -10,7 +10,7 @@ const config = {
   theme: {
     extend: {
       colors: {
-        gray: {
+        customgray: {
           DEFAULT: "#777777",
         },
         primary: {

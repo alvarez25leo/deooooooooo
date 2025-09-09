@@ -1,13 +1,14 @@
 "use client";
 import React from "react";
 import AuthModal from "@/features/auth/components/modals/AuthModal";
+import SignInForm from "@/features/SignIn/components/SignInForm";
 
-interface LoginModalProps {
+interface SignInModalProps {
   isOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
 
-export default function LoginModal({ isOpen, onOpenChange }: LoginModalProps) {
+export default function SignInModal({ isOpen, onOpenChange }: SignInModalProps) {
   return (
     <>
       <AuthModal
@@ -20,7 +21,7 @@ export default function LoginModal({ isOpen, onOpenChange }: LoginModalProps) {
           </>
         }
       >
-          <p>Contenido variable como children</p>
+          <SignInForm />
       </AuthModal>
     </>
   );

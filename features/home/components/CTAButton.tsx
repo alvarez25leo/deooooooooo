@@ -6,7 +6,8 @@ import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 interface CTAButtonProps {
-  onClick: () => void;
+  onClick?: () => void;
+  onPress?: () => void;
   text: string;
   className?: string;
   animate?: boolean;
@@ -14,6 +15,7 @@ interface CTAButtonProps {
 
 export default function CTAButton({
   onClick,
+  onPress,
   text,
   className,
   animate = false,
@@ -40,6 +42,7 @@ export default function CTAButton({
       <Button
         as="button"
         onClick={onClick}
+        onPress={onPress}
         radius="full"
         variant="flat"
         className={`h-11 pl-1 pr-4 gap-2 bg-white text-black shadow-sm ring-1 ring-black/5 ${className || ""}`}

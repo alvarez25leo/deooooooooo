@@ -1,0 +1,60 @@
+"use client";
+import React from "react";
+import AuthLayoutModal from "@/features/auth/components/modals/AuthLayoutModal";
+import SignInForm from "@/features/SignIn/components/SignInForm";
+import PasswordRecoveryForm from "@/features/PasswordRecovery/components/PasswordRecoveryForm";
+import SignUnForm from "@/features/SignUn/components/SignUnForm";
+import ForgotPasswordForm from "@/features/PasswordRecovery/components/ForgotPasswordForm";
+import { AuthStep } from "@/features/auth/enums/authStep";
+import { useState, useEffect } from "react";
+
+interface AuthModalProps {
+  isOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+export default function AuthModal({ isOpen, onOpenChange }: AuthModalProps) {
+  const [activeView, setActiveView] = useState<AuthStep>(AuthStep.SignIn);
+
+  const handleChangeStep = (step: AuthStep) => {
+    setActiveView(step);
+  };
+
+  let ActiveComponent;
+  switch (activeView) {
+    case AuthStep.SignUp:
+      ActiveComponent = <SignUnForm />;
+      break;
+    case AuthStep.PasswordRecovery:
+      ActiveComponent = <PasswordRecoveryForm onChangeStep={handleChangeStep} />;
+      break;
+    case AuthStep.ForgotPassword:
+      ActiveComponent = <ForgotPasswordForm onChangeStep={handleChangeStep}/>;
+      break;
+    case AuthStep.SignIn:
+    default:
+      ActiveComponent = <SignInForm onChangeStep={handleChangeStep}/>;
+      break;
+  }
+
+  useEffect(() => {
+    if (isOpen) {
+      setActiveView(AuthStep.SignIn);
+    }
+  }, [isOpen]);
+
+  return (
+    <AuthLayoutModal
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
+      firstRow={
+        <>
+          <h1 className="text-2xl md:text-3xl font-bold">Aprendizaje Personalizado</h1>
+          <p className="text-base md:text-xl text-[#777777] mt-4">Impulsa tu aprendizaje con nuestra plataforma adaptativa.</p>
+        </>
+      }
+    >
+      {ActiveComponent}
+    </AuthLayoutModal>
+  );
+}

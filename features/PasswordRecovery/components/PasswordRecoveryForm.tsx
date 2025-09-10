@@ -1,9 +1,9 @@
 import * as React from "react";
 import TitleSection from "@/features/SignIn/components/TitleSection";
 import CustomInputForm from "@/components/inputs/CustomInputForm";
-import { Form } from "formik";
 import { Button } from "@heroui/button";
 import { AuthStep } from "@/features/auth/enums/authStep";
+import PswInputForm from "@/components/inputs/PswInputForm";
 
 interface PasswordRecoveryFormProps {
     onChangeStep?: (step: AuthStep) => void;
@@ -14,16 +14,16 @@ export default function PasswordRecoveryForm ({ onChangeStep }: PasswordRecovery
     return (
         <section className="flex flex-col gap-6 w-full">
             <TitleSection
-                title="Recuperar contraseña"
-                description="Ingresa tu nueva contraseña para restablecer tu acceso de forma segura."
+                title="Establece tu contraseña"
+                description="Establece una nueva contraseña para tu cuenta"
             />
             <form className="flex flex-col gap-4">
-                <CustomInputForm
+                <PswInputForm
                     type="password"
                     name="password"
                     placeholder="Ingresa nueva contraseña"
                 />
-                <CustomInputForm
+                <PswInputForm
                     type="ConfirmPassword"
                     name="ConfirmPassword"
                     placeholder="Repetir contraseña"

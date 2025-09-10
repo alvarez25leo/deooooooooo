@@ -33,7 +33,7 @@ export default function AuthModal({ isOpen, onOpenChange }: AuthModalProps) {
       break;
     case AuthStep.SignIn:
     default:
-      ActiveComponent = <SignInForm onChangeStep={handleChangeStep}/>;
+      ActiveComponent = <SignInForm onChangeStep={handleChangeStep} onOpenChange={onOpenChange} />;
       break;
   }
 

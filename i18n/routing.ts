@@ -7,7 +7,7 @@ export const routing = defineRouting({
   // Mapea rutas por idioma (opcional, útil para SEO):
   pathnames: {
     '/': '/',
-    // '/profile': { es: '/perfil', en: '/profile' },
+    '/dashboard': { es: '/dashboard', en: '/dashboard' },
   }
 });
 

@@ -39,7 +39,7 @@ export default function AuthModal({ isOpen, onOpenChange }: AuthModalProps) {
 
   useEffect(() => {
     if (isOpen) {
-      setActiveView(AuthStep.ResetPasswordForm);
+      setActiveView(AuthStep.SignIn);
     }
   }, [isOpen]);
 

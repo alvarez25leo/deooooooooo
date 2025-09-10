@@ -13,13 +13,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 interface ChangePasswordFormProps {
   onChangeStep?: (step: AuthStep) => void;
-  resetToken?: string; // opcional: si lo recibes por props
+  resetToken?: string;
 }
 
 type FormValues = {
   new_password: string;
   confirm_password: string;
-  token: string; // siempre presente para el submit
+  token: string;
 };
 
 export default function ChangePasswordForm({
@@ -38,12 +38,12 @@ export default function ChangePasswordForm({
     initialValues: {
       new_password: "",
       confirm_password: "",
-      token: token || "", // requerido por el schema
+      token: token || "",
     },
     validationSchema: changePasswordSchema,
     validateOnBlur: false,
     validateOnChange: true,
-    enableReinitialize: true, // por si el token llega tarde desde query/props
+    enableReinitialize: true,
     onSubmit: async (values, helpers) => {
         setError(null);
         try {

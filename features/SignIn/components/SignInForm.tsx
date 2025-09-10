@@ -42,7 +42,7 @@ export default function SignInForm({
             if (!res?.requires_password_change){
                 handleLoginSuccess();
             }else{
-                onChangeStep?.(AuthStep.PasswordRecovery);
+                onChangeStep?.(AuthStep.ResetPasswordForm);
             }
         } finally {
             helpers.setSubmitting(false);

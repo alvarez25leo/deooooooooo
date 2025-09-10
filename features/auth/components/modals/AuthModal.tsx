@@ -2,9 +2,9 @@
 import React from "react";
 import AuthLayoutModal from "@/features/auth/components/modals/AuthLayoutModal";
 import SignInForm from "@/features/SignIn/components/SignInForm";
-import PasswordRecoveryForm from "@/features/PasswordRecovery/components/PasswordRecoveryForm";
+import ResetPasswordForm from "@/features/ResetPassword/components/ChangePasswordForm";
 import SignUnForm from "@/features/SignUn/components/SignUnForm";
-import ForgotPasswordForm from "@/features/PasswordRecovery/components/ForgotPasswordForm";
+import ForgotPasswordForm from "@/features/ResetPassword/components/ForgotPasswordForm";
 import { AuthStep } from "@/features/auth/enums/authStep";
 import { useState, useEffect } from "react";
 
@@ -25,8 +25,8 @@ export default function AuthModal({ isOpen, onOpenChange }: AuthModalProps) {
     case AuthStep.SignUp:
       ActiveComponent = <SignUnForm />;
       break;
-    case AuthStep.PasswordRecovery:
-      ActiveComponent = <PasswordRecoveryForm onChangeStep={handleChangeStep} />;
+    case AuthStep.ResetPasswordForm:
+      ActiveComponent = <ResetPasswordForm onChangeStep={handleChangeStep} />;
       break;
     case AuthStep.ForgotPassword:
       ActiveComponent = <ForgotPasswordForm onChangeStep={handleChangeStep}/>;
@@ -39,7 +39,7 @@ export default function AuthModal({ isOpen, onOpenChange }: AuthModalProps) {
 
   useEffect(() => {
     if (isOpen) {
-      setActiveView(AuthStep.SignIn);
+      setActiveView(AuthStep.ResetPasswordForm);
     }
   }, [isOpen]);
 

@@ -1,6 +1,6 @@
 export enum AuthStep {
   SignIn = "signIn",
   SignUp = "signUp",
-  PasswordRecovery = "passwordRecovery",
+  ResetPasswordForm = "resetPasswordForm",
   ForgotPassword = "forgotPassword",
 }

@@ -171,6 +171,7 @@ const handleRegisterStep1 = async () => {
 
 
 const handleRegisterSubscriptionStep = async (step: number) => {
+  let success = true;
   let payload: any = {
     user_id: userId,
     topic_ids: null,
@@ -191,11 +192,12 @@ const handleRegisterSubscriptionStep = async (step: number) => {
   }
   try {
     await registerSubscription(payload);
-    setStep((s) => s + 1);
     resetErrors();
   } catch (err) {
+    success = false;
     setErrorApi(true);
   }
+  if (success) { setStep((s) => s + 1); }
 };
 
 function shouldRedirectStepByMissingFields(missingFields: string[]) {
@@ -235,6 +237,8 @@ const validateAndNext = async (e: React.FormEvent) => {
           await handleRegisterSubscriptionStep(step);
           setFormInitialValues(formik.values);
           setLoading(false);
+        }else{
+          setStep((s) => s + 1);
         }
       }
     }

@@ -16,7 +16,7 @@ export default function StepFrequency({ username, origin, formik, errorApi }: St
     <>
       <StepperHeader
         title={`${username}, ¿Cada cuánto quieres recibir tus aprendizajes?`}
-        description="Elige el tono de comunicación que más encaje contigo."
+        description="Elige la frecuencia con la que deseas recibir tus aprendizajes."
         titleClassName={origin === "footer" ? "text-white" : ""}
         descriptionClassName={origin === "footer" ? "text-white" : ""}
         showStepDots={origin === "footer" ? false : true}

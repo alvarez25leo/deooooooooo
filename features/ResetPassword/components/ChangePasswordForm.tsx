@@ -14,45 +14,56 @@ import { useRouter, useSearchParams } from "next/navigation";
 interface ChangePasswordFormProps {
   onChangeStep?: (step: AuthStep) => void;
   resetToken?: string;
+  onOpenChange?: (open: boolean) => void;
 }
 
 type FormValues = {
   new_password: string;
   confirm_password: string;
-  token: string;
+  access_token: string;
 };
 
 export default function ChangePasswordForm({
-  onChangeStep,
-  resetToken,
+    onChangeStep,
+    resetToken,
+    onOpenChange,
 }: ChangePasswordFormProps) {
-  const router = useRouter();
-  const params = useSearchParams();
-  const { changePassword, loading, error, setError } = useChangePassword();
+    const router = useRouter();
+    const params = useSearchParams();
+    const { changePassword, loading, error, setError } = useChangePassword();
 
-  // token desde props o query (?token=)
-  const tokenFromQuery = params.get("token") || params.get("t") || "";
-  const token = resetToken ?? tokenFromQuery;
+    // token desde props o query (?token=)
+    //   const tokenFromQuery = params.get("token") || params.get("t") || "";
+    //   const token = resetToken ?? tokenFromQuery;
 
-  const formik = useFormik<FormValues>({
+    const formik = useFormik<FormValues>({
     initialValues: {
-      new_password: "",
-      confirm_password: "",
-      token: token || "",
+        new_password: "",
+        confirm_password: "",
+        access_token: "",
     },
-    validationSchema: changePasswordSchema,
-    validateOnBlur: false,
-    validateOnChange: true,
-    enableReinitialize: true,
+        validationSchema: changePasswordSchema,
+        validateOnBlur: false,
+        validateOnChange: true,
+        enableReinitialize: true,
     onSubmit: async (values, helpers) => {
         setError(null);
         try {
-            await changePassword(values);
+            const access_token = typeof window !== "undefined" ? localStorage.getItem("access_token") || "" : "";
+            const res = await changePassword({ ...values, access_token });
+            if (res && res.success) {
+                handleLoginSuccess();
+            }
         } finally {
             helpers.setSubmitting(false);
         }
         },
     });
+
+    const handleLoginSuccess = () => {
+        onOpenChange?.(false);
+        router.push("/dashboard");
+    };
 
     return (
         <section className="flex flex-col gap-6 w-full">
@@ -60,9 +71,6 @@ export default function ChangePasswordForm({
             title="Establece tu contraseña"
             description="Establece una nueva contraseña para tu cuenta"
         />
-        <div>
-            {error}
-        </div>
         <ChangePasswordError formik={formik} message={error || undefined} />
         <form className="flex flex-col gap-4" onSubmit={formik.handleSubmit}>
             {/* NEW PASSWORD */}
@@ -108,7 +116,7 @@ export default function ChangePasswordForm({
             >
                 Cambiar contraseña
             </Button>
-            </div>
+            </div> 
         </form>
 
         <div className="text-[#0C0E3E]">

@@ -91,9 +91,6 @@ export default function ChangePasswordForm({
                     isError={Boolean(
                         formik.touched.confirm_password && formik.errors.confirm_password
                     )}
-                    errorMessage={
-                        formik.touched.confirm_password ? formik.errors.confirm_password : undefined
-                    }
                 />
                 {formik.touched.confirm_password && formik.errors.confirm_password && (formik.errors.confirm_password !== "required") && (
                     <ErrorMessage className="text-sm" message={formik.errors.confirm_password} />

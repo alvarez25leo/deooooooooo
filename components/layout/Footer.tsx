@@ -32,17 +32,17 @@ export default function Footer({ className }: Props) {
             </h3>
             <ul className="space-y-1 text-sm">
               <li>
-                <Link href="/como-funciona" className="hover:text-white">
+                <Link href="#" className="hover:text-white">
                   Cómo Funciona
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-white">
+                <Link href="#" className="hover:text-white">
                   Preguntas Frecuentes
                 </Link>
               </li>
               <li>
-                <Link href="/onboarding" className="hover:text-white">
+                <Link href="#" className="hover:text-white">
                   Empezar ahora
                 </Link>
               </li>
@@ -56,17 +56,17 @@ export default function Footer({ className }: Props) {
             </h3>
             <ul className="space-y-1 text-sm">
               <li>
-                <Link href="/sobre-nosotros" className="hover:text-white">
+                <Link href="#" className="hover:text-white">
                   Sobre Nosotros
                 </Link>
               </li>
               <li>
-                <Link href="/privacidad" className="hover:text-white">
+                <Link href="#" className="hover:text-white">
                   Privacidad
                 </Link>
               </li>
               <li>
-                <Link href="/terminos" className="hover:text-white">
+                <Link href="#" className="hover:text-white">
                   Términos y Condiciones
                 </Link>
               </li>

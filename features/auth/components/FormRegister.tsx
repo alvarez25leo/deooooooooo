@@ -24,7 +24,11 @@ import StepIdentityError from "./steppers/StepRegisterError";
 import Loading from "@/components/loadings/loading";
 
 const validationSchema = Yup.object({
-  fullName: Yup.string().trim().min(3, "Ingresa tu nombre completo").required("El nombre es obligatorio"),
+  fullName: Yup.string()
+    .trim()
+    .min(3, "Ingresa tu nombre completo")
+    .matches(/^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]+$/, "El nombre no debe contener caracteres especiales ni números")
+    .required("El nombre es obligatorio"),
   email: Yup.string().trim().email("Ingresa un correo electrónico válido").required("El correo electrónico es obligatorio"),
   phone: Yup.string().trim().matches(/^9\d{8}$/, "El número de celular debe tener 9 dígitos y empezar con 9")
     .required("El número de celular es obligatorio"),

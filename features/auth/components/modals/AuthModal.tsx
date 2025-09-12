@@ -11,9 +11,11 @@ import { useState, useEffect } from "react";
 interface AuthModalProps {
   isOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  authStep?: AuthStep;
+  tokenReset?: string;
 }
 
-export default function AuthModal({ isOpen, onOpenChange }: AuthModalProps) {
+export default function AuthModal({ isOpen, onOpenChange, authStep }: AuthModalProps) {
   const [activeView, setActiveView] = useState<AuthStep>(AuthStep.SignIn);
 
   const handleChangeStep = (step: AuthStep) => {
@@ -39,7 +41,7 @@ export default function AuthModal({ isOpen, onOpenChange }: AuthModalProps) {
 
   useEffect(() => {
     if (isOpen) {
-      setActiveView(AuthStep.SignIn);
+      setActiveView(authStep ?? AuthStep.SignIn);
     }
   }, [isOpen]);
 

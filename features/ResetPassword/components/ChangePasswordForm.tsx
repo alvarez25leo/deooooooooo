@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { TokenStoreImpl } from "@/infrastructure/auth/TokenStoreImpl";
 import TitleSection from "@/features/SignIn/components/TitleSection";
 import { Button } from "@heroui/button";
 import { AuthStep } from "@/features/auth/enums/authStep";
@@ -20,7 +21,6 @@ interface ChangePasswordFormProps {
 type FormValues = {
   new_password: string;
   confirm_password: string;
-  access_token: string;
 };
 
 export default function ChangePasswordForm({
@@ -31,17 +31,13 @@ export default function ChangePasswordForm({
     const router = useRouter();
     const params = useSearchParams();
     const { changePassword, loading, error, setError } = useChangePassword();
-
-    // token desde props o query (?token=)
-    //   const tokenFromQuery = params.get("token") || params.get("t") || "";
-    //   const token = resetToken ?? tokenFromQuery;
+    const accessToken = TokenStoreImpl.get();
 
     const formik = useFormik<FormValues>({
-    initialValues: {
-        new_password: "",
-        confirm_password: "",
-        access_token: "",
-    },
+        initialValues: {
+            new_password: "",
+            confirm_password: "",
+        },
         validationSchema: changePasswordSchema,
         validateOnBlur: false,
         validateOnChange: true,
@@ -49,10 +45,13 @@ export default function ChangePasswordForm({
     onSubmit: async (values, helpers) => {
         setError(null);
         try {
-            const access_token = typeof window !== "undefined" ? localStorage.getItem("access_token") || "" : "";
-            const res = await changePassword({ ...values, access_token });
+            const res = await changePassword(values);
             if (res && res.success) {
-                handleLoginSuccess();
+                if (res && res.success && !accessToken) {
+                    handleRedirection("/dashboard");
+                } else {
+                    handleRedirection("/", true);
+                }
             }
         } finally {
             helpers.setSubmitting(false);
@@ -60,9 +59,14 @@ export default function ChangePasswordForm({
         },
     });
 
-    const handleLoginSuccess = () => {
+    const handleRedirection = (path:string, openSignIn?: Boolean) => {
+        router.push(path);
+        if (openSignIn){
+            onChangeStep?.(AuthStep.SignIn);
+            return;
+        }
         onOpenChange?.(false);
-        router.push("/dashboard");
+        router.push(path);
     };
 
     return (

@@ -2,7 +2,7 @@ import axios from "axios";
 import { TokenStoreImpl } from "@/infrastructure/auth/TokenStoreImpl";
 
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL, // ej: https://api.tuapp.com
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
 });
 
 api.interceptors.request.use((config) => {
@@ -19,7 +19,7 @@ api.interceptors.response.use(
   (err) => {
     if (err?.response?.status === 401) {
       TokenStoreImpl.clear();
-      // opcional: redirigir a login/modal, emitir un evento, etc.
+      // opcional: redirigir a login
     }
     return Promise.reject(err);
   }

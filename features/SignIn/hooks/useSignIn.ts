@@ -11,9 +11,9 @@ const login = async (payload: SignInPayload) => {
     setError(null);
     try {
         const res: SignInResponse = await signInService(payload);
-        if (typeof window !== "undefined") {
-            localStorage.setItem("access_token", res.access_token || "");
-        }
+        // if (typeof window !== "undefined") {
+        //     localStorage.setItem("access_token", res.access_token || "");
+        // }
         return res;
     } catch (e: any) {
         const msg = e?.response?.data?.detail.error ?? "api_error";

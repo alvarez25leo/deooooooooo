@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { TokenStoreImpl } from "@/infrastructure/auth/TokenStoreImpl";
+import { TokenStores } from "@/infrastructure/auth/TokenStores";
 import TitleSection from "@/features/SignIn/components/TitleSection";
 import { Button } from "@heroui/button";
 import { AuthStep } from "@/features/auth/enums/authStep";
@@ -11,51 +11,48 @@ import { useFormik } from "formik";
 import { changePasswordSchema } from "@/features/ResetPassword/schemas/changePasswordSchema";
 import { useChangePassword } from "@/features/ResetPassword/hooks/useChangePassword";
 import { useRouter, useSearchParams } from "next/navigation";
+import { ChangePasswordPayload } from "@/features/ResetPassword/interfaces/changePassword";
 
 interface ChangePasswordFormProps {
   onChangeStep?: (step: AuthStep) => void;
-  resetToken?: string;
   onOpenChange?: (open: boolean) => void;
 }
 
-type FormValues = {
-  new_password: string;
-  confirm_password: string;
-};
-
 export default function ChangePasswordForm({
     onChangeStep,
-    resetToken,
     onOpenChange,
 }: ChangePasswordFormProps) {
     const router = useRouter();
     const params = useSearchParams();
     const { changePassword, loading, error, setError } = useChangePassword();
-    const accessToken = TokenStoreImpl.get();
+    const accessToken = TokenStores.accessToken.get();
+    const resetToken = TokenStores.passwordResetToken.get();
 
-    const formik = useFormik<FormValues>({
+    const formik = useFormik<ChangePasswordPayload>({
         initialValues: {
             new_password: "",
             confirm_password: "",
+            reset_token: resetToken || undefined,
         },
         validationSchema: changePasswordSchema,
         validateOnBlur: false,
         validateOnChange: true,
         enableReinitialize: true,
-    onSubmit: async (values, helpers) => {
-        setError(null);
-        try {
-            const res = await changePassword(values);
-            if (res && res.success) {
-                if (res && res.success && !accessToken) {
-                    handleRedirection("/dashboard");
-                } else {
-                    handleRedirection("/", true);
+        onSubmit: async (values, helpers) => {
+            setError(null);
+            try {
+                const res = await changePassword(values);
+                if (res && res.success) {
+                    TokenStores.passwordResetToken.clear();
+                    if (res && res.success && accessToken) {
+                        handleRedirection("/dashboard");
+                    } else {
+                        handleRedirection("/", true);
+                    }
                 }
+            } finally {
+                helpers.setSubmitting(false);
             }
-        } finally {
-            helpers.setSubmitting(false);
-        }
         },
     });
 
@@ -66,7 +63,6 @@ export default function ChangePasswordForm({
             return;
         }
         onOpenChange?.(false);
-        router.push(path);
     };
 
     return (

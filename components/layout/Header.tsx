@@ -9,6 +9,7 @@ import { useCtaStore } from "@/features/auth/stores/cta";
 import AuthModal from "@/features/auth/components/modals/AuthModal";
 import { useDisclosure } from "@heroui/modal";
 import { AuthStep } from "@/features/auth/enums/authStep";
+import { TokenStores } from "@/infrastructure/auth/TokenStores";
 
 interface Props {
     className?: string;
@@ -19,10 +20,8 @@ export default function Header({className}: Props) {
     const { isOpen, onOpen, onOpenChange } = useDisclosure();
     const setStartedFromCta = useCtaStore((s) => s.setStartedFromCta);
     const startedFromCta = useCtaStore((s) => s.startedFromCta);
-    const pathname = usePathname();
     const router = useRouter();
     const [authStep, setAuthStep] = useState<AuthStep | null>(null);
-    const [tokenReset, setTokenReset] = useState<string | null>(null);
 
     const handleShowHome = () => {
         if (startedFromCta) setStartedFromCta(false);
@@ -30,9 +29,10 @@ export default function Header({className}: Props) {
 
     useEffect(() => {
         const rawHash = window.location.hash;
-        const token = rawHash.replace("#reset-password?token=", "");
+        const resetToken = rawHash.replace("#reset-password?token=", "");
         const hasResetHash = rawHash.startsWith("#reset-password");
-        if (token && hasResetHash) {
+        if (resetToken && hasResetHash) {
+            TokenStores.passwordResetToken.set(resetToken);
             setAuthStep(AuthStep.ResetPasswordForm);
             onOpen();
         } else{
@@ -54,7 +54,6 @@ export default function Header({className}: Props) {
                 isOpen={isOpen}
                 onOpenChange={onOpenChange}
                 authStep = { authStep ?? undefined}
-                tokenReset={tokenReset ?? undefined}
             />
         </header>
     );

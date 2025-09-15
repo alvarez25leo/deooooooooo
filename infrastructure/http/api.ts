@@ -1,12 +1,12 @@
 import axios from "axios";
-import { TokenStoreImpl } from "@/infrastructure/auth/TokenStoreImpl";
+import { TokenStores } from "@/infrastructure/auth/TokenStores";
 
 export const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
 });
 
 api.interceptors.request.use((config) => {
-  const token = TokenStoreImpl.get();
+  const token = TokenStores.accessToken.get();
   if (token) {
     config.headers = config.headers ?? {};
     config.headers.Authorization = `Bearer ${token}`;
@@ -18,8 +18,8 @@ api.interceptors.response.use(
   (r) => r,
   (err) => {
     if (err?.response?.status === 401) {
-      TokenStoreImpl.clear();
-      // opcional: redirigir a login
+      TokenStores.accessToken.clear();
+      // Redirigir a login
     }
     return Promise.reject(err);
   }

@@ -1,1 +1,0 @@
-export { AccessTokenCookieStore as TokenStoreImpl } from "./AccessTokenCookieStore";

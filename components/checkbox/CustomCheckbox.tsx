@@ -34,7 +34,7 @@ export const CustomCheckbox = ({variant = "primary", ...props}: Props) => {
           content: "",
         },
         secondary: {
-          base: "bg-white/20 ",
+          base: "bg-white/20",
           content: "text-white",
         },
       },

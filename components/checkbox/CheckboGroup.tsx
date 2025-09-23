@@ -4,6 +4,12 @@
 import * as React from "react";
 import {CheckboxGroup} from "@heroui/checkbox";
 import {CustomCheckbox} from "@/components/checkbox/CustomCheckbox";
+import PlusIcon from "@/common/icons/add/PlusIcon";
+
+const themeAddNew = {
+  primary: "bg-white text-dark",
+  secondary: "bg-[#555555] text-white",
+};
 
 type Props = {
   /** Lista de opciones, ej: [{ id: 'wifi', name: 'Wifi' }, ...] */
@@ -27,6 +33,8 @@ type Props = {
   orientation?: "horizontal" | "vertical";
   className?: string;
   CustomCheckboxVariant?: "primary" | "secondary";
+  allowAddNew?: boolean;
+  onAddNewTopic?: (value: string) => void;
 };
 
 export default function CheckboxGroupComponent({
@@ -40,16 +48,19 @@ export default function CheckboxGroupComponent({
   orientation = "horizontal",
   className,
   CustomCheckboxVariant,
+  allowAddNew = false,
+  onAddNewTopic,
 }: Props) {
   const toArrayOfStrings = (v: Props["defaultSelected"]): string[] => {
     if (Array.isArray(v)) return v.map(String);
     if (v === undefined || v === null) return [];
     return [String(v)];
   };
+  // Nuevo valor para el input de "Agregar uno..."
+  const [newTopicValue, setNewTopicValue] = React.useState("");
+  const [showInput, setShowInput] = React.useState(false);
+  // Ya no se maneja localItems, solo items del padre
 
-  const [selected, setSelected] = React.useState<string[]>(
-    toArrayOfStrings(defaultSelected)
-  );
 
   const handleChange = (values: string[]) => {
     let next = values;
@@ -57,19 +68,31 @@ export default function CheckboxGroupComponent({
     if (selectionMode === "single") {
       next = values.length ? [values[values.length - 1]] : [];
     }
-    setSelected(next);
     onChange?.(selectionMode === "single" ? next[0] : next);
   };
 
+  const plusIconRef = React.useRef<HTMLSpanElement>(null);
+  const handleAddNewTopicInput = () => {
+    if (newTopicValue.trim()) {
+      onAddNewTopic?.(newTopicValue.trim());
+      setNewTopicValue("");
+      setShowInput(false);
+    }
+  };
+
   return (
-    <div className={["w-full", className || ""].join(" ")}>
+    <div className={["flex justify-center items-center gap-2 flex-wrap w-full", className || ""].join(" ")}>
       <CheckboxGroup
         label={label}
         orientation={orientation}
-        value={selected}
+        value={
+          selectionMode === "single"
+            ? toArrayOfStrings(defaultSelected).slice(0, 1)
+            : toArrayOfStrings(defaultSelected)
+        }
         onChange={handleChange}
       >
-        <div className="flex justify-center items-center gap-2 flex-wrap w-full">
+        <div className="flex justify-center items-center gap-2 flex-wrap">
           {items.map((item, idx) => {
             const keyVal = String(item[keyField]);
             const display = String(item[nameField] ?? item[keyField]);
@@ -81,6 +104,59 @@ export default function CheckboxGroupComponent({
           })}
         </div>
       </CheckboxGroup>
+      {allowAddNew && (
+        <div 
+        className={`px-3 rounded-full border-0 h-14 shadow-md text-dark font-semibold max-w-fit min-w-min inline-flex items-center ${themeAddNew[CustomCheckboxVariant || "primary"]}`}
+        >
+          {showInput ? (
+            <div className="flex items-center gap-2">
+              <input
+                autoFocus
+                className="border-0 outline-none ring-0 focus:ring-0 w-auto"
+                value={newTopicValue}
+                onChange={(e) => setNewTopicValue(e.target.value)}
+                onBlur={e => {
+                  if (
+                    plusIconRef.current &&
+                    plusIconRef.current.contains(e.relatedTarget as Node)
+                  ) {
+                    return;
+                  }
+                  setShowInput(false);
+                  setNewTopicValue("");
+                }}
+                onKeyDown={e => {
+                  if (e.key === "Enter") {
+                    handleAddNewTopicInput();
+                  }
+                  if (e.key === "Escape") {
+                    setShowInput(false);
+                    setNewTopicValue("");
+                  }
+                }}
+              />
+              <span
+                ref={plusIconRef}
+                tabIndex={-1}
+                className="h-6 w-6 p-1.5 flex items-center justify-center rounded-full cursor-pointer bg-primary/50 text-primary"
+                onClick={handleAddNewTopicInput}
+              >
+                <PlusIcon />
+              </span>
+            </div>
+          ) : (
+            <div
+              className="cursor-pointer flex items-center gap-2"
+              onClick={() => setShowInput(true)}
+            >
+              Agregar uno...
+              <span className="h-6 w-6 p-1.5 flex items-center justify-center bg-customgray rounded-full">
+                <PlusIcon />
+              </span>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 export interface TopicNode {
-  topic_id: number;
+  topic_id: number | string;
   name: string;
   sub_topics: TopicNode[];
 }

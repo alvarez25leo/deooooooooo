@@ -107,11 +107,11 @@ const handleRegisterStep1 = async () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const topics = await getTopics();
+      const topics = await getTopics(userId || "");
       setTopics(topics);
     };
     fetchData();
-  }, []);
+  }, [userId]);
 
   function renderStep() {
     switch (step) {
@@ -133,6 +133,7 @@ const handleRegisterStep1 = async () => {
             formik={formik}
             topics={topics}
             errorApi={errorApi}
+            onAddNewTopic={handleAddNewTopic}
           />
         );
       case 2:
@@ -176,6 +177,7 @@ const handleRegisterStep1 = async () => {
 
 const handleRegisterSubscriptionStep = async (step: number) => {
   let success = true;
+  let response: any = null;
   let payload: any = {
     user_id: userId,
     topic_ids: null,
@@ -183,10 +185,15 @@ const handleRegisterSubscriptionStep = async (step: number) => {
     response_detail: null,
     explanation_type: null,
     communication_style: null,
-    language: "es"
+    language: "es",
+    new_topic: null,
   };
   if (step === 1) {
-    payload.topic_ids = formik.values.interests.map(Number);
+    payload.topic_ids = formik.values.interests
+      .map(Number)
+      .filter((id) => id !== null && !isNaN(id));
+
+    payload.new_topic = payload.topic_ids.length > 0 ? null : formik.values.new_topic;
   }
   if (step === 2) {
     payload.communication_style = formik.values.communication;
@@ -195,13 +202,21 @@ const handleRegisterSubscriptionStep = async (step: number) => {
     payload.frequency = formik.values.frequency;
   }
   try {
-    await registerSubscription(payload);
+    response = await registerSubscription(payload);
+    console.log('Respuesta de registerSubscription:', response);
     resetErrors();
   } catch (err) {
     success = false;
     setErrorApi(true);
   }
-  if (success) { setStep((s) => s + 1); }
+  if (success) {
+    if (step === 1) {
+      const topics = await getTopics(userId || "");
+      setTopics(topics);
+      // formik.setFieldValue("new_topic", response.topic_ids.map(String));
+    }
+    setStep((s) => s + 1); 
+  }
 };
 
 function shouldRedirectStepByMissingFields(missingFields: string[]) {
@@ -267,6 +282,13 @@ const validateAndNext = async (e: React.FormEvent) => {
       setErrorEmail(false);
       setErrorApi(false);
     }
+  };
+
+  const handleAddNewTopic = (value: string) => {
+    const newTopic = { name: value, topic_id: value, sub_topics: [] };
+    setTopics(prev => [...prev, newTopic]);
+    formik.setFieldValue("new_topic", value);
+    formik.setFieldValue("interests", [value]);
   };
 
   return (

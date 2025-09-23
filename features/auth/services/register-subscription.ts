@@ -10,6 +10,7 @@ export interface RegisterSubscriptionDTO {
   explanation_type: "direct" | "detailed";
   communication_style: string;
   language: string;
+  new_topic?: string;
 }
 
 export async function registerSubscription(subscriptions: RegisterSubscriptionDTO) {

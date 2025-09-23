@@ -1,3 +1,4 @@
+import {useState, useEffect} from "react";
 import StepperHeader from "./StepperHeader";
 import CheckboxGroupComponent from "@/components/checkbox/CheckboGroup";
 import StepRegisterError from "./StepRegisterError";
@@ -9,9 +10,17 @@ interface StepInterestsProps {
     formik?: any;
     topics?: TopicsResponse | [];
     errorApi?: boolean;
+    onAddNewTopic?: (value: string) => void;
 }
 
-export default function StepInterests({ username, origin, formik, topics = [], errorApi }: StepInterestsProps) {
+export default function StepInterests({ username, origin, formik, topics = [], errorApi, onAddNewTopic }: StepInterestsProps) {
+  // const [localTopics, setLocalTopics] = useState(topics);
+
+  // useEffect(() => {
+  //   setLocalTopics(topics);
+  // }, [topics]);
+
+
 
   return (
     <>
@@ -36,10 +45,12 @@ export default function StepInterests({ username, origin, formik, topics = [], e
           items={topics}
           keyField="topic_id"
           nameField="name"
-          onChange={(v) => formik.setFieldValue("interests", v)}
-          selectionMode="multiple"
-          defaultSelected={formik.values.interests}
+          onChange={(v) => formik.setFieldValue("interests", [v])}
+          selectionMode="single"
+          defaultSelected={formik.values.interests[0]}
           CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
+          allowAddNew={true && formik.values.new_topic === ""}
+          onAddNewTopic={onAddNewTopic}
         />
       </div>
     </>

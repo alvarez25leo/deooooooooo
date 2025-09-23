@@ -5,6 +5,7 @@ export interface RegisterFormDefaults {
   interests: string[];
   communication: string;
   frequency: string;
+  new_topic: string;
 }
 
 export const registerFormInitialValues: RegisterFormDefaults = {
@@ -14,4 +15,5 @@ export const registerFormInitialValues: RegisterFormDefaults = {
   interests: [],
   communication: "",
   frequency: "",
+  new_topic: "",
 };

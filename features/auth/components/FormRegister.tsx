@@ -213,7 +213,8 @@ const handleRegisterSubscriptionStep = async (step: number) => {
     if (step === 1) {
       const topics = await getTopics(userId || "");
       setTopics(topics);
-      // formik.setFieldValue("new_topic", response.topic_ids.map(String));
+      // console.log('Temas actualizados:', response);
+      // formik.setFieldValue("interests", response.topic_ids.map(String));
     }
     setStep((s) => s + 1); 
   }

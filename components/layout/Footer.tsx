@@ -66,7 +66,7 @@ export default function Footer({ className }: Props) {
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-white">
+                <Link href="/terms" className="hover:text-white">
                   Términos y Condiciones
                 </Link>
               </li>

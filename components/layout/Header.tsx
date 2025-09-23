@@ -31,11 +31,12 @@ export default function Header({className}: Props) {
         const rawHash = window.location.hash;
         const resetToken = rawHash.replace("#reset-password?token=", "");
         const hasResetHash = rawHash.startsWith("#reset-password");
+        const pathname = window.location.pathname;
         if (resetToken && hasResetHash) {
             TokenStores.passwordResetToken.set(resetToken);
             setAuthStep(AuthStep.ResetPasswordForm);
             onOpen();
-        } else{
+        } else if (pathname === "/") {
             router.push("/");
         }
     }, []);

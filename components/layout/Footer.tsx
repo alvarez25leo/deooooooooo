@@ -61,8 +61,8 @@ export default function Footer({ className }: Props) {
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-white">
-                  Privacidad
+                <Link href="/privacy" className="hover:text-white">
+                  Política de privacidad
                 </Link>
               </li>
               <li>

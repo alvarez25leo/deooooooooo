@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import HomeLayout from '../homeLayout';
 
-export default function HomePage() {
+export default function TermsAndConditionsPage() {
   const t = useTranslations('common');
 
   return (

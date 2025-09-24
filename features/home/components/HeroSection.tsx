@@ -41,7 +41,7 @@ export default function HeroSection() {
           <LearningFeed />
         </>
       ) : (
-        <div className="w-full mx-auto max-w-6xl mx-auto max-w-7xl pt-10 px-6">
+        <div className="w-full mx-auto max-w-6xl mx-auto max-w-7xl pt-10 px-0 md:px-6">
           <div  
             className="w-full rounded-2xl p-6 md:p-8 bg-white/70"
             style={{

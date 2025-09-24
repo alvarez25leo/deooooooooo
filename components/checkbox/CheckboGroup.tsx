@@ -106,7 +106,7 @@ export default function CheckboxGroupComponent({
       </CheckboxGroup>
       {allowAddNew && (
         <div 
-        className={`px-3 rounded-full border-0 h-14 shadow-md text-dark font-semibold max-w-fit min-w-min inline-flex items-center ${themeAddNew[CustomCheckboxVariant || "primary"]}`}
+        className={`px-3 rounded-full border-0 h-14 shadow-md text-dark font-semibold max-w-fit min-w-min inline-flex items-center ring-1 ring-primary ${themeAddNew[CustomCheckboxVariant || "primary"]}`}
         >
           {showInput ? (
             <div className="flex items-center gap-2">

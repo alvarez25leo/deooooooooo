@@ -45,11 +45,11 @@ export default function StepInterests({ username, origin, formik, topics = [], e
           items={topics}
           keyField="topic_id"
           nameField="name"
-          onChange={(v) => formik.setFieldValue("interests", [v])}
+          onChange={(v) => formik.setFieldValue("interests", [v])}          
           selectionMode="single"
           defaultSelected={formik.values.interests[0]}
           CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
-          allowAddNew={true && formik.values.new_topic === ""}
+          allowAddNew={formik.values.new_topic === "" && !formik.values.new_topic_id}
           onAddNewTopic={onAddNewTopic}
         />
       </div>

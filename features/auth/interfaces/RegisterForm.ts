@@ -6,6 +6,7 @@ export interface RegisterFormDefaults {
   communication: string;
   frequency: string;
   new_topic: string;
+  new_topic_id?: number;
 }
 
 export const registerFormInitialValues: RegisterFormDefaults = {
@@ -16,4 +17,5 @@ export const registerFormInitialValues: RegisterFormDefaults = {
   communication: "",
   frequency: "",
   new_topic: "",
+  new_topic_id: undefined,
 };

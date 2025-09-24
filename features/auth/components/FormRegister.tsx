@@ -169,6 +169,7 @@ const handleRegisterStep1 = async () => {
       ...(filled.communication_style && { communication: filled.communication_style }),
       ...(Array.isArray(filled.user_subscription_topics) && { interests: filled.user_subscription_topics.map(String) }),
       ...(filled.frequency && { frequency: filled.frequency }),
+      ...(apiResponse.new_topic_id && { new_topic_id: apiResponse.new_topic_id }),
     };
     setFormInitialValues(updatedValues);
     formik.setValues(updatedValues);
@@ -203,7 +204,6 @@ const handleRegisterSubscriptionStep = async (step: number) => {
   }
   try {
     response = await registerSubscription(payload);
-    console.log('Respuesta de registerSubscription:', response);
     resetErrors();
   } catch (err) {
     success = false;
@@ -213,8 +213,11 @@ const handleRegisterSubscriptionStep = async (step: number) => {
     if (step === 1) {
       const topics = await getTopics(userId || "");
       setTopics(topics);
-      // console.log('Temas actualizados:', response);
       // formik.setFieldValue("interests", response.topic_ids.map(String));
+      setFormInitialValues({
+        ...formik.values,
+        interests: response.topic_ids.map(String)
+      });
     }
     setStep((s) => s + 1); 
   }
@@ -255,7 +258,7 @@ const validateAndNext = async (e: React.FormEvent) => {
         if (isStepDirty(step)) {
           setLoading(true);
           await handleRegisterSubscriptionStep(step);
-          setFormInitialValues(formik.values);
+          // setFormInitialValues(formik.values);
           setLoading(false);
         }else{
           setStep((s) => s + 1);

@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody } from "@heroui/modal";
 
-import { Roadmap, Unit } from "../../interfaces/roadmap";
+import { Roadmap, Unit } from "../interfaces/roadmap";
 
 import ArrowRightIcon from "@/common/icons/arrows/ArrowRightIcon";
 import ArrowDownIcon from "@/common/icons/arrows/ArrowDownIcon";

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Modal, ModalContent, ModalHeader, ModalBody } from "@heroui/modal";
 
-import { RelatedRoadmap } from "../../interfaces/roadmap";
+import { RelatedRoadmap } from "../interfaces/roadmap";
 import { subscribeToRoadmap } from "../services/roadmaps";
 
 import { CookiesClient } from "@/infrastructure/cookies/cookies.client";

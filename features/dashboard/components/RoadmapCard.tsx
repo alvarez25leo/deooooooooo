@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Roadmap } from "../../interfaces/roadmap";
+import { Roadmap } from "../interfaces/roadmap";
 
 import RoadmapModal from "./RoadmapModal";
 

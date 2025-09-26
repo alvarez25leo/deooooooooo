@@ -11,16 +11,17 @@ interface DashboardHeaderProps {
 
 export function DashboardHeader({ className }: DashboardHeaderProps) {
   const router = useRouter();
-  const { user } = useUser();
+  const { user, logout } = useUser();
 
  
 
   const handleLogout = () => {
-    // Clear the access token
-    TokenStores.accessToken.clear();
-    
+       //Clear the user context
+       logout();
     // Redirect to home page
     router.push("/");
+
+
   };
 
   const handleShowHome = () => {

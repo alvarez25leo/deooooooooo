@@ -19,8 +19,8 @@ export default function HeroSection() {
   return (
     <section className="w-full flex gap-2 items-center justify-center flex-col">
       {!startedFromCta && (
-        <div className="bg-white shadow-lg px-4 py-3 rounded-full text-center mb-4">
-          MICROAPRENDIZAJE PERSONALIZADO EN WHATSAPP
+        <div className="bg-white shadow-lg px-6 py-3 rounded-full font-bold text-gray-700 text-center mb-4">
+          MICROAPRENDIZAJE PERSONALIZADO EN WHATSAPP 
         </div>
       )}
       

@@ -17,6 +17,7 @@ interface UserContextType {
   login: (userData: User) => void;
   logout: () => void;
   checkAuthStatus: () => void;
+  updateUser: (userData: Partial<User>) => void;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -42,6 +43,18 @@ export function UserProvider({ children }: UserProviderProps) {
     // Limpiar datos del usuario del localStorage
     if (typeof window !== "undefined") {
       localStorage.removeItem("user_data");
+    }
+  };
+
+  const updateUser = (userData: Partial<User>) => {
+    if (user) {
+      const updatedUser = { ...user, ...userData };
+      setUser(updatedUser);
+      
+      // Update localStorage to keep it in sync
+      if (typeof window !== "undefined") {
+        localStorage.setItem("user_data", JSON.stringify(updatedUser));
+      }
     }
   };
 
@@ -82,6 +95,7 @@ export function UserProvider({ children }: UserProviderProps) {
     login,
     logout,
     checkAuthStatus,
+    updateUser,
   };
 
   return (

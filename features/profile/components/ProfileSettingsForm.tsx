@@ -9,7 +9,8 @@ import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Chip } from "@heroui/chip";
 import { motion } from "framer-motion";
 import { useUser } from "@/contexts/UserContext";
-import { UserSubscriptionService, UserSubscription } from "../services/userSubscriptionService";
+import { useNotification } from "@/components/notifications/NotificationProvider";
+import { UserSubscriptionService, UserSubscription, UpdateUserSubscriptionFieldsRequest } from "../services/userSubscriptionService";
 
 interface ProfileSettings {
   name: string;
@@ -53,7 +54,7 @@ const communicationStyles = [
 
 const responseTypes = [
   { key: "short", label: "Breve" },
-  { key: "detailed", label: "Detallado" },
+  { key: "long", label: "Detallado" },
 ];
 
 const explanationTypes = [
@@ -69,17 +70,62 @@ const voiceOptions = [
 ];
 
 export default function ProfileSettingsForm() {
-  const { user } = useUser();
+  const { user, updateUser } = useUser();
+  const { showNotification } = useNotification();
   const [settings, setSettings] = useState<ProfileSettings>(initialSettings);
+  const [originalSettings, setOriginalSettings] = useState<ProfileSettings>(initialSettings);
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingData, setIsLoadingData] = useState(true);
 
+  // Función para detectar si hay cambios
+  const hasChanges = () => {
+    return JSON.stringify(settings) !== JSON.stringify(originalSettings);
+  };
+
   const handleSave = async () => {
     setIsLoading(true);
-    // Simular guardado
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    setIsLoading(false);
-    // Aquí iría la lógica para guardar los datos
+    try {
+      // Prepare the data for the API call
+      const updateData: UpdateUserSubscriptionFieldsRequest = {
+        frequency: settings.reminderFrequency,
+        is_active: settings.subscriptionActive,
+        communication_style: settings.communicationStyle,
+        explanation_type: settings.explanationType,
+        response_detail: settings.responseType as 'short' | 'long',
+        name: settings.name,
+      };
+
+      // Call the API to update user subscription fields
+      await UserSubscriptionService.updateUserSubscriptionFields(updateData);
+
+      // Update the user context with the new name if it changed
+      if (user && settings.name !== user.name) {
+        updateUser({ name: settings.name });
+      }
+
+      // Update original settings to reflect saved state
+      setOriginalSettings(settings);
+
+      // Show success notification
+      showNotification({
+        type: 'success',
+        title: '¡Perfil actualizado!',
+        message: 'Tus configuraciones se han guardado correctamente.',
+        duration: 4000,
+      });
+    } catch (error) {
+      console.error('Error updating profile:', error);
+      
+      // Show error notification
+      showNotification({
+        type: 'error',
+        title: 'Error al guardar',
+        message: 'No se pudieron guardar los cambios. Por favor, inténtalo de nuevo.',
+        duration: 5000,
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const updateSetting = <K extends keyof ProfileSettings>(
@@ -106,14 +152,18 @@ export default function ProfileSettingsForm() {
         if (subscriptions.length > 0) {
           const subscription = subscriptions[0]; // Take the first subscription
           
-          setSettings(prev => ({
-            ...prev,
+          const loadedSettings = {
+            ...initialSettings,
+            name: user?.name || "",
             reminderFrequency: subscription.frequency || "",
             subscriptionActive: subscription.is_active,
             communicationStyle: subscription.communication_style || "",
             responseType: subscription.response_detail || "",
             explanationType: subscription.explanation_type || "",
-          }));
+          };
+          
+          setSettings(loadedSettings);
+          setOriginalSettings(loadedSettings);
         }
       } catch (error) {
         console.error('Error loading user data:', error);
@@ -146,49 +196,50 @@ export default function ProfileSettingsForm() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Personal Information */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <Card className="bg-white dark:bg-gray-800 shadow-lg border-0">
-          <CardHeader className="pb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-r from-primary to-purple-600 rounded-full flex items-center justify-center">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
+    <>
+      <div className="space-y-6">
+        {/* Personal Information */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <Card className="bg-white dark:bg-gray-800 shadow-lg border-0">
+            <CardHeader className="pb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-gradient-to-r from-primary to-purple-600 rounded-full flex items-center justify-center">
+                  <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+                    Información Personal
+                  </h2>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                    Configura tu información básica
+                  </p>
+                </div>
               </div>
-              <div>
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-                  Información Personal
-                </h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Configura tu información básica
-                </p>
+            </CardHeader>
+            <CardBody className="pt-0">
+              <div className="space-y-4">
+                <Input
+                  label="Nombre completo"
+                  placeholder="Ingresa tu nombre completo"
+                  value={settings.name}
+                  onChange={(e) => updateSetting("name", e.target.value)}
+                  classNames={{
+                    inputWrapper: "bg-white/80 dark:bg-gray-700/80 border-0 h-12",
+                    label: "text-gray-700 dark:text-gray-300",
+                    input: "text-gray-900 dark:text-white",
+                  }}
+                  radius="lg"
+                />
               </div>
-            </div>
-          </CardHeader>
-          <CardBody className="pt-0">
-            <div className="space-y-4">
-              <Input
-                label="Nombre completo"
-                placeholder="Ingresa tu nombre completo"
-                value={settings.name}
-                onChange={(e) => updateSetting("name", e.target.value)}
-                classNames={{
-                  inputWrapper: "bg-white/80 dark:bg-gray-700/80 border-0 h-12",
-                  label: "text-gray-700 dark:text-gray-300",
-                  input: "text-gray-900 dark:text-white",
-                }}
-                radius="lg"
-              />
-            </div>
-          </CardBody>
-        </Card>
-      </motion.div>
+            </CardBody>
+          </Card>
+        </motion.div>
 
       {/* Subscription Settings */}
       <motion.div
@@ -493,7 +544,7 @@ export default function ProfileSettingsForm() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.3 }}
       >
-        <Card className="bg-white dark:bg-gray-800 shadow-lg border-0">
+        <Card className="bg-white dark:bg-gray-800 mb-16 shadow-lg border-0">
           <CardHeader className="pb-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full flex items-center justify-center">
@@ -589,23 +640,36 @@ export default function ProfileSettingsForm() {
           </CardBody>
         </Card>
       </motion.div>
+      </div>
 
-      {/* Save Button */}
+      {/* Floating Save Button */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.4 }}
-        className="flex justify-end"
+        initial={{ opacity: 0, y: 100 }}
+        animate={{ 
+          opacity: hasChanges() ? 1 : 0, 
+          y: hasChanges() ? 0 : 100
+        }}
+        transition={{ 
+          duration: 0.3,
+          ease: "easeInOut"
+        }}
+        className={`fixed bottom-0 left-0 right-0 w-full z-50 ${
+          hasChanges() ? 'pointer-events-auto' : 'pointer-events-none'
+        }`}
       >
-        <Button
-          onClick={handleSave}
-          isLoading={isLoading}
-          className="bg-gradient-to-r from-primary to-purple-600 text-white font-semibold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
-          size="lg"
-        >
-          {isLoading ? "Guardando..." : "Guardar Cambios"}
-        </Button>
+        <div className="bg-white dark:bg-gray-800 shadow-2xl p-4 backdrop-blur-sm">
+          <div className="max-w-4xl mx-auto">
+            <Button
+              onClick={handleSave}
+              isLoading={isLoading}
+              className="w-full bg-gradient-to-r from-primary to-purple-600 text-white font-semibold py-4 shadow-lg hover:shadow-xl transition-all duration-300"
+              size="lg"
+            >
+              {isLoading ? "Guardando..." : "Guardar Cambios"}
+            </Button>
+          </div>
+        </div>
       </motion.div>
-    </div>
+    </>
   );
 }

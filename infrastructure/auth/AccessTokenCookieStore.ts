@@ -6,7 +6,9 @@ import { CookiesKey } from "@/infrastructure/cookies/cookie-keys";
 export const AccessTokenCookieStore: TokenStore = {
   set(token) {
     if (!token) CookiesClient.remove(CookiesKey.AccessToken);
-    else CookiesClient.set(CookiesKey.AccessToken, token, { minutes: 10 });
+    else CookiesClient.set(CookiesKey.AccessToken, token, { 
+      minutes: 60 * 24 * 30 // 30 days
+     });
   },
   get() {
     return CookiesClient.get(CookiesKey.AccessToken);

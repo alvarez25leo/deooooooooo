@@ -65,6 +65,11 @@ export function useDashboard() {
     }
   };
 
+  const addRoadmap = (newRoadmap: Roadmap) => {
+    setRoadmaps(prev => [...prev, newRoadmap]);
+    setFilteredRoadmaps(prev => [...prev, newRoadmap]);
+  };
+
   return {
     roadmaps,
     filteredRoadmaps,
@@ -72,5 +77,6 @@ export function useDashboard() {
     loading,
     error,
     refetch,
+    addRoadmap,
   };
 }

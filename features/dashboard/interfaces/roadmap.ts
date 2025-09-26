@@ -46,6 +46,31 @@ export interface Roadmap {
   units_by_status: UnitsByStatus;
 }
 
+export interface RoadmapUnit {
+  unit_id: number;
+  word_id: number | null;
+  roadmap_id: number;
+  order: number;
+  level: number;
+  exam_id: number | null;
+}
+
+export interface RelatedRoadmap {
+  roadmap_id: number;
+  name?: string;
+  topic_id: number;
+  difficulty: "easy" | "medium" | "hard";
+  created_by: number | null;
+  roadmap_units: RoadmapUnit[];
+}
+
+export interface RelatedRoadmapsResponse {
+  roadmaps: RelatedRoadmap[];
+  total: number;
+  skip: number;
+  limit: number;
+}
+
 export interface RoadmapsResponse {
   success: boolean;
   error: string | null;

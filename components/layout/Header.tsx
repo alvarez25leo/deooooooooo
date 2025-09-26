@@ -49,7 +49,7 @@ export default function Header({className}: Props) {
             <Link href="/" className="h-full w-auto" onClick={handleShowHome}>
                 <VocariaLogo/>
             </Link>
-            <CTAButton onPress={onOpen} text="Iniciar sesión" className="hidden md:flex" />
+            <CTAButton onPress={onOpen} text="Iniciar sesión" />
             </div>
             <AuthModal 
                 isOpen={isOpen}

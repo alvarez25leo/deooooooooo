@@ -10,6 +10,8 @@ import AuthModal from "@/features/auth/components/modals/AuthModal";
 import { useDisclosure } from "@heroui/modal";
 import { AuthStep } from "@/features/auth/enums/authStep";
 import { TokenStores } from "@/infrastructure/auth/TokenStores";
+import { useUser } from "@/contexts/UserContext";
+import { Avatar } from "@heroui/avatar";
 
 interface Props {
     className?: string;
@@ -22,9 +24,24 @@ export default function Header({className}: Props) {
     const startedFromCta = useCtaStore((s) => s.startedFromCta);
     const router = useRouter();
     const [authStep, setAuthStep] = useState<AuthStep | null>(null);
+    const [showUserMenu, setShowUserMenu] = useState(false);
+    const { user, isAuthenticated, logout } = useUser();
+
+    // Debug logs
+    console.log('Header - user:', user);
+    console.log('Header - isAuthenticated:', isAuthenticated);
 
     const handleShowHome = () => {
         if (startedFromCta) setStartedFromCta(false);
+    }
+
+    const handleLogout = () => {
+        logout();
+        router.push("/");
+    }
+
+    const handleProfileClick = () => {
+        router.push("/dashboard");
     }
 
     useEffect(() => {
@@ -41,6 +58,21 @@ export default function Header({className}: Props) {
         }
     }, []);
 
+    // Cerrar menú de usuario al hacer clic fuera
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            const target = event.target as Element;
+            if (showUserMenu && !target.closest('.user-menu-container')) {
+                setShowUserMenu(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [showUserMenu]);
+
     return (
         <header
             className={["w-full bg-transparent h-15 md:h-20", className || ""].join(" ")}
@@ -49,7 +81,49 @@ export default function Header({className}: Props) {
             <Link href="/" className="h-full w-auto" onClick={handleShowHome}>
                 <VocariaLogo/>
             </Link>
-            <CTAButton onPress={onOpen} text="Iniciar sesión" className="hidden md:flex" />
+            
+            {isAuthenticated ? (
+                <div className="relative user-menu-container">
+                    <div 
+                        className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity"
+                        onClick={() => setShowUserMenu(!showUserMenu)}
+                    >
+                        <Avatar 
+                            size="sm" 
+                            name={user?.name || "Usuario"} 
+                            className="bg-primary text-white"
+                        />
+                        <span className="hidden md:block text-sm font-medium text-gray-700">
+                            {user?.name || "Mi perfil"}
+                        </span>
+                    </div>
+                    
+                    {showUserMenu && (
+                        <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                            <button
+                                className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                                onClick={() => {
+                                    handleProfileClick();
+                                    setShowUserMenu(false);
+                                }}
+                            >
+                                Entrar a mi perfil
+                            </button>
+                            <button
+                                className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 transition-colors"
+                                onClick={() => {
+                                    handleLogout();
+                                    setShowUserMenu(false);
+                                }}
+                            >
+                                Cerrar sesión
+                            </button>
+                        </div>
+                    )}
+                </div>
+            ) : (
+                <CTAButton onPress={onOpen} text="Iniciar sesión" className="hidden md:flex" />
+            )}
             </div>
             <AuthModal 
                 isOpen={isOpen}

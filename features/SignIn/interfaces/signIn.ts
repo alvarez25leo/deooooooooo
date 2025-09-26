@@ -14,4 +14,5 @@ export interface SignInResponse {
   user_id?: string;
   access_token?: string;
   requires_password_change?: boolean;
+  name?: string;
 };

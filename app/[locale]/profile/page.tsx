@@ -1,0 +1,54 @@
+"use client";
+
+import { DashboardHeader } from "@/features/dashboard/components";
+import ProfileSettingsForm from "@/features/profile/components/ProfileSettingsForm";
+import { Button } from "@heroui/button";
+import { useRouter } from "next/navigation";
+
+export default function ProfilePage() {
+  const router = useRouter();
+
+  const handleBackToDashboard = () => {
+    router.push('/dashboard');
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      {/* Dashboard Header */}
+      <DashboardHeader />
+      
+      <div className="py-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Back Button */}
+          <div className="mb-6">
+            <Button
+              onClick={handleBackToDashboard}
+              variant="light"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+              startContent={
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+              }
+            >
+              Volver al Dashboard
+            </Button>
+          </div>
+
+          {/* Page Title */}
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              Configuración del Perfil
+            </h1>
+            <p className="text-gray-600 dark:text-gray-400">
+              Personaliza tu experiencia de aprendizaje y configura tus preferencias
+            </p>
+          </div>
+
+          {/* Profile Settings Form */}
+          <ProfileSettingsForm />
+        </div>
+      </div>
+    </div>
+  );
+}

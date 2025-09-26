@@ -8,6 +8,7 @@ export const routing = defineRouting({
   pathnames: {
     '/': '/',
     '/dashboard': { es: '/dashboard', en: '/dashboard' },
+    '/profile': { es: '/profile', en: '/profile' },
     '/terms': { es: '/terms', en: '/terms' },
     '/privacy': { es: '/privacy', en: '/privacy' },
   }

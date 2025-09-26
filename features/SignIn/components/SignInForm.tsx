@@ -11,6 +11,7 @@ import { signInSchema } from "@/features/SignIn/schemas/signInSchema";
 import { useSignIn } from "@/features/SignIn/hooks/useSignIn";
 import LoginError from "@/features/SignIn/components/loginError";
 import { SignInFormValues } from "@/features/SignIn/interfaces/signIn";
+import { useUser } from "@/contexts/UserContext";
 
 interface SignInFormProps {
     onRegister?: () => void;
@@ -29,6 +30,7 @@ export default function SignInForm({
 }: SignInFormProps) {
     const router = useRouter();
     const { login, loading, error, setError } = useSignIn();
+    const { login: loginUser } = useUser();
 
     const formInitialValues: SignInFormValues = { identifier: "", password: "" };
 
@@ -40,6 +42,7 @@ export default function SignInForm({
         try {
             const res = await login(values);
             if (!res?.requires_password_change){
+                console.log("res", res);
                 handleLoginSuccess();
             }else{
                 onChangeStep?.(AuthStep.ResetPasswordForm);
@@ -54,6 +57,11 @@ export default function SignInForm({
     });
 
     const handleLoginSuccess = () => {
+        // Actualizar el contexto de usuario con los datos del localStorage
+        const userData = localStorage.getItem("user_data");
+         if (userData) {
+            loginUser(JSON.parse(userData));
+        }
         onOpenChange?.(false);
         router.push("/dashboard");
     };

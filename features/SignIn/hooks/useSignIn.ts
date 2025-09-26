@@ -11,9 +11,20 @@ const login = async (payload: SignInPayload) => {
     setError(null);
     try {
         const res: SignInResponse = await signInService(payload);
-        // if (typeof window !== "undefined") {
-        //     localStorage.setItem("access_token", res.access_token || "");
-        // }
+        
+        // Guardar datos del usuario en localStorage para el contexto
+        if (typeof window !== "undefined" && res.user_id) {
+            // Como la API solo devuelve user_id, creamos un objeto de usuario básico
+            // En una implementación real, deberías hacer una llamada adicional para obtener los datos completos del usuario
+            const userData = {
+                id: res.user_id,
+                name: res.name, // Esto debería venir de la API
+                email: payload.identifier, // Usamos el email del login
+                avatar: undefined
+            };
+            localStorage.setItem("user_data", JSON.stringify(userData));
+        }
+        
         return res;
     } catch (e: any) {
         const msg = e?.response?.data?.detail.error ?? "api_error";

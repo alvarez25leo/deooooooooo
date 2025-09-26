@@ -1,4 +1,4 @@
-import { Roadmap } from "../../interfaces/roadmap";
+import { Roadmap } from "../interfaces/roadmap";
 
 interface RoadmapCardProps {
   roadmap: Roadmap;

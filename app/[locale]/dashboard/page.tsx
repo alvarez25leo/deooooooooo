@@ -1,15 +1,17 @@
 "use client";
 
 import { useDashboard } from "@/features/dashboard/hooks/useDashboard";
-import { RoadmapCard, StatsCard, LoadingSkeleton, DifficultyFilter, DetailedStats } from "@/features/dashboard/components";
+import { RoadmapCard, StatsCard, LoadingSkeleton, DifficultyFilter, DetailedStats, DashboardHeader } from "@/features/dashboard/components";
 
 export default function Dashboard() {
   const { roadmaps, filteredRoadmaps, setFilteredRoadmaps, loading, error, refetch } = useDashboard();
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        <DashboardHeader />
+        <div className="py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header skeleton */}
           <div className="mb-8 animate-pulse">
             <div className="h-8 bg-gray-300 dark:bg-gray-600 rounded w-64 mb-2"></div>
@@ -30,6 +32,7 @@ export default function Dashboard() {
           </div>
 
           <LoadingSkeleton count={6} />
+          </div>
         </div>
       </div>
     );
@@ -37,8 +40,10 @@ export default function Dashboard() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        <DashboardHeader />
+        <div className="py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-6 text-center">
             <div className="text-red-600 dark:text-red-400 text-lg font-semibold mb-2">
               Error al cargar el dashboard
@@ -53,23 +58,28 @@ export default function Dashboard() {
               Reintentar
             </button>
           </div>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-            Mi Dashboard de Aprendizaje
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400">
-            Continúa tu viaje de aprendizaje con estos roadmaps personalizados
-          </p>
-        </div>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      {/* Dashboard Header */}
+      <DashboardHeader />
+      
+      <div className="py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Page Title */}
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              Mi Dashboard de Aprendizaje
+            </h1>
+            <p className="text-gray-600 dark:text-gray-400">
+              Continúa tu viaje de aprendizaje con estos roadmaps personalizados
+            </p>
+          </div>
 
         {/* Stats Overview */}
         {roadmaps.length > 0 && (
@@ -126,6 +136,7 @@ export default function Dashboard() {
             </div>
           </div>
         )}
+        </div>
       </div>
     </div>
   );

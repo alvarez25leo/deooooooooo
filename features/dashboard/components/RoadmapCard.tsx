@@ -38,7 +38,7 @@ export function RoadmapCard({ roadmap }: RoadmapCardProps) {
           </p>
         </div>
         <span className={`px-3 py-1 rounded-full text-xs font-medium ${getDifficultyColor(roadmap.difficulty)}`}>
-          {roadmap.difficulty}
+          {roadmap.difficulty.toUpperCase()}
         </span>
       </div>
 

@@ -1,0 +1,51 @@
+import { useState } from "react";
+import { Roadmap } from "../../interfaces/roadmap";
+
+interface DifficultyFilterProps {
+  roadmaps: Roadmap[];
+  onFilterChange: (filteredRoadmaps: Roadmap[]) => void;
+}
+
+export function DifficultyFilter({ roadmaps, onFilterChange }: DifficultyFilterProps) {
+  const [selectedDifficulty, setSelectedDifficulty] = useState<string>("all");
+
+  const difficulties = [
+    { key: "all", label: "Todos", count: roadmaps.length },
+    { key: "easy", label: "Fácil", count: roadmaps.filter(r => r.difficulty === "easy").length },
+    { key: "medium", label: "Medio", count: roadmaps.filter(r => r.difficulty === "medium").length },
+    { key: "hard", label: "Difícil", count: roadmaps.filter(r => r.difficulty === "hard").length },
+  ];
+
+  const handleFilterChange = (difficulty: string) => {
+    setSelectedDifficulty(difficulty);
+    const filtered = difficulty === "all" 
+      ? roadmaps 
+      : roadmaps.filter(r => r.difficulty === difficulty);
+    onFilterChange(filtered);
+  };
+
+  return (
+    <div className="flex flex-wrap gap-2 mb-6">
+      {difficulties.map((difficulty) => (
+        <button
+          key={difficulty.key}
+          onClick={() => handleFilterChange(difficulty.key)}
+          className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
+            selectedDifficulty === difficulty.key
+              ? "bg-primary text-white shadow-lg transform scale-105"
+              : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-primary hover:text-primary"
+          }`}
+        >
+          {difficulty.label}
+          <span className={`ml-2 px-2 py-0.5 rounded-full text-xs ${
+            selectedDifficulty === difficulty.key
+              ? "bg-white/20"
+              : "bg-gray-100 dark:bg-gray-700"
+          }`}>
+            {difficulty.count}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}

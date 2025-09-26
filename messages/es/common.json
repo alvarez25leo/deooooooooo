@@ -2,5 +2,42 @@
   "hello": "Hola",
   "welcome": "¡Bienvenido a Vocaria!",
   "logout": "Cerrar sesión",
-  "profile": "Perfil"
+  "profile": "Perfil",
+  "dashboard": {
+    "title": "Mi Dashboard de Aprendizaje",
+    "subtitle": "Continúa tu viaje de aprendizaje con estos roadmaps personalizados",
+    "loading": "Cargando dashboard...",
+    "error": "Error al cargar el dashboard",
+    "retry": "Reintentar",
+    "noRoadmaps": "No tienes roadmaps disponibles",
+    "noRoadmapsDescription": "Parece que aún no tienes roadmaps asignados. Contacta con tu instructor para obtener acceso.",
+    "exploreRoadmaps": "Explorar Roadmaps",
+    "noResults": "No se encontraron roadmaps",
+    "noResultsDescription": "No hay roadmaps que coincidan con el filtro seleccionado.",
+    "stats": {
+      "overallProgress": "Tu Progreso General",
+      "roadmaps": "Roadmaps",
+      "totalUnits": "Unidades Totales",
+      "generalProgress": "Progreso General",
+      "completed": "completadas",
+      "total": "total",
+      "vocabulary": "Vocabulario",
+      "wordsLearned": "Palabras aprendidas",
+      "exams": "Exámenes",
+      "examsCompleted": "Exámenes completados"
+    },
+    "filters": {
+      "all": "Todos",
+      "easy": "Fácil",
+      "medium": "Medio",
+      "hard": "Difícil"
+    },
+    "roadmap": {
+      "progress": "Progreso",
+      "completed": "Completadas",
+      "inProgress": "En Progreso",
+      "pending": "Pendientes",
+      "continueLearning": "Continuar Aprendiendo"
+    }
+  }
 }

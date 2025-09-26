@@ -1,10 +1,23 @@
 import { Roadmap } from "../../interfaces/roadmap";
+import { useState } from "react";
+import RoadmapModal from "./RoadmapModal";
 
 interface RoadmapCardProps {
   roadmap: Roadmap;
 }
 
 export function RoadmapCard({ roadmap }: RoadmapCardProps) {
+  const PHONE_BOT = "51947199081";
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleWhatsApp = () => {
+    window.open(`https://api.whatsapp.com/send/?phone=${PHONE_BOT}`, "_blank");
+  };
+
+  const handleOpenModal = () => {
+    setIsModalOpen(true);
+  };
+
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
       case "easy":
@@ -86,10 +99,29 @@ export function RoadmapCard({ roadmap }: RoadmapCardProps) {
         </div>
       </div>
 
-      {/* Action Button */}
-      <button className="w-full bg-gradient-to-r from-primary to-purple-600 hover:from-purple-600 hover:to-primary text-white font-medium py-2.5 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50">
-        Continuar Aprendiendo
-      </button>
+      {/* Action Buttons */}
+      <div className="space-y-2">
+        <button 
+          onClick={handleWhatsApp}
+          className="w-full bg-gradient-to-r from-primary to-purple-600 hover:from-purple-600 hover:to-primary text-white font-medium py-2.5 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50"
+        >
+          Continuar Aprendiendo
+        </button>
+        
+        <button 
+          onClick={handleOpenModal}
+          className="w-full bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-2.5 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-opacity-50"
+        >
+          Ver Ruta de Aprendizaje
+        </button>
+      </div>
+      
+      {/* Modal */}
+      <RoadmapModal 
+        isOpen={isModalOpen}
+        onOpenChange={setIsModalOpen}
+        roadmap={roadmap}
+      />
     </div>
   );
 }

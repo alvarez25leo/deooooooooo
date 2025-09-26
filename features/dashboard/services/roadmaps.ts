@@ -1,5 +1,5 @@
 import { getJSON } from "@/common/https/api";
-import { RoadmapsResponse } from "../interfaces/roadmap";
+import { RoadmapsResponse, RelatedRoadmapsResponse } from "../interfaces/roadmap";
 
 export async function getUserRoadmaps(token: string): Promise<RoadmapsResponse> {
   return getJSON<RoadmapsResponse>("/roadmaps/user", {
@@ -7,4 +7,23 @@ export async function getUserRoadmaps(token: string): Promise<RoadmapsResponse> 
       Authorization: `Bearer ${token}`,
     },
   });
+}
+
+export async function getRelatedRoadmaps(token: string, topicId: number): Promise<RelatedRoadmapsResponse> {
+  return getJSON<RelatedRoadmapsResponse>(`/roadmaps/?topic_id=${topicId}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+}
+
+export async function subscribeToRoadmap(token: string, roadmapId: number): Promise<{ success: boolean; error?: string }> {
+  // TODO: Implementar endpoint real de suscripción cuando esté disponible
+  // Por ahora simulamos una suscripción exitosa
+  console.log(`Simulando suscripción al roadmap ${roadmapId}`);
+  
+  // Simular delay de API
+  await new Promise(resolve => setTimeout(resolve, 1000));
+  
+  return { success: true };
 }

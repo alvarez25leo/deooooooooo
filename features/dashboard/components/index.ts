@@ -1,4 +1,5 @@
 export { RoadmapCard } from "./RoadmapCard";
+export { RelatedRoadmapCard } from "./RelatedRoadmapCard";
 export { RoadmapModal } from "./RoadmapModal";
 export { StatsCard } from "./StatsCard";
 export { LoadingSkeleton } from "./LoadingSkeleton";

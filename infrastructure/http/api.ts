@@ -1,4 +1,5 @@
 import axios from "axios";
+
 import { TokenStores } from "@/infrastructure/auth/TokenStores";
 
 export const api = axios.create({
@@ -7,11 +8,12 @@ export const api = axios.create({
 
 api.interceptors.request.use((config) => {
   const token = TokenStores.accessToken.get();
- 
+
   if (token) {
     config.headers = config.headers ?? {};
     config.headers.Authorization = `Bearer ${token}`;
   }
+
   return config;
 });
 
@@ -22,6 +24,7 @@ api.interceptors.response.use(
       TokenStores.accessToken.clear();
       // Redirigir a login
     }
+
     return Promise.reject(err);
-  }
+  },
 );

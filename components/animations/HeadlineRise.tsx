@@ -19,6 +19,7 @@ export default function HeadlineRise({
   from = "up",
 }: Props) {
   const reduce = useReducedMotion();
+
   if (reduce) return <h1 className={className}>{children}</h1>;
 
   const duration = clamp(speed, 0.25, 1.0);
@@ -26,15 +27,27 @@ export default function HeadlineRise({
 
   const OFFSET = "0.85em";
   const initial =
-    from === "down"  ? { y: OFFSET } :
-    from === "left"  ? { x: `-${OFFSET}` } :
-    from === "right" ? { x: OFFSET } :
-                       { y: `-${OFFSET}` };
+    from === "down"
+      ? { y: OFFSET }
+      : from === "left"
+        ? { x: `-${OFFSET}` }
+        : from === "right"
+          ? { x: OFFSET }
+          : { y: `-${OFFSET}` };
 
-  const container = { hidden: {}, show: { transition: { staggerChildren: stagger } } };
+  const container = {
+    hidden: {},
+    show: { transition: { staggerChildren: stagger } },
+  };
   const word = {
     hidden: { ...initial, opacity: 0, scale: 0.985 },
-    show: { x: 0, y: 0, opacity: 1, scale: 1, transition: { duration, ease: easeInOut } },
+    show: {
+      x: 0,
+      y: 0,
+      opacity: 1,
+      scale: 1,
+      transition: { duration, ease: easeInOut },
+    },
   };
 
   let k = 0;
@@ -42,27 +55,36 @@ export default function HeadlineRise({
   const wrapWords = (node: React.ReactNode): React.ReactNode[] => {
     if (!node || typeof node === "boolean") return [];
     if (typeof node === "string" || typeof node === "number") {
-      return String(node).split(/(\s+)/).map((t) =>
-        /^\s+$/.test(t) ? " " : (
-          <motion.span
-            key={`w-${k++}`}
-            variants={word}
-            style={{ display: "inline-block", whiteSpace: "pre-wrap" }}
-          >
-            {t}
-          </motion.span>
-        )
-      );
+      return String(node)
+        .split(/(\s+)/)
+        .map((t) =>
+          /^\s+$/.test(t) ? (
+            " "
+          ) : (
+            <motion.span
+              key={`w-${k++}`}
+              style={{ display: "inline-block", whiteSpace: "pre-wrap" }}
+              variants={word}
+            >
+              {t}
+            </motion.span>
+          ),
+        );
     }
     if (React.isValidElement(node)) {
-      const kids = React.Children.toArray((node as any).props.children).flatMap(wrapWords);
+      const kids = React.Children.toArray((node as any).props.children).flatMap(
+        wrapWords,
+      );
+
       return [React.cloneElement(node as any, { key: `el-${k++}` }, kids)];
     }
+
     return [node];
   };
 
   const topLevel = React.Children.toArray(children);
   const content: React.ReactNode[] = [];
+
   topLevel.forEach((n, i) => {
     content.push(...wrapWords(n));
     if (i < topLevel.length - 1) content.push(" ");
@@ -71,11 +93,15 @@ export default function HeadlineRise({
   return (
     <h1 className={className}>
       <motion.span
-        variants={container}
         initial="hidden"
-        whileInView="show"
+        style={{
+          display: "inline-block",
+          willChange: "transform, opacity",
+          whiteSpace: "pre-wrap",
+        }}
+        variants={container}
         viewport={{ once: true, amount: 0.6 }}
-        style={{ display: "inline-block", willChange: "transform, opacity", whiteSpace: "pre-wrap" }}
+        whileInView="show"
       >
         {content}
       </motion.span>

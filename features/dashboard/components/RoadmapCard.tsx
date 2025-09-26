@@ -1,5 +1,7 @@
-import { Roadmap } from "../../interfaces/roadmap";
 import { useState } from "react";
+
+import { Roadmap } from "../../interfaces/roadmap";
+
 import RoadmapModal from "./RoadmapModal";
 
 interface RoadmapCardProps {
@@ -35,6 +37,7 @@ export function RoadmapCard({ roadmap }: RoadmapCardProps) {
     if (percentage >= 80) return "bg-green-500";
     if (percentage >= 50) return "bg-yellow-500";
     if (percentage >= 20) return "bg-orange-500";
+
     return "bg-red-500";
   };
 
@@ -50,7 +53,9 @@ export function RoadmapCard({ roadmap }: RoadmapCardProps) {
             {roadmap.topic_name.trim()}
           </p>
         </div>
-        <span className={`px-3 py-1 rounded-full text-xs font-medium ${getDifficultyColor(roadmap.difficulty)}`}>
+        <span
+          className={`px-3 py-1 rounded-full text-xs font-medium ${getDifficultyColor(roadmap.difficulty)}`}
+        >
           {roadmap.difficulty.toUpperCase()}
         </span>
       </div>
@@ -69,7 +74,7 @@ export function RoadmapCard({ roadmap }: RoadmapCardProps) {
           <div
             className={`h-2.5 rounded-full transition-all duration-500 ${getProgressColor(roadmap.completion_percentage)}`}
             style={{ width: `${roadmap.completion_percentage}%` }}
-          ></div>
+          />
         </div>
         <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
           <span>{roadmap.completed_units} completadas</span>
@@ -83,44 +88,50 @@ export function RoadmapCard({ roadmap }: RoadmapCardProps) {
           <div className="text-lg font-bold text-green-600 dark:text-green-400">
             {roadmap.units_by_status.completed.length}
           </div>
-          <div className="text-xs text-gray-500 dark:text-gray-400">Completadas</div>
+          <div className="text-xs text-gray-500 dark:text-gray-400">
+            Completadas
+          </div>
         </div>
         <div className="text-center">
           <div className="text-lg font-bold text-blue-600 dark:text-blue-400">
             {roadmap.units_by_status.in_progress.length}
           </div>
-          <div className="text-xs text-gray-500 dark:text-gray-400">En Progreso</div>
+          <div className="text-xs text-gray-500 dark:text-gray-400">
+            En Progreso
+          </div>
         </div>
         <div className="text-center">
           <div className="text-lg font-bold text-gray-600 dark:text-gray-400">
             {roadmap.units_by_status.not_started.length}
           </div>
-          <div className="text-xs text-gray-500 dark:text-gray-400">Pendientes</div>
+          <div className="text-xs text-gray-500 dark:text-gray-400">
+            Pendientes
+          </div>
         </div>
       </div>
 
       {/* Action Buttons */}
       <div className="space-y-2">
-        <button 
-          onClick={handleWhatsApp}
+        <button
           className="w-full bg-gradient-to-r from-primary to-purple-600 hover:from-purple-600 hover:to-primary text-white font-medium py-2.5 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50"
+          onClick={handleWhatsApp}
         >
           Continuar Aprendiendo
         </button>
-        
-        <button 
-          onClick={handleOpenModal}
+
+        <button
           className="w-full bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-2.5 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-opacity-50"
+          onClick={handleOpenModal}
         >
           Ver Ruta de Aprendizaje
         </button>
       </div>
-      
+
       {/* Modal */}
-      <RoadmapModal 
+      <RoadmapModal
         isOpen={isModalOpen}
-        onOpenChange={setIsModalOpen}
         roadmap={roadmap}
+        onOpenChange={setIsModalOpen}
       />
     </div>
   );

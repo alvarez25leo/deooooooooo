@@ -1,12 +1,13 @@
 "use client";
 import React from "react";
+import { useState, useEffect } from "react";
+
 import AuthLayoutModal from "@/features/auth/components/modals/AuthLayoutModal";
 import SignInForm from "@/features/SignIn/components/SignInForm";
 import ResetPasswordForm from "@/features/ResetPassword/components/ChangePasswordForm";
 import SignUnForm from "@/features/SignUn/components/SignUnForm";
 import ForgotPasswordForm from "@/features/ResetPassword/components/ForgotPasswordForm";
 import { AuthStep } from "@/features/auth/enums/authStep";
-import { useState, useEffect } from "react";
 
 interface AuthModalProps {
   isOpen?: boolean;
@@ -15,7 +16,11 @@ interface AuthModalProps {
   tokenReset?: string;
 }
 
-export default function AuthModal({ isOpen, onOpenChange, authStep }: AuthModalProps) {
+export default function AuthModal({
+  isOpen,
+  onOpenChange,
+  authStep,
+}: AuthModalProps) {
   const [activeView, setActiveView] = useState<AuthStep>(AuthStep.SignIn);
 
   const handleChangeStep = (step: AuthStep) => {
@@ -23,6 +28,7 @@ export default function AuthModal({ isOpen, onOpenChange, authStep }: AuthModalP
   };
 
   let ActiveComponent;
+
   switch (activeView) {
     case AuthStep.SignUp:
       ActiveComponent = <SignUnForm />;
@@ -31,11 +37,16 @@ export default function AuthModal({ isOpen, onOpenChange, authStep }: AuthModalP
       ActiveComponent = <ResetPasswordForm onChangeStep={handleChangeStep} />;
       break;
     case AuthStep.ForgotPassword:
-      ActiveComponent = <ForgotPasswordForm onChangeStep={handleChangeStep}/>;
+      ActiveComponent = <ForgotPasswordForm onChangeStep={handleChangeStep} />;
       break;
     case AuthStep.SignIn:
     default:
-      ActiveComponent = <SignInForm onChangeStep={handleChangeStep} onOpenChange={onOpenChange} />;
+      ActiveComponent = (
+        <SignInForm
+          onChangeStep={handleChangeStep}
+          onOpenChange={onOpenChange}
+        />
+      );
       break;
   }
 
@@ -47,14 +58,18 @@ export default function AuthModal({ isOpen, onOpenChange, authStep }: AuthModalP
 
   return (
     <AuthLayoutModal
-      isOpen={isOpen}
-      onOpenChange={onOpenChange}
       firstRow={
         <>
-          <h1 className="text-2xl md:text-3xl font-bold">Aprendizaje Personalizado</h1>
-          <p className="text-base md:text-xl text-[#777777] mt-4">Impulsa tu aprendizaje con nuestra plataforma adaptativa.</p>
+          <h1 className="text-2xl md:text-3xl font-bold">
+            Aprendizaje Personalizado
+          </h1>
+          <p className="text-base md:text-xl text-[#777777] mt-4">
+            Impulsa tu aprendizaje con nuestra plataforma adaptativa.
+          </p>
         </>
       }
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
     >
       {ActiveComponent}
     </AuthLayoutModal>

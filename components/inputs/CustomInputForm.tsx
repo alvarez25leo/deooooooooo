@@ -4,7 +4,10 @@ type CustomInputFormProps = {
   isError?: boolean;
 } & React.ComponentProps<typeof Input>;
 
-export default function CustomInputForm({ isError, ...props }: CustomInputFormProps) {
+export default function CustomInputForm({
+  isError,
+  ...props
+}: CustomInputFormProps) {
   let themeStyles = {
     inputWrapper: "bg-white border-0 ring-1 ring-customgray/40",
     label: "text-[#555555]",
@@ -21,10 +24,10 @@ export default function CustomInputForm({ isError, ...props }: CustomInputFormPr
 
   return (
     <Input
+      classNames={themeStyles}
       color="secondary"
       radius="full"
       variant="faded"
-      classNames={themeStyles}
       {...props}
     />
   );

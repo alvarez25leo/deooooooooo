@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { TokenStores } from "@/infrastructure/auth/TokenStores";
+
 import VocariaLogoShort from "@/common/svgs/logo/VocariaLogoShort";
 import { useUser } from "@/contexts/UserContext";
 
@@ -13,15 +13,11 @@ export function DashboardHeader({ className }: DashboardHeaderProps) {
   const router = useRouter();
   const { user, logout } = useUser();
 
- 
-
   const handleLogout = () => {
-       //Clear the user context
-       logout();
+    //Clear the user context
+    logout();
     // Redirect to home page
     router.push("/");
-
-
   };
 
   const handleShowHome = () => {
@@ -29,14 +25,14 @@ export function DashboardHeader({ className }: DashboardHeaderProps) {
   };
 
   return (
-    <header className={`bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 ${className || ""}`}>
+    <header
+      className={`bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 ${className || ""}`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div 
-            
-          className="flex items-center">
-            <div onClick={handleShowHome} className="h-8 w-auto cursor-pointer">
+          <div className="flex items-center">
+            <div className="h-8 w-auto cursor-pointer" onClick={handleShowHome}>
               <VocariaLogoShort />
             </div>
           </div>
@@ -60,8 +56,8 @@ export function DashboardHeader({ className }: DashboardHeaderProps) {
 
             {/* Edit Profile Button */}
             <button
-              onClick={() => router.push("/profile")}
               className="inline-flex items-center cursor-pointer px-4 py-2 border border-primary/20 rounded-lg text-sm font-medium text-primary bg-primary/5 hover:bg-primary/10 hover:text-primary transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50"
+              onClick={() => router.push("/profile")}
             >
               <svg
                 className="w-4 h-4 mr-2"
@@ -71,10 +67,10 @@ export function DashboardHeader({ className }: DashboardHeaderProps) {
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
                 />
               </svg>
               Editar Perfil
@@ -82,8 +78,8 @@ export function DashboardHeader({ className }: DashboardHeaderProps) {
 
             {/* Logout Button */}
             <button
-              onClick={handleLogout}
               className="inline-flex items-center cursor-pointer px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 hover:text-gray-900 dark:hover:text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50"
+              onClick={handleLogout}
             >
               <svg
                 className="w-4 h-4 mr-2"
@@ -93,10 +89,10 @@ export function DashboardHeader({ className }: DashboardHeaderProps) {
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
                 />
               </svg>
               Cerrar Sesión

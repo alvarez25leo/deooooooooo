@@ -3,11 +3,8 @@ export type SiteConfig = typeof siteConfig;
 export const siteConfig = {
   name: "Vocaria",
   description: "Plataforma de aprendizaje personalizado.",
-  navItems: [
-  ],
-  navMenuItems: [
-
-  ],
+  navItems: [],
+  navMenuItems: [],
   links: {
     github: "https://github.com/heroui-inc/heroui",
     twitter: "https://twitter.com/hero_ui",

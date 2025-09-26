@@ -1,13 +1,17 @@
 import React from "react";
+import { Input } from "@heroui/input";
+
 import { EyeFilledIcon } from "@/common/icons/all/EyeFilledIcon";
 import { EyeSlashFilledIcon } from "@/common/icons/all/EyeSlashFilledIcon";
-import { Input } from "@heroui/input";
 
 type CustomInputFormProps = {
   isError?: boolean;
 } & React.ComponentProps<typeof Input>;
 
-export default function CustomInputForm({ isError, ...props }: CustomInputFormProps) {
+export default function CustomInputForm({
+  isError,
+  ...props
+}: CustomInputFormProps) {
   const [isVisible, setIsVisible] = React.useState(false);
   const toggleVisibility = () => setIsVisible(!isVisible);
   let themeStyles = {
@@ -26,11 +30,8 @@ export default function CustomInputForm({ isError, ...props }: CustomInputFormPr
 
   return (
     <Input
-      color="secondary"
-      radius="full"
-      variant="faded"
       classNames={themeStyles}
-      type={isVisible ? "text" : "password"}
+      color="secondary"
       endContent={
         <button
           aria-label="toggle password visibility"
@@ -45,6 +46,9 @@ export default function CustomInputForm({ isError, ...props }: CustomInputFormPr
           )}
         </button>
       }
+      radius="full"
+      type={isVisible ? "text" : "password"}
+      variant="faded"
       {...props}
     />
   );

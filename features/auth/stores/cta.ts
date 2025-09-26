@@ -16,6 +16,6 @@ export const useCtaStore = create<CtaState>()(
       setStartedFromCta: (v) => set({ startedFromCta: v }),
       reset: () => set({ startedFromCta: false }),
     }),
-    { name: "cta" }
-  )
+    { name: "cta" },
+  ),
 );

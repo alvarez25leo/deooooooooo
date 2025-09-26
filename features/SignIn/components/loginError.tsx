@@ -1,4 +1,5 @@
 import React from "react";
+
 import ErrorMessage from "@/components/errors/ErrorMessage";
 
 interface StepRegisterErrorProps {
@@ -6,9 +7,15 @@ interface StepRegisterErrorProps {
   message?: string;
 }
 
-export default function loginError({ formik, message }: StepRegisterErrorProps) {
+export default function loginError({
+  formik,
+  message,
+}: StepRegisterErrorProps) {
   function getErrorMessage() {
-    if ((!!formik.errors.identifier && formik.touched.identifier) || (!!formik.errors.password && formik.touched.password)) {
+    if (
+      (!!formik.errors.identifier && formik.touched.identifier) ||
+      (!!formik.errors.password && formik.touched.password)
+    ) {
       return "¡Casi lo logras! Solo falta completar todos los campos obligatorios ✍️.";
     }
     if (message === "psw_error") {
@@ -20,10 +27,12 @@ export default function loginError({ formik, message }: StepRegisterErrorProps) 
     if (message === "api_error") {
       return "Algo no salió como esperábamos 😅. Intenta de nuevo en un momento.";
     }
+
     return undefined;
   }
 
-  const classNameError = "text-white text-center px-4 py-4 rounded-2xl bg-brand/70 w-auto";
+  const classNameError =
+    "text-white text-center px-4 py-4 rounded-2xl bg-brand/70 w-auto";
 
   return getErrorMessage() ? (
     <ErrorMessage className={classNameError} message={getErrorMessage()} />

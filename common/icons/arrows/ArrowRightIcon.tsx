@@ -5,19 +5,19 @@ interface Props {
 export default function ArrowRightIcon({ fill = "currentColor" }: Props) {
   return (
     <svg
-      width="24"
+      aria-hidden="true"
+      fill="none"
       height="24"
       viewBox="0 0 24 24"
-      fill="none"
+      width="24"
       xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
     >
       <path
         d="M9 5L11 7.33333M9 19L15 12L13.5 10.25"
         stroke={fill}
-        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        strokeWidth="1.5"
       />
     </svg>
   );

@@ -1,6 +1,6 @@
 // core/http/api.ts
-import axios, {AxiosError, AxiosInstance, AxiosRequestConfig} from "axios";
-import qs from "qs"
+import axios, { AxiosError, AxiosInstance, AxiosRequestConfig } from "axios";
+import qs from "qs";
 
 export class ApiError extends Error {
   status?: number;
@@ -27,7 +27,7 @@ export const api: AxiosInstance = axios.create({
   },
   paramsSerializer: {
     serialize: (params) =>
-      qs.stringify(params, {arrayFormat: "repeat", skipNulls: true}),
+      qs.stringify(params, { arrayFormat: "repeat", skipNulls: true }),
   },
 });
 
@@ -45,6 +45,7 @@ api.interceptors.request.use((config) => {
   ) {
     config.headers["Content-Type"] = "application/json";
   }
+
   return config;
 });
 
@@ -57,41 +58,45 @@ api.interceptors.response.use(
       (data && typeof data === "object" && "message" in data && data.message) ||
       err.message ||
       "Request failed";
+
     throw new ApiError(message, status, data);
-  }
+  },
 );
 
 export async function getJSON<T = unknown>(
   url: string,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<T> {
   const res = await api.get<T>(url, config);
+
   return res.data;
 }
 
 export async function postJSON<T = unknown, B = unknown>(
   url: string,
   body?: B,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<T> {
   const res = await api.post<T>(url, body, config);
+
   return res.data;
 }
 
 export async function putJSON<T = unknown, B = unknown>(
   url: string,
   body?: B,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<T> {
   const res = await api.put<T>(url, body, config);
+
   return res.data;
 }
 
 export async function delJSON<T = unknown>(
   url: string,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig,
 ): Promise<T> {
   const res = await api.delete<T>(url, config);
+
   return res.data;
 }
-

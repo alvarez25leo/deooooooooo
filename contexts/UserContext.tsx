@@ -1,7 +1,14 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { TokenStores } from '@/infrastructure/auth/TokenStores';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  ReactNode,
+} from "react";
+
+import { TokenStores } from "@/infrastructure/auth/TokenStores";
 
 interface User {
   id: string;
@@ -49,8 +56,9 @@ export function UserProvider({ children }: UserProviderProps) {
   const updateUser = (userData: Partial<User>) => {
     if (user) {
       const updatedUser = { ...user, ...userData };
+
       setUser(updatedUser);
-      
+
       // Update localStorage to keep it in sync
       if (typeof window !== "undefined") {
         localStorage.setItem("user_data", JSON.stringify(updatedUser));
@@ -62,23 +70,24 @@ export function UserProvider({ children }: UserProviderProps) {
     setIsLoading(true);
     try {
       const token = TokenStores.accessToken.get();
-       
+
       if (token) {
         // Aquí podrías hacer una llamada a la API para obtener los datos del usuario
         // Por ahora, asumimos que si hay token, el usuario está autenticado
         // En una implementación real, deberías obtener los datos del usuario desde la API
-        const userData = localStorage.getItem('user_data');
-         
+        const userData = localStorage.getItem("user_data");
+
         if (userData) {
           const parsedUser = JSON.parse(userData);
-          console.log('Setting user:', parsedUser);
+
+          // console.log("Setting user:", parsedUser);
           setUser(parsedUser);
-        }  
+        }
       } else {
-         setUser(null);
+        setUser(null);
       }
-    } catch (error) {
-       setUser(null);
+    } catch (_error) {
+      setUser(null);
     } finally {
       setIsLoading(false);
     }
@@ -98,17 +107,15 @@ export function UserProvider({ children }: UserProviderProps) {
     updateUser,
   };
 
-  return (
-    <UserContext.Provider value={value}>
-      {children}
-    </UserContext.Provider>
-  );
+  return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 }
 
 export function useUser() {
   const context = useContext(UserContext);
+
   if (context === undefined) {
-    throw new Error('useUser must be used within a UserProvider');
+    throw new Error("useUser must be used within a UserProvider");
   }
+
   return context;
 }

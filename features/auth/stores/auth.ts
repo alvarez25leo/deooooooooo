@@ -16,6 +16,6 @@ export const useAuthStore = create<AuthState>()(
       setStartedFromAuth: (v) => set({ startedFromAuth: v }),
       reset: () => set({ startedFromAuth: false }),
     }),
-    { name: "auth" }
-  )
+    { name: "auth" },
+  ),
 );

@@ -6,7 +6,10 @@ interface TitleSectionProps {
   description: string;
 }
 
-export default function TitleSection({ title, description }: TitleSectionProps) {
+export default function TitleSection({
+  title,
+  description,
+}: TitleSectionProps) {
   return (
     <div>
       <h1 className="text-2xl md:text-3xl font-bold">{title}</h1>

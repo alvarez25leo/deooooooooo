@@ -1,5 +1,6 @@
-import { BASE_URL, AXIOS_HEADERS } from "@/common/config/config";
 import axios from "axios";
+
+import { BASE_URL, AXIOS_HEADERS } from "@/common/config/config";
 
 export interface RegisterSubscriptionDTO {
   user_id: string;
@@ -13,11 +14,14 @@ export interface RegisterSubscriptionDTO {
   new_topic?: string;
 }
 
-export async function registerSubscription(subscriptions: RegisterSubscriptionDTO) {
+export async function registerSubscription(
+  subscriptions: RegisterSubscriptionDTO,
+) {
   const { data } = await axios.post(
     `${BASE_URL}/user-subscriptions/upsert`,
     subscriptions,
-    { headers: AXIOS_HEADERS }
+    { headers: AXIOS_HEADERS },
   );
+
   return data;
 }

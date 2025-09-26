@@ -1,15 +1,14 @@
 import React from "react";
-import {CheckIcon} from "@/common/icons/check/CheckIcon";
-import {useCheckbox} from "@heroui/checkbox";
-import {Chip} from "@heroui/chip";
-import {tv} from "tailwind-variants";
-import {VisuallyHidden} from "@react-aria/visually-hidden";
+import { useCheckbox } from "@heroui/checkbox";
+import { Chip } from "@heroui/chip";
+import { tv } from "tailwind-variants";
+import { VisuallyHidden } from "@react-aria/visually-hidden";
 
 type Props = {
   variant?: "primary" | "secondary";
 } & Record<string, any>;
 
-export const CustomCheckbox = ({variant = "primary", ...props}: Props) => {
+export const CustomCheckbox = ({ variant = "primary", ...props }: Props) => {
   const checkbox = tv({
     slots: {
       // ——— estilos base por defecto (primary) ———
@@ -44,8 +43,8 @@ export const CustomCheckbox = ({variant = "primary", ...props}: Props) => {
         variant: "secondary",
         isSelected: true,
         class: {
-            base: "bg-primary",
-            content: "text-white",
+          base: "bg-primary",
+          content: "text-white",
         },
       },
     ],
@@ -63,9 +62,9 @@ export const CustomCheckbox = ({variant = "primary", ...props}: Props) => {
   });
 
   const labelProps = getLabelProps();
-  const { ref, ...safeLabelProps } = labelProps;
+  const { ref: _ref, ...safeLabelProps } = labelProps;
 
-  const styles = checkbox({isSelected, isFocusVisible, variant});
+  const styles = checkbox({ isSelected, isFocusVisible, variant });
 
   return (
     <label {...getBaseProps()}>

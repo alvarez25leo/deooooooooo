@@ -14,10 +14,10 @@ type Orientation = "vertical" | "horizontal";
 type SineFloatProps = {
   children: React.ReactNode;
   className?: string;
-  inverted?: boolean;          // invierte la fase (π)
-  amplitude?: number;          // px (default 14)
-  duration?: number;           // s por ciclo (default 3.2)
-  orientation?: Orientation;   // "vertical" (default) | "horizontal"
+  inverted?: boolean; // invierte la fase (π)
+  amplitude?: number; // px (default 14)
+  duration?: number; // s por ciclo (default 3.2)
+  orientation?: Orientation; // "vertical" (default) | "horizontal"
 };
 
 export default function SineFloat({
@@ -40,6 +40,7 @@ export default function SineFloat({
     if (prefersReduced || !inView) {
       x.set(0);
       y.set(0);
+
       return;
     }
     // ω = 2π / T ; fase π si invertido
@@ -57,7 +58,11 @@ export default function SineFloat({
   });
 
   return (
-    <motion.div ref={ref} className={className} style={{ x, y, willChange: "transform" }}>
+    <motion.div
+      ref={ref}
+      className={className}
+      style={{ x, y, willChange: "transform" }}
+    >
       {children}
     </motion.div>
   );

@@ -6,13 +6,17 @@ interface Props {
   height?: number;
 }
 
-export default function PlusIcon({ width = 15, height = 15, fill = "currentColor"}: React.SVGProps<SVGSVGElement> & Props) {
+export default function PlusIcon({
+  width = 15,
+  height = 15,
+  fill = "currentColor",
+}: React.SVGProps<SVGSVGElement> & Props) {
   return (
     <svg
-      width={width}
+      fill="none"
       height={height}
       viewBox="0 0 15 15"
-      fill="none"
+      width={width}
       xmlns="http://www.w3.org/2000/svg"
     >
       <path

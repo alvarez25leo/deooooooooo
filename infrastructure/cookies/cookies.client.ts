@@ -1,5 +1,6 @@
 "use client";
 import Cookies from "js-cookie";
+
 import { CookiesKey } from "./cookie-keys";
 
 const COOKIE_DEFAULTS = { secure: true, sameSite: "lax" as const, path: "/" };
@@ -11,7 +12,11 @@ export const CookiesClient = {
   },
   set(key: CookiesKey, value: string, opts?: { minutes?: number }) {
     const minutes = opts?.minutes ?? 10; // TTL corto 5–10 min recomendado
-    Cookies.set(key, value, { ...COOKIE_DEFAULTS, expires: minutesToDays(minutes) });
+
+    Cookies.set(key, value, {
+      ...COOKIE_DEFAULTS,
+      expires: minutesToDays(minutes),
+    });
   },
   remove(key: CookiesKey) {
     Cookies.remove(key, { path: "/" });

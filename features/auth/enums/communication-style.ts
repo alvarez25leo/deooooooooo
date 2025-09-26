@@ -16,7 +16,7 @@ export const COMMUNICATION_STYLE_LABELS: Record<CommunicationStyle, string> = {
 // Items
 export const communicationStyleItems = Object.values(CommunicationStyle).map(
   (id) => ({
-    id,                                   // <- key a devolver
-    name: COMMUNICATION_STYLE_LABELS[id],// <- texto para el usuario
-  })
+    id, // <- key a devolver
+    name: COMMUNICATION_STYLE_LABELS[id], // <- texto para el usuario
+  }),
 );

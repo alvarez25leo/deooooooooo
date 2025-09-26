@@ -20,9 +20,7 @@ export const TOPIC_LABELS: Record<Topic, string> = {
   [Topic.IDIOMAS]: "Idiomas",
 };
 
-export const topicItems = Object.values(Topic).map(
-  (id) => ({
-    id,
-    name: TOPIC_LABELS[id],
-  })
-);
+export const topicItems = Object.values(Topic).map((id) => ({
+  id,
+  name: TOPIC_LABELS[id],
+}));

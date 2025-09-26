@@ -12,7 +12,7 @@ export interface UserSubscription {
   created_at: string;
   communication_style: string;
   explanation_type: string | null;
-  response_detail: 'short' | 'long' | null;
+  response_detail: "short" | "long" | null;
 }
 
 export interface UpdateUserSubscriptionFieldsRequest {
@@ -20,26 +20,31 @@ export interface UpdateUserSubscriptionFieldsRequest {
   is_active: boolean;
   communication_style: string;
   explanation_type: string;
-  response_detail: 'short' | 'long';
+  response_detail: "short" | "long";
   name: string;
 }
 
 export class UserSubscriptionService {
   static async getUserSubscriptions(): Promise<UserSubscription[]> {
     try {
-      const response = await api.get<UserSubscription[]>('/user-subscriptions/user');
+      const response = await api.get<UserSubscription[]>(
+        "/user-subscriptions/user",
+      );
+
       return response.data;
     } catch (error) {
-      console.error('Error fetching user subscriptions:', error);
+      console.error("Error fetching user subscriptions:", error);
       throw error;
     }
   }
 
-  static async updateUserSubscriptionFields(data: UpdateUserSubscriptionFieldsRequest): Promise<void> {
+  static async updateUserSubscriptionFields(
+    data: UpdateUserSubscriptionFieldsRequest,
+  ): Promise<void> {
     try {
-      await api.put('/user-subscriptions/fields', data);
+      await api.put("/user-subscriptions/fields", data);
     } catch (error) {
-      console.error('Error updating user subscription fields:', error);
+      console.error("Error updating user subscription fields:", error);
       throw error;
     }
   }

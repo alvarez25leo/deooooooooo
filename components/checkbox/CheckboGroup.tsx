@@ -2,8 +2,9 @@
 "use client";
 
 import * as React from "react";
-import {CheckboxGroup} from "@heroui/checkbox";
-import {CustomCheckbox} from "@/components/checkbox/CustomCheckbox";
+import { CheckboxGroup } from "@heroui/checkbox";
+
+import { CustomCheckbox } from "@/components/checkbox/CustomCheckbox";
 import PlusIcon from "@/common/icons/add/PlusIcon";
 
 const themeAddNew = {
@@ -54,6 +55,7 @@ export default function CheckboxGroupComponent({
   const toArrayOfStrings = (v: Props["defaultSelected"]): string[] => {
     if (Array.isArray(v)) return v.map(String);
     if (v === undefined || v === null) return [];
+
     return [String(v)];
   };
   // Nuevo valor para el input de "Agregar uno..."
@@ -61,9 +63,9 @@ export default function CheckboxGroupComponent({
   const [showInput, setShowInput] = React.useState(false);
   // Ya no se maneja localItems, solo items del padre
 
-
   const handleChange = (values: string[]) => {
     let next = values;
+
     // Si es selección única, conserva solo el último marcado
     if (selectionMode === "single") {
       next = values.length ? [values[values.length - 1]] : [];
@@ -81,7 +83,12 @@ export default function CheckboxGroupComponent({
   };
 
   return (
-    <div className={["flex justify-center items-center gap-2 flex-wrap w-full", className || ""].join(" ")}>
+    <div
+      className={[
+        "flex justify-center items-center gap-2 flex-wrap w-full",
+        className || "",
+      ].join(" ")}
+    >
       <CheckboxGroup
         label={label}
         orientation={orientation}
@@ -96,8 +103,13 @@ export default function CheckboxGroupComponent({
           {items.map((item, idx) => {
             const keyVal = String(item[keyField]);
             const display = String(item[nameField] ?? item[keyField]);
+
             return (
-              <CustomCheckbox key={keyVal || idx} value={keyVal} variant={CustomCheckboxVariant}>
+              <CustomCheckbox
+                key={keyVal || idx}
+                value={keyVal}
+                variant={CustomCheckboxVariant}
+              >
                 {display}
               </CustomCheckbox>
             );
@@ -105,8 +117,8 @@ export default function CheckboxGroupComponent({
         </div>
       </CheckboxGroup>
       {allowAddNew && (
-        <div 
-        className={`px-3 rounded-full border-0 h-14 shadow-md text-dark font-semibold max-w-fit min-w-min inline-flex items-center ring-1 ring-primary ${themeAddNew[CustomCheckboxVariant || "primary"]}`}
+        <div
+          className={`px-3 rounded-full border-0 h-14 shadow-md text-dark font-semibold max-w-fit min-w-min inline-flex items-center ring-1 ring-primary ${themeAddNew[CustomCheckboxVariant || "primary"]}`}
         >
           {showInput ? (
             <div className="flex items-center gap-2">
@@ -114,8 +126,7 @@ export default function CheckboxGroupComponent({
                 autoFocus
                 className="border-0 outline-none ring-0 focus:ring-0 w-auto"
                 value={newTopicValue}
-                onChange={(e) => setNewTopicValue(e.target.value)}
-                onBlur={e => {
+                onBlur={(e) => {
                   if (
                     plusIconRef.current &&
                     plusIconRef.current.contains(e.relatedTarget as Node)
@@ -125,7 +136,8 @@ export default function CheckboxGroupComponent({
                   setShowInput(false);
                   setNewTopicValue("");
                 }}
-                onKeyDown={e => {
+                onChange={(e) => setNewTopicValue(e.target.value)}
+                onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     handleAddNewTopicInput();
                   }
@@ -137,8 +149,8 @@ export default function CheckboxGroupComponent({
               />
               <span
                 ref={plusIconRef}
-                tabIndex={-1}
                 className="h-6 w-6 p-1.5 flex items-center justify-center rounded-full cursor-pointer bg-primary/50 text-primary"
+                tabIndex={-1}
                 onClick={handleAddNewTopicInput}
               >
                 <PlusIcon />
@@ -160,4 +172,3 @@ export default function CheckboxGroupComponent({
     </div>
   );
 }
-

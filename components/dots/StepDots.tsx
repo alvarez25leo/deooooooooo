@@ -25,17 +25,17 @@ export default function StepDots({
   colorDefault,
   size = 1.4,
   gap = 10,
-  className
+  className,
 }: Props) {
   const now = Math.max(0, Math.min(current, total));
 
   return (
     <div
-      role="progressbar"
-      aria-valuemin={0}
       aria-valuemax={total}
+      aria-valuemin={0}
       aria-valuenow={now}
       className={["inline-flex items-center", className || ""].join(" ")}
+      role="progressbar"
       style={{ columnGap: gap }}
     >
       {Array.from({ length: total }).map((_, i) => {
@@ -56,9 +56,9 @@ export default function StepDots({
             aria-label={`Paso ${step} de ${total}${isActive ? " (completado)" : ""}`}
             className="relative inline-block rounded-full transition-transform duration-300 will-change-transform"
             style={{
-                width: `${size}rem`,
-                height: `${size}rem`,
-              ...(isActive ? activeStyle : inactiveStyle)
+              width: `${size}rem`,
+              height: `${size}rem`,
+              ...(isActive ? activeStyle : inactiveStyle),
             }}
           />
         );

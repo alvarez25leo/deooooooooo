@@ -1,11 +1,13 @@
-import '@/styles/globals.css';
+import "@/styles/globals.css";
 import { Metadata, Viewport } from "next";
 import clsx from "clsx";
+
 import { Providers } from "./providers";
+
 import { siteConfig } from "@/config/site";
 import { fontCairo } from "@/config/fonts";
-import Analytics from '@/infrastructure/analytics/Analytics';
-import Hotjar from '@/infrastructure/analytics/Hotjar';
+import Analytics from "@/infrastructure/analytics/Analytics";
+import Hotjar from "@/infrastructure/analytics/Hotjar";
 
 export const metadata: Metadata = {
   title: {
@@ -30,16 +32,24 @@ interface RootLayoutProps {
   params: Promise<{ locale: string }>;
 }
 
-export default async function RootLayout({ children, params }: RootLayoutProps) {
+export default async function RootLayout({
+  children,
+  params,
+}: RootLayoutProps) {
   const { locale } = await params;
-  
+
   return (
     <html suppressHydrationWarning lang={locale}>
       <head>
         <Analytics />
         <Hotjar />
       </head>
-      <body className={clsx("min-h-screen font-cairo antialiased relative", fontCairo.variable)}>
+      <body
+        className={clsx(
+          "min-h-screen font-cairo antialiased relative",
+          fontCairo.variable,
+        )}
+      >
         <Providers themeProps={{ attribute: "class", defaultTheme: "light" }}>
           {children}
         </Providers>

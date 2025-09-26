@@ -1,8 +1,9 @@
-import StepperHeader from "./StepperHeader";
 import { frequencyItems } from "../../enums/frequency";
-import CheckboxGroupComponent from "@/components/checkbox/CheckboGroup";
+
+import StepperHeader from "./StepperHeader";
 import StepRegisterError from "./StepRegisterError";
 
+import CheckboxGroupComponent from "@/components/checkbox/CheckboGroup";
 
 interface StepFrequencyProps {
   username?: string;
@@ -11,34 +12,39 @@ interface StepFrequencyProps {
   errorApi?: boolean;
 }
 
-export default function StepFrequency({ username, origin, formik, errorApi }: StepFrequencyProps) {
+export default function StepFrequency({
+  username,
+  origin,
+  formik,
+  errorApi,
+}: StepFrequencyProps) {
   return (
     <>
       <StepperHeader
-        title={`${username}, ¿Cada cuánto quieres recibir tus aprendizajes?`}
         description="Elige la frecuencia con la que deseas recibir tus aprendizajes."
-        titleClassName={origin === "footer" ? "text-white" : ""}
         descriptionClassName={origin === "footer" ? "text-white" : ""}
         showStepDots={origin === "footer" ? false : true}
-        stepDotTotal={4}
         stepDotCurrent={4}
+        stepDotTotal={4}
+        title={`${username}, ¿Cada cuánto quieres recibir tus aprendizajes?`}
+        titleClassName={origin === "footer" ? "text-white" : ""}
       />
       <div className="flex flex-col gap-2">
         {origin === "footer" && (
           <StepRegisterError
-            formik={formik}
             errorApi={errorApi}
+            formik={formik}
             origin={origin}
           />
         )}
         <CheckboxGroupComponent
+          CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
+          defaultSelected={[formik.values.frequency]}
           items={frequencyItems}
           keyField="id"
           nameField="name"
-          onChange={(v) => formik.setFieldValue("frequency", v)}
           selectionMode="single"
-          CustomCheckboxVariant={origin === "footer" ? "secondary" : "primary"}
-          defaultSelected={[formik.values.frequency]}
+          onChange={(v) => formik.setFieldValue("frequency", v)}
         />
       </div>
     </>

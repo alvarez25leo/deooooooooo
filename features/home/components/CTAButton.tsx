@@ -1,9 +1,10 @@
 "use client";
 
 import { Button } from "@heroui/button";
-import ArrowRightIcon from "@/common/icons/arrows/ArrowRightIcon";
 import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+
+import ArrowRightIcon from "@/common/icons/arrows/ArrowRightIcon";
 
 interface CTAButtonProps {
   onClick?: () => void;
@@ -25,30 +26,33 @@ export default function CTAButton({
 
   return (
     <motion.div
+      animate={
+        enabled ? { opacity: 1, scale: [1, 1.04, 1] } : { opacity: 1, scale: 1 }
+      }
       className="inline-flex"
       initial={{ opacity: 0 }}
-      animate={
-        enabled
-          ? { opacity: 1, scale: [1, 1.04, 1] }
-          : { opacity: 1, scale: 1 }
-      }
+      style={{ willChange: "transform" }}
       transition={
         enabled
-          ? { duration: 1.3, ease: "easeInOut", repeat: Infinity, repeatDelay: 1.8 }
+          ? {
+              duration: 1.3,
+              ease: "easeInOut",
+              repeat: Infinity,
+              repeatDelay: 1.8,
+            }
           : { duration: 0.3 }
       }
-      style={{ willChange: "transform" }}
     >
       <Button
         as="button"
-        onClick={onClick}
-        onPress={onPress}
+        className={`h-11 pl-1 pr-4 gap-2 bg-white text-black shadow-sm ring-1 ring-black/5 ${className || ""}`}
         radius="full"
         variant="flat"
-        className={`h-11 pl-1 pr-4 gap-2 bg-white text-black shadow-sm ring-1 ring-black/5 ${className || ""}`}
+        onClick={onClick}
+        onPress={onPress}
       >
         <span className="inline-flex size-8 items-center justify-center rounded-full bg-black text-white">
-          <ArrowRightIcon/>
+          <ArrowRightIcon />
         </span>
         <span className="font-semibold">{text}</span>
       </Button>

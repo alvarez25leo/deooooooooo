@@ -2,7 +2,15 @@ import { Spinner } from "@heroui/spinner";
 import React from "react";
 
 type SpinnerSize = "sm" | "md" | "lg";
-type SpinnerColor = "primary" | "default" | "secondary" | "success" | "warning" | "danger" | "current" | "white";
+type SpinnerColor =
+  | "primary"
+  | "default"
+  | "secondary"
+  | "success"
+  | "warning"
+  | "danger"
+  | "current"
+  | "white";
 
 type LoadingProps = React.ComponentProps<typeof Spinner> & {
   size?: SpinnerSize;
@@ -24,14 +32,14 @@ const Loading: React.FC<LoadingProps> = ({
 }) => {
   return (
     <Spinner
-      size={size}
-      color={color}
       className={className}
       classNames={{
         circle1: circle1,
         circle2: circle2,
         base: base,
       }}
+      color={color}
+      size={size}
       {...rest}
     />
   );

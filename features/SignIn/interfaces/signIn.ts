@@ -1,12 +1,12 @@
 export interface SignInPayload {
   identifier: string;
   password: string;
-};
+}
 
 export interface SignInFormValues {
   identifier: string;
   password: string;
-};
+}
 
 export interface SignInResponse {
   success: boolean;
@@ -15,4 +15,4 @@ export interface SignInResponse {
   access_token?: string;
   requires_password_change?: boolean;
   name?: string;
-};
+}

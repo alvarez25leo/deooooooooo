@@ -7,6 +7,8 @@ export interface RegisterFormDefaults {
   frequency: string;
   new_topic: string;
   new_topic_id?: number;
+  password?: string;
+  confirm_password?: string;
 }
 
 export const registerFormInitialValues: RegisterFormDefaults = {
@@ -18,4 +20,6 @@ export const registerFormInitialValues: RegisterFormDefaults = {
   frequency: "",
   new_topic: "",
   new_topic_id: undefined,
+  password: "",
+  confirm_password: "",
 };

@@ -6,13 +6,14 @@ import { VisuallyHidden } from "@react-aria/visually-hidden";
 
 type Props = {
   variant?: "primary" | "secondary";
+  classBase?: string;
 } & Record<string, any>;
 
-export const CustomCheckbox = ({ variant = "primary", ...props }: Props) => {
+export const CustomCheckbox = ({ variant = "primary", classBase = "", ...props }: Props) => {
   const checkbox = tv({
     slots: {
       // ——— estilos base por defecto (primary) ———
-      base: "border-0 bg-white hover:bg-primary h-14 shadow-md",
+      base: `border-0 bg-white hover:bg-primary h-14 shadow-md ${classBase}`,
       content: "text-dark font-semibold",
     },
     variants: {

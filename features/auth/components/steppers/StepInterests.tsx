@@ -11,7 +11,9 @@ interface StepInterestsProps {
   formik?: any;
   topics?: TopicsResponse | [];
   errorApi?: boolean;
+  showStepDots?: boolean;
   onAddNewTopic?: (value: string) => void;
+  classBaseCheckbox?: string;
 }
 
 export default function StepInterests({
@@ -20,20 +22,17 @@ export default function StepInterests({
   formik,
   topics = [],
   errorApi,
+  showStepDots = false,
   onAddNewTopic,
+  classBaseCheckbox
 }: StepInterestsProps) {
-  // const [localTopics, setLocalTopics] = useState(topics);
-
-  // useEffect(() => {
-  //   setLocalTopics(topics);
-  // }, [topics]);
 
   return (
     <>
       <StepperHeader
         description="Elige los temas que más te interesen, así Vocaria ajustará el contenido a ti."
         descriptionClassName={origin === "footer" ? "text-white" : ""}
-        showStepDots={origin === "footer" ? false : true}
+        showStepDots={showStepDots}
         stepDotCurrent={2}
         stepDotTotal={4}
         title={`${username}, ¿Qué te gustaría aprender con nosotros?`}
@@ -59,6 +58,7 @@ export default function StepInterests({
           selectionMode="single"
           onAddNewTopic={onAddNewTopic}
           onChange={(v) => formik.setFieldValue("interests", [v])}
+          classBaseCheckbox={classBaseCheckbox}
         />
       </div>
     </>

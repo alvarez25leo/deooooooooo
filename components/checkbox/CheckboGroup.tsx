@@ -36,6 +36,7 @@ type Props = {
   CustomCheckboxVariant?: "primary" | "secondary";
   allowAddNew?: boolean;
   onAddNewTopic?: (value: string) => void;
+  classBaseCheckbox?: string;
 };
 
 export default function CheckboxGroupComponent({
@@ -51,6 +52,7 @@ export default function CheckboxGroupComponent({
   CustomCheckboxVariant,
   allowAddNew = false,
   onAddNewTopic,
+  classBaseCheckbox,
 }: Props) {
   const toArrayOfStrings = (v: Props["defaultSelected"]): string[] => {
     if (Array.isArray(v)) return v.map(String);
@@ -109,6 +111,7 @@ export default function CheckboxGroupComponent({
                 key={keyVal || idx}
                 value={keyVal}
                 variant={CustomCheckboxVariant}
+                classBase={classBaseCheckbox}
               >
                 {display}
               </CustomCheckbox>
@@ -118,7 +121,7 @@ export default function CheckboxGroupComponent({
       </CheckboxGroup>
       {allowAddNew && (
         <div
-          className={`px-3 rounded-full border-0 h-14 shadow-md text-dark font-semibold max-w-fit min-w-min inline-flex items-center ring-1 ring-primary ${themeAddNew[CustomCheckboxVariant || "primary"]}`}
+          className={`px-3 rounded-full border-0 h-14 shadow-md text-dark font-semibold max-w-fit min-w-min inline-flex items-center ring-1 ring-primary ${themeAddNew[CustomCheckboxVariant || "primary"]} ${classBaseCheckbox}`}
         >
           {showInput ? (
             <div className="flex items-center gap-2">

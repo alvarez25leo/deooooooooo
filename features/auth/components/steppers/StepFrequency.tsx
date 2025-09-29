@@ -10,6 +10,8 @@ interface StepFrequencyProps {
   origin?: string;
   formik?: any;
   errorApi?: boolean;
+  showStepDots?: boolean;
+  classBaseCheckbox?: string;
 }
 
 export default function StepFrequency({
@@ -17,13 +19,15 @@ export default function StepFrequency({
   origin,
   formik,
   errorApi,
+  showStepDots = false,
+  classBaseCheckbox
 }: StepFrequencyProps) {
   return (
     <>
       <StepperHeader
         description="Elige la frecuencia con la que deseas recibir tus aprendizajes."
         descriptionClassName={origin === "footer" ? "text-white" : ""}
-        showStepDots={origin === "footer" ? false : true}
+        showStepDots={showStepDots}
         stepDotCurrent={4}
         stepDotTotal={4}
         title={`${username}, ¿Cada cuánto quieres recibir tus aprendizajes?`}
@@ -45,6 +49,7 @@ export default function StepFrequency({
           nameField="name"
           selectionMode="single"
           onChange={(v) => formik.setFieldValue("frequency", v)}
+          classBaseCheckbox={classBaseCheckbox}
         />
       </div>
     </>

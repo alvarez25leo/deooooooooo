@@ -9,6 +9,8 @@ interface StepCommunicationProps {
   username?: string;
   origin?: string;
   errorApi?: boolean;
+  showStepDots?: boolean;
+  classBaseCheckbox?: string;
 }
 
 export default function StepCommunication({
@@ -16,13 +18,15 @@ export default function StepCommunication({
   username,
   origin,
   errorApi,
+  showStepDots = false,
+  classBaseCheckbox
 }: StepCommunicationProps) {
   return (
     <>
       <StepperHeader
         description="Elige el tono de comunicación que más encaje contigo."
         descriptionClassName={origin === "footer" ? "text-white" : ""}
-        showStepDots={origin === "footer" ? false : true}
+        showStepDots={showStepDots}
         stepDotCurrent={3}
         stepDotTotal={4}
         title={`${username}, ¿Cómo prefieres que te hable tu bot?`}
@@ -44,6 +48,7 @@ export default function StepCommunication({
           nameField="name"
           selectionMode="single"
           onChange={(v) => formik.setFieldValue("communication", v)}
+          classBaseCheckbox={classBaseCheckbox}
         />
       </div>
     </>

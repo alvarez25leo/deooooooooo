@@ -8,6 +8,7 @@ interface StepRegisterErrorProps {
   errorEmail?: boolean;
   errorApi?: boolean;
   origin?: string;
+  className?: string;
 }
 
 export default function StepRegisterError({
@@ -16,6 +17,7 @@ export default function StepRegisterError({
   errorEmail,
   errorApi,
   origin,
+  className = "",
 }: StepRegisterErrorProps) {
   function getErrorMessage() {
     if (!!formik.errors.interests && formik.touched.interests) {
@@ -56,6 +58,6 @@ export default function StepRegisterError({
       : "text-brand text-center px-4 py-4 rounded-2xl bg-[#FF778533] w-auto";
 
   return getErrorMessage() ? (
-    <ErrorMessage className={classNameError} message={getErrorMessage()} />
+    <ErrorMessage className={classNameError + " " + className} message={getErrorMessage()} />
   ) : null;
 }

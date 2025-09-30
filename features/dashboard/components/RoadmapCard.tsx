@@ -3,14 +3,19 @@ import { useState } from "react";
 import { Roadmap } from "../interfaces/roadmap";
 
 import RoadmapModal from "./RoadmapModal";
+import DeleteRoadmapModal from "./DeleteRoadmapModal";
+import TrashIcon from "@/common/icons/trash/TrashIcon";
 
 interface RoadmapCardProps {
   roadmap: Roadmap;
+  onDelete?: (roadmapId: number) => void;
 }
 
-export function RoadmapCard({ roadmap }: RoadmapCardProps) {
+export function RoadmapCard({ roadmap, onDelete }: RoadmapCardProps) {
   const PHONE_BOT = "51947199081";
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const handleWhatsApp = () => {
     window.open(`https://api.whatsapp.com/send/?phone=${PHONE_BOT}`, "_blank");
@@ -18,6 +23,23 @@ export function RoadmapCard({ roadmap }: RoadmapCardProps) {
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
+  };
+
+  const handleDeleteClick = () => {
+    setIsDeleteModalOpen(true);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!onDelete) return;
+    
+    setIsDeleting(true);
+    try {
+      await onDelete(roadmap.roadmap_id);
+    } catch (error) {
+      console.error("Error deleting roadmap:", error);
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   const getDifficultyColor = (difficulty: string) => {
@@ -53,11 +75,22 @@ export function RoadmapCard({ roadmap }: RoadmapCardProps) {
             {roadmap.topic_name.trim()}
           </p>
         </div>
-        <span
-          className={`px-3 py-1 rounded-full text-xs font-medium ${getDifficultyColor(roadmap.difficulty)}`}
-        >
-          {roadmap.difficulty.toUpperCase()}
-        </span>
+        <div className="flex items-center gap-2">
+          <span
+            className={`px-3 py-1 rounded-full text-xs font-medium ${getDifficultyColor(roadmap.difficulty)}`}
+          >
+            {roadmap.difficulty.toUpperCase()}
+          </span>
+          {onDelete && (
+            <button
+              onClick={handleDeleteClick}
+              className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50"
+              title="Eliminar ruta de aprendizaje"
+            >
+              <TrashIcon fill="currentColor" />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Progress Section */}
@@ -127,11 +160,19 @@ export function RoadmapCard({ roadmap }: RoadmapCardProps) {
         </button>
       </div>
 
-      {/* Modal */}
+      {/* Modals */}
       <RoadmapModal
         isOpen={isModalOpen}
         roadmap={roadmap}
         onOpenChange={setIsModalOpen}
+      />
+      
+      <DeleteRoadmapModal
+        isOpen={isDeleteModalOpen}
+        roadmap={roadmap}
+        onOpenChange={setIsDeleteModalOpen}
+        onConfirmDelete={handleConfirmDelete}
+        isLoading={isDeleting}
       />
     </div>
   );

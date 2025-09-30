@@ -1,7 +1,7 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  locales: ["es", "en"] as const,
+  locales: ["es", "en"] as string[],
   defaultLocale: "es",
   localePrefix: "always", // URLs siempre con /es /en
   // Mapea rutas por idioma (opcional, útil para SEO):

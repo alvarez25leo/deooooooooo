@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-import { getUserRoadmaps } from "../services/roadmaps";
+import { getUserRoadmaps, deleteUserRoadmap } from "../services/roadmaps";
 import { Roadmap } from "../interfaces/roadmap";
 
 import { CookiesClient } from "@/infrastructure/cookies/cookies.client";
@@ -80,6 +80,30 @@ export function useDashboard() {
     setFilteredRoadmaps((prev) => [...prev, newRoadmap]);
   };
 
+  const deleteRoadmap = async (roadmapId: number) => {
+    try {
+      const token = CookiesClient.get(CookiesKey.AccessToken);
+      
+      if (!token) {
+        throw new Error("No se encontró el token de acceso");
+      }
+
+      const response = await deleteUserRoadmap(token, roadmapId);
+      
+      if (response.success) {
+        // Eliminar de la lista local
+        setRoadmaps((prev) => prev.filter(roadmap => roadmap.roadmap_id !== roadmapId));
+        setFilteredRoadmaps((prev) => prev.filter(roadmap => roadmap.roadmap_id !== roadmapId));
+        return true;
+      } else {
+        throw new Error(response.error || "Error al eliminar el roadmap");
+      }
+    } catch (error) {
+      console.error("Error deleting roadmap:", error);
+      throw error;
+    }
+  };
+
   return {
     roadmaps,
     filteredRoadmaps,
@@ -88,5 +112,6 @@ export function useDashboard() {
     error,
     refetch,
     addRoadmap,
+    deleteRoadmap,
   };
 }

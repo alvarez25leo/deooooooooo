@@ -39,3 +39,17 @@ export async function subscribeToRoadmap(
 
   return { success: true };
 }
+
+export async function deleteUserRoadmap(
+  token: string,
+  roadmapId: number,
+): Promise<{ success: boolean; error?: string }> {
+  // TODO: Implementar endpoint real de eliminación cuando esté disponible
+  // Por ahora simulamos una eliminación exitosa
+  console.log(`Simulando eliminación del roadmap ${roadmapId}`);
+
+  // Simular delay de API
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+
+  return { success: true };
+}

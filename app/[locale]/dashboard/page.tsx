@@ -23,6 +23,7 @@ export default function Dashboard() {
     error,
     refetch,
     addRoadmap,
+    deleteRoadmap,
   } = useDashboard();
   const [activeTab, setActiveTab] = useState<
     "my-roadmaps" | "related-roadmaps"
@@ -164,6 +165,9 @@ export default function Dashboard() {
           {/* Detailed Stats */}
           {roadmaps.length > 0 && <DetailedStats roadmaps={roadmaps} />}
 
+          <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+            Mis Rutas de Aprendizaje
+          </h4>
           {/* Tabs */}
           {roadmaps.length > 0 && (
             <div className="mb-8">
@@ -177,7 +181,7 @@ export default function Dashboard() {
                     }`}
                     onClick={() => handleTabChange("my-roadmaps")}
                   >
-                    Mis Roadmaps
+                    Mis Rutas
                   </button>
                   <button
                     className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
@@ -187,7 +191,7 @@ export default function Dashboard() {
                     }`}
                     onClick={() => handleTabChange("related-roadmaps")}
                   >
-                    Los demás roadmaps
+                    Otras Rutas
                   </button>
                 </nav>
               </div>
@@ -209,7 +213,11 @@ export default function Dashboard() {
               {filteredRoadmaps.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {filteredRoadmaps.map((roadmap) => (
-                    <RoadmapCard key={roadmap.roadmap_id} roadmap={roadmap} />
+                    <RoadmapCard 
+                      key={roadmap.roadmap_id} 
+                      roadmap={roadmap} 
+                      onDelete={deleteRoadmap}
+                    />
                   ))}
                 </div>
               ) : roadmaps.length > 0 ? (

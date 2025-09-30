@@ -24,7 +24,6 @@ export default function ChangePasswordForm({
   onOpenChange,
 }: ChangePasswordFormProps) {
   const router = useRouter();
-  const params = useSearchParams();
   const { changePassword, loading, error, setError } = useChangePassword();
   const accessToken = TokenStores.accessToken.get();
   const resetToken = TokenStores.passwordResetToken.get();
@@ -59,13 +58,14 @@ export default function ChangePasswordForm({
   });
 
   const handleRedirection = (path: string, openSignIn?: Boolean) => {
+    onOpenChange?.(false);
     router.push(path);
     if (openSignIn) {
-      onChangeStep?.(AuthStep.SignIn);
-
-      return;
+      setTimeout(() => {
+        onChangeStep?.(AuthStep.SignIn);
+        onOpenChange?.(true);
+      }, 100);
     }
-    onOpenChange?.(false);
   };
 
   return (

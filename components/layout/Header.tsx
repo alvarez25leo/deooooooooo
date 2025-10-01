@@ -31,21 +31,25 @@ export default function Header({ className }: Props) {
     openLoginWithNext,
   } = useAuthGate();
 
-  const {
-    showUserMenu,
-    toggleUserMenu,
-    handleProfileClick,
-    handleLogout,
-  } = useUserMenu(locale);
+  const { showUserMenu, toggleUserMenu, handleProfileClick, handleLogout } =
+    useUserMenu(locale);
 
   function handleShowHome() {
     if (startedFromCta) setStartedFromCta(false);
   }
 
   return (
-    <header className={["w-full bg-transparent h-15 md:h-20", className || ""].join(" ")}>
+    <header
+      className={["w-full bg-transparent h-15 md:h-20", className || ""].join(
+        " ",
+      )}
+    >
       <div className="mx-auto max-w-6xl px-4 py-4 md:py-6 flex items-center justify-between h-full">
-        <Link className="h-full w-auto" href={`/${locale}`} onClick={handleShowHome}>
+        <Link
+          className="h-full w-auto"
+          href={`/${locale}`}
+          onClick={handleShowHome}
+        >
           <VocariaLogo />
         </Link>
 
@@ -63,7 +67,11 @@ export default function Header({ className }: Props) {
               role="button"
               tabIndex={0}
             >
-              <Avatar className="bg-primary text-white" name={user?.name || "Usuario"} size="sm" />
+              <Avatar
+                className="bg-primary text-white"
+                name={user?.name || "Usuario"}
+                size="sm"
+              />
               <span className="hidden md:block text-sm font-medium text-gray-700">
                 {user?.name || "Mi perfil"}
               </span>
@@ -98,7 +106,11 @@ export default function Header({ className }: Props) {
         )}
       </div>
 
-      <AuthModal authStep={authStep ?? undefined} isOpen={isOpen} onOpenChange={handleOpenChange} />
+      <AuthModal
+        authStep={authStep ?? undefined}
+        isOpen={isOpen}
+        onOpenChange={handleOpenChange}
+      />
     </header>
   );
 }

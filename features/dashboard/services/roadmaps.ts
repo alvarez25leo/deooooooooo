@@ -28,7 +28,7 @@ export async function getAllTopics(
       },
     });
     console.log("📡 getAllTopics: Respuesta exitosa:", result);
-    return result;
+    return result.data;
   } catch (error) {
     console.error("📡 getAllTopics: Error en la llamada:", error);
     throw error;

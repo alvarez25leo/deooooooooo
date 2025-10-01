@@ -29,6 +29,20 @@ export function useUserMenu(locale: string) {
     router.push(`/${locale}`);
   }
 
+  function getInitials(name?: string | null): string {
+    if (!name?.trim()) return 'VO';
+    
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    
+    return parts.length === 1 
+      ? parts[0].substring(0, 2).toUpperCase()
+      : `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  }
+
+  function getDisplayName(name?: string) {
+    return name?.trim().split(/\s+/, 2).join(' ') || "Usuario";
+  }
+
   useEffect(() => {
     function onDocClick(e: MouseEvent) {
       const el = e.target as Element;
@@ -46,5 +60,7 @@ export function useUserMenu(locale: string) {
     closeUserMenu,
     handleProfileClick,
     handleLogout,
+    getInitials,
+    getDisplayName,
   };
 }

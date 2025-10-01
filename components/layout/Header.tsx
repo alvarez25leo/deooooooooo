@@ -28,7 +28,7 @@ export default function Header({ className }: Props) {
     authStep,
     setAuthStep,
     handleOpenChange,
-    openLoginWithNext,
+    openLogin,
   } = useAuthGate();
 
   const {
@@ -92,7 +92,7 @@ export default function Header({ className }: Props) {
             text="Iniciar sesión"
             onPress={() => {
               setAuthStep(null);
-              openLoginWithNext();
+              openLogin();
             }}
           />
         )}

@@ -62,12 +62,7 @@ export function useAuthGate() {
   }, [isAuthenticated, showLogin, target]);
 
   /** Abre el modal de login y fija ?login=1&next=<ruta-actual> */
-  function openLoginWithNext() {
-    const current = `${window.location.pathname}${window.location.search}`;
-    const params = new URLSearchParams(sp.toString());
-    params.set("login", "1");
-    params.set("next", current);
-    router.replace(`/${locale}?${params.toString()}`, { scroll: false });
+  function openLogin() {
     onOpen();
   }
 
@@ -82,6 +77,6 @@ export function useAuthGate() {
     authStep,
     setAuthStep,
     handleOpenChange,
-    openLoginWithNext,
+    openLogin,
   };
 }

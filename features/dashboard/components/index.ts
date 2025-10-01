@@ -7,3 +7,5 @@ export { LoadingSkeleton } from "./LoadingSkeleton";
 export { DifficultyFilter } from "./DifficultyFilter";
 export { DetailedStats } from "./DetailedStats";
 export { DashboardHeader } from "./DashboardHeader";
+export { TopicTabs } from "./TopicTabs";
+export { AddTopicModal } from "./AddTopicModal";

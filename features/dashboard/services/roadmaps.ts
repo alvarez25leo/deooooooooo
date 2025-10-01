@@ -2,13 +2,68 @@ import {
   RoadmapsResponse,
   RelatedRoadmapsResponse,
 } from "../interfaces/roadmap";
+import { UserTopic, UserTopicsResponse, Topic } from "../interfaces/topic";
 
-import { getJSON } from "@/common/https/api";
+import { api, getJSON, postJSON } from "@/common/https/api";
+
+export async function getUserTopics(
+  token: string,
+): Promise<UserTopic[]> {
+  return getJSON<UserTopic[]>("/user-subscriptions/topics", {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+}
+
+export async function getAllTopics(
+  token: string,
+): Promise<Topic[]> {
+  console.log("📡 getAllTopics: Llamando a /api/topics con token:", token ? "✓" : "✗");
+  try {
+    // Usar la ruta API local como proxy para evitar problemas de CORS
+    const result = await api.get("/topics", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    console.log("📡 getAllTopics: Respuesta exitosa:", result);
+    return result;
+  } catch (error) {
+    console.error("📡 getAllTopics: Error en la llamada:", error);
+    throw error;
+  }
+}
+
+export async function subscribeToTopic(
+  token: string,
+  topicId: number,
+): Promise<{ success: boolean; error?: string }> {
+  console.log("📡 subscribeToTopic: Suscribiendo a topic:", topicId);
+  try {
+    // Usar la ruta API local como proxy para evitar problemas de CORS
+    const result = await postJSON<{ success: boolean; error?: string }>(
+      "/api/user-subscriptions/topics",
+      { topic_id: topicId },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    console.log("📡 subscribeToTopic: Suscripción exitosa:", result);
+    return result;
+  } catch (error) {
+    console.error("📡 subscribeToTopic: Error en la suscripción:", error);
+    throw error;
+  }
+}
 
 export async function getUserRoadmaps(
   token: string,
+  topicId: number,
 ): Promise<RoadmapsResponse> {
-  return getJSON<RoadmapsResponse>("/roadmaps/user", {
+  return getJSON<RoadmapsResponse>(`/roadmaps/user/${topicId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },

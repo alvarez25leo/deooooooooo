@@ -6,7 +6,7 @@ import { Roadmap } from "../interfaces/roadmap";
 import { CookiesClient } from "@/infrastructure/cookies/cookies.client";
 import { CookiesKey } from "@/infrastructure/cookies/cookie-keys";
 
-export function useDashboard() {
+export function useDashboard(topicId: number | null) {
   const [roadmaps, setRoadmaps] = useState<Roadmap[]>([]);
   const [filteredRoadmaps, setFilteredRoadmaps] = useState<Roadmap[]>([]);
   const [loading, setLoading] = useState(true);
@@ -14,9 +14,19 @@ export function useDashboard() {
 
   useEffect(() => {
     const fetchRoadmaps = async () => {
+      console.log("🔍 useDashboard: Verificando topicId:", topicId);
+      
+      if (!topicId) {
+        console.log("⏸️ useDashboard: No hay topicId, esperando...");
+        setLoading(false);
+        return;
+      }
+
       try {
         setLoading(true);
+        console.log("🚀 useDashboard: Cargando roadmaps para topic:", topicId);
         const token = CookiesClient.get(CookiesKey.AccessToken);
+        console.log("🔍 useDashboard: Token:", token);
 
         if (!token) {
           setError(
@@ -26,16 +36,18 @@ export function useDashboard() {
           return;
         }
 
-        const response = await getUserRoadmaps(token);
+        const response = await getUserRoadmaps(token, topicId);
+        console.log("✅ useDashboard: Respuesta recibida:", response);
 
         if (response.success && response.roadmap_details) {
           setRoadmaps(response.roadmap_details);
           setFilteredRoadmaps(response.roadmap_details);
+          console.log("✅ useDashboard: Roadmaps actualizados:", response.roadmap_details.length);
         } else {
           setError(response.error || "Error al cargar los roadmaps");
         }
       } catch (err) {
-        console.error("Error fetching roadmaps:", err);
+        console.error("❌ Error fetching roadmaps:", err);
         setError(
           "Error al cargar los roadmaps. Por favor, intenta nuevamente.",
         );
@@ -45,7 +57,7 @@ export function useDashboard() {
     };
 
     fetchRoadmaps();
-  }, []);
+  }, [topicId]);
 
   const refetch = () => {
     setError(null);
@@ -53,8 +65,8 @@ export function useDashboard() {
     // Re-trigger the effect
     const token = CookiesClient.get(CookiesKey.AccessToken);
 
-    if (token) {
-      getUserRoadmaps(token)
+    if (token && topicId) {
+      getUserRoadmaps(token, topicId)
         .then((response) => {
           if (response.success && response.roadmap_details) {
             setRoadmaps(response.roadmap_details);

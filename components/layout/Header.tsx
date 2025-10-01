@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Avatar } from "@heroui/avatar";
 
 import CTAButton from "@/features/home/components/CTAButton";
 import VocariaLogo from "@/common/svgs/logo/VocariaLogo";
@@ -11,7 +10,6 @@ import AuthModal from "@/features/auth/components/modals/AuthModal";
 import UserMenu from "@/components/layout/UserMenu";
 import { useUser } from "@/contexts/UserContext";
 import { useAuthGate } from "@/features/auth/hooks/useAuthGate";
-import { useUserMenu } from "@/features/home/hooks/useUserMenu";
 
 interface Props {
   className?: string;
@@ -31,14 +29,6 @@ export default function Header({ className }: Props) {
     handleOpenChange,
     openLogin,
   } = useAuthGate();
-
-  const {
-    showUserMenu,
-    toggleUserMenu,
-    handleProfileClick,
-    handleLogout,
-    getInitials,
-  } = useUserMenu(locale);
 
   function handleShowHome() {
     if (startedFromCta) setStartedFromCta(false);
@@ -64,7 +54,11 @@ export default function Header({ className }: Props) {
         )}
       </div>
 
-      <AuthModal authStep={authStep ?? undefined} isOpen={isOpen} onOpenChange={handleOpenChange} />
+      <AuthModal
+        authStep={authStep ?? undefined}
+        isOpen={isOpen}
+        onOpenChange={handleOpenChange}
+      />
     </header>
   );
 }

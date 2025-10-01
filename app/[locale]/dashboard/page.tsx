@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { useDashboard } from "@/features/dashboard/hooks/useDashboard";
 import { useRelatedRoadmaps } from "@/features/dashboard/hooks/useRelatedRoadmaps";
@@ -12,9 +12,65 @@ import {
   DifficultyFilter,
   DetailedStats,
   DashboardHeader,
+  TopicTabs,
+  AddTopicModal,
 } from "@/features/dashboard/components";
+import { getUserTopics } from "@/features/dashboard/services/roadmaps";
+import { UserTopic } from "@/features/dashboard/interfaces/topic";
+import { CookiesClient } from "@/infrastructure/cookies/cookies.client";
+import { CookiesKey } from "@/infrastructure/cookies/cookie-keys";
 
 export default function Dashboard() {
+  const [topics, setTopics] = useState<UserTopic[]>([]);
+  const [selectedTopicId, setSelectedTopicId] = useState<number | null>(null);
+  const [topicsLoading, setTopicsLoading] = useState(true);
+  const [topicsError, setTopicsError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<
+    "my-roadmaps" | "related-roadmaps"
+  >("my-roadmaps");
+  const [isAddTopicModalOpen, setIsAddTopicModalOpen] = useState(false);
+
+  // Fetch topics on mount
+  useEffect(() => {
+    const fetchTopics = async () => {
+      try {
+        setTopicsLoading(true);
+        const token = CookiesClient.get(CookiesKey.AccessToken);
+
+        if (!token) {
+          setTopicsError(
+            "No se encontró el token de acceso. Por favor, inicia sesión nuevamente.",
+          );
+          return;
+        }
+
+        const response = await getUserTopics(token);
+        console.log("📚 Dashboard: Topics recibidos:", response);
+
+        if (response && response.length > 0) {
+          setTopics(response);
+          // Set the first topic as default
+          const firstTopicId = response[0].topic_id;
+          console.log("🎯 Dashboard: Seleccionando primer topic:", firstTopicId);
+          setSelectedTopicId(firstTopicId);
+        } else {
+          setTopicsError(
+            "No se encontraron temas disponibles",
+          );
+        }
+      } catch (err) {
+        console.error("Error fetching topics:", err);
+        setTopicsError(
+          "Error al cargar los temas. Por favor, intenta nuevamente.",
+        );
+      } finally {
+        setTopicsLoading(false);
+      }
+    };
+
+    fetchTopics();
+  }, []);
+
   const {
     roadmaps,
     filteredRoadmaps,
@@ -24,11 +80,7 @@ export default function Dashboard() {
     refetch,
     addRoadmap,
     deleteRoadmap,
-  } = useDashboard();
-  const [activeTab, setActiveTab] = useState<
-    "my-roadmaps" | "related-roadmaps"
-  >("my-roadmaps");
-  const [selectedTopicId, setSelectedTopicId] = useState<number | null>(null);
+  } = useDashboard(selectedTopicId);
 
   const {
     relatedRoadmaps,
@@ -39,9 +91,33 @@ export default function Dashboard() {
 
   const handleTabChange = (tab: "my-roadmaps" | "related-roadmaps") => {
     setActiveTab(tab);
-    if (tab === "related-roadmaps" && roadmaps.length > 0) {
-      // Usar el topic_id del primer roadmap como ejemplo
-      setSelectedTopicId(roadmaps[0].topic_id);
+  };
+
+  const handleTopicChange = (topicId: number) => {
+    setSelectedTopicId(topicId);
+  };
+
+  const handleAddTopicClick = () => {
+    setIsAddTopicModalOpen(true);
+  };
+
+  const handleTopicAdded = (newTopic: UserTopic) => {
+    setTopics((prev) => [...prev, newTopic]);
+    setSelectedTopicId(newTopic.topic_id);
+    setIsAddTopicModalOpen(false);
+  };
+
+  const handleTopicRemoved = (topicId: number) => {
+    setTopics((prev) => prev.filter(topic => topic.topic_id !== topicId));
+    
+    // Si el tópico removido es el seleccionado, cambiar al primero disponible
+    if (selectedTopicId === topicId) {
+      const remainingTopics = topics.filter(t => t.topic_id !== topicId);
+      if (remainingTopics.length > 0) {
+        setSelectedTopicId(remainingTopics[0].topic_id);
+      } else {
+        setSelectedTopicId(null);
+      }
     }
   };
 
@@ -82,7 +158,7 @@ export default function Dashboard() {
     }
   };
 
-  if (loading) {
+  if (topicsLoading || (selectedTopicId && loading)) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         <DashboardHeader />
@@ -108,6 +184,30 @@ export default function Dashboard() {
             </div>
 
             <LoadingSkeleton count={6} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (topicsError) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        <DashboardHeader />
+        <div className="py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-6 text-center">
+              <div className="text-red-600 dark:text-red-400 text-lg font-semibold mb-2">
+                Error al cargar los temas
+              </div>
+              <div className="text-red-500 dark:text-red-300">{topicsError}</div>
+              <button
+                className="mt-4 bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+                onClick={() => window.location.reload()}
+              >
+                Reintentar
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -154,6 +254,58 @@ export default function Dashboard() {
               Continúa tu viaje de aprendizaje con estos roadmaps personalizados
             </p>
           </div>
+
+          {/* Topic Tabs o Estado Vacío */}
+          {topics.length > 0 && selectedTopicId ? (
+            <TopicTabs
+              topics={topics}
+              selectedTopicId={selectedTopicId}
+              onTopicChange={handleTopicChange}
+              onAddTopicClick={handleAddTopicClick}
+            />
+          ) : !topicsLoading && (
+            <div className="mb-8">
+              <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-12 border border-gray-200 dark:border-gray-700 text-center">
+                <div className="max-w-md mx-auto">
+                  <div className="text-6xl mb-4">📚</div>
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                    No tienes tópicos seleccionados
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-400 mb-6">
+                    Comienza tu viaje de aprendizaje agregando tu primer tópico. Elige entre una variedad de temas tecnológicos y empieza a aprender hoy mismo.
+                  </p>
+                  <button
+                    onClick={handleAddTopicClick}
+                    className="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-brand text-white font-semibold px-6 py-3 rounded-lg hover:shadow-lg hover:shadow-primary/30 transition-all duration-300"
+                  >
+                    <svg
+                      className="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2.5}
+                        d="M12 4v16m8-8H4"
+                      />
+                    </svg>
+                    Agregar mi primer tópico
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Add Topic Modal */}
+          <AddTopicModal
+            isOpen={isAddTopicModalOpen}
+            onClose={() => setIsAddTopicModalOpen(false)}
+            userTopics={topics}
+            onTopicAdded={handleTopicAdded}
+            onTopicRemoved={handleTopicRemoved}
+          />
 
           {/* Stats Overview */}
           {roadmaps.length > 0 && (

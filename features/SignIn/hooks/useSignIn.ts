@@ -32,7 +32,7 @@ export function useSignIn() {
 
       return res;
     } catch (e: any) {
-      const msg = e?.response?.data?.detail.error ?? "api_error";
+      const msg = e?.response?.data?.detail.error ?? e?.message ?? "api_error";
 
       setError(msg);
       throw e;

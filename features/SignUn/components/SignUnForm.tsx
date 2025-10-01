@@ -9,12 +9,8 @@ import StepIdentityMore from "@/features/auth/components/steppers/StepIdentityMo
 import StepInterests from "@/features/auth/components/steppers/StepInterests"; 
 import StepCommunication from "@/features/auth/components/steppers/StepCommunication"; 
 import StepFrequency from "@/features/auth/components/steppers/StepFrequency"; 
-import StepConfirmation from "@/features/auth/components/steppers/StepConfirmation"; 
-import StepIdentityError from "@/features/auth/components/steppers/StepRegisterError";
-
-import Loading from "@/components/loadings/loading";
+import StepConfirmation from "@/features/auth/components/steppers/StepConfirmation";
 import ArrowRightIcon from "@/common/icons/arrows/ArrowRightIcon";
-import ArrowLeftIcon from "@/common/icons/arrows/ArrowLeftIcon";
 
 type Props = { origin?: string };
 
@@ -31,6 +27,7 @@ export default function FormRegister({ origin }: Props) {
     validateAndNext,
     handlePrev,
     handleAddNewTopic,
+    error,
   } = useRegisterWizard({ origin, forcePsw: true });
 
   const renderStep = React.useCallback(() => {
@@ -42,6 +39,7 @@ export default function FormRegister({ origin }: Props) {
             errorEmail={errorEmail}
             errorPhone={errorPhone}
             formik={formik}
+            error={error || undefined}
           />
         );
       case 1:
@@ -53,6 +51,7 @@ export default function FormRegister({ origin }: Props) {
             username={firstNameCapitalized}
             onAddNewTopic={handleAddNewTopic}
             classBaseCheckbox="!h-10 !text-sm"
+            error={error || undefined}
           />
         );
       case 2:
@@ -63,6 +62,7 @@ export default function FormRegister({ origin }: Props) {
             origin={origin}
             username={firstNameCapitalized}
             classBaseCheckbox="!h-10 !text-sm"
+            error={error || undefined}
           />
         );
       case 3:
@@ -73,6 +73,7 @@ export default function FormRegister({ origin }: Props) {
             origin={origin}
             username={firstNameCapitalized}
             classBaseCheckbox="!h-10 !text-sm"
+            error={error || undefined}
           />
         );
       case 4:

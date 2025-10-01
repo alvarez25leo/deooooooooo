@@ -47,7 +47,7 @@ export default function UserMenu({ user, locale, className }: UserMenuProps) {
         />
         <div className="hidden md:flex flex-col items-start">
           <span className="text-sm font-medium text-gray-800 leading-tight">
-            {user?.name || "Usuario"}
+            {getDisplayName(user?.name)}
           </span>
           <span className="text-xs text-gray-500 leading-tight">
             Mi perfil
@@ -72,7 +72,7 @@ export default function UserMenu({ user, locale, className }: UserMenuProps) {
               />
               <div>
                 <p className="text-sm font-medium text-gray-900">
-                  {getDisplayName(user?.name)}
+                  {user?.name}
                 </p>
                 <p className="text-xs text-gray-500">
                   {user?.email || "usuario@example.com"}

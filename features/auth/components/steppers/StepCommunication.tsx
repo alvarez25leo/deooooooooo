@@ -11,6 +11,7 @@ interface StepCommunicationProps {
   errorApi?: boolean;
   showStepDots?: boolean;
   classBaseCheckbox?: string;
+  error?: string;
 }
 
 export default function StepCommunication({
@@ -19,7 +20,8 @@ export default function StepCommunication({
   origin,
   errorApi,
   showStepDots = false,
-  classBaseCheckbox
+  classBaseCheckbox,
+  error,
 }: StepCommunicationProps) {
   return (
     <>
@@ -38,6 +40,7 @@ export default function StepCommunication({
             errorApi={errorApi}
             formik={formik}
             origin={origin}
+            message={error}
           />
         )}
         <CheckboxGroupComponent

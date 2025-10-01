@@ -9,6 +9,7 @@ interface StepRegisterErrorProps {
   errorApi?: boolean;
   origin?: string;
   className?: string;
+  message?: string;
 }
 
 export default function StepRegisterError({
@@ -18,6 +19,7 @@ export default function StepRegisterError({
   errorApi,
   origin,
   className = "",
+  message,
 }: StepRegisterErrorProps) {
   function getErrorMessage() {
     if (!!formik.errors.interests && formik.touched.interests) {
@@ -44,6 +46,9 @@ export default function StepRegisterError({
     }
     if (errorPhone) {
       return "Ups… este número ya está asociado a otra cuenta 📱. Intenta con uno diferente.";
+    }
+    if (message){
+      return `⚠️ ${message}`;
     }
     if (errorApi) {
       return "Algo no salió como esperábamos 😅. Intenta de nuevo en un momento.";

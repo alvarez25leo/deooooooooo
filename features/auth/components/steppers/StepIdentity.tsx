@@ -10,6 +10,7 @@ interface StepIdentityProps {
   errorPhone?: boolean;
   errorEmail?: boolean;
   errorApi?: boolean;
+  error?: string;
 }
 
 export default function StepIdentity({
@@ -18,6 +19,7 @@ export default function StepIdentity({
   errorPhone,
   errorEmail,
   errorApi,
+  error,
 }: StepIdentityProps) {
   const clearFieldError = (field: string) => {
     if (formik.errors[field]) {
@@ -44,6 +46,7 @@ export default function StepIdentity({
             errorPhone={errorPhone}
             formik={formik}
             origin={origin}
+            message={error}
           />
         )}
         <div

@@ -31,6 +31,7 @@ export default function FormRegister({ origin }: Props) {
     validateAndNext,
     handlePrev,
     handleAddNewTopic,
+    error,
   } = useRegisterWizard({ origin });
 
   const renderStep = React.useCallback(() => {
@@ -43,6 +44,7 @@ export default function FormRegister({ origin }: Props) {
             errorPhone={errorPhone}
             formik={formik}
             origin={origin}
+            error={error || undefined}
           />
         );
       case 1:
@@ -55,6 +57,7 @@ export default function FormRegister({ origin }: Props) {
             username={firstNameCapitalized}
             onAddNewTopic={handleAddNewTopic}
             showStepDots={origin === "footer" ? false : true}
+            error={error || undefined}
           />
         );
       case 2:
@@ -65,6 +68,7 @@ export default function FormRegister({ origin }: Props) {
             origin={origin}
             username={firstNameCapitalized}
             showStepDots={origin === "footer" ? false : true}
+            error={error || undefined}
           />
         );
       case 3:
@@ -75,6 +79,7 @@ export default function FormRegister({ origin }: Props) {
             origin={origin}
             username={firstNameCapitalized}
             showStepDots={origin === "footer" ? false : true}
+            error={error || undefined}
           />
         );
       case 4:

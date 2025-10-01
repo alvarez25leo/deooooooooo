@@ -23,7 +23,7 @@ export function useForgotPassword() {
 
       if (!res?.success) {
         throw new Error(
-          res?.message || "No se pudo enviar el correo de recuperación.",
+          res?.message || "api_error",
         );
       }
       setSuccess(
@@ -32,11 +32,7 @@ export function useForgotPassword() {
 
       return res;
     } catch (e: any) {
-      const msg =
-        e?.response?.data?.message ??
-        e?.message ??
-        "No se pudo enviar el correo de recuperación. Inténtalo nuevamente.";
-
+      const msg = e?.response?.data?.detail.error ?? e?.message ?? "api_error";
       setError(msg);
       throw e;
     } finally {

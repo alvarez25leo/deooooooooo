@@ -14,6 +14,7 @@ interface StepInterestsProps {
   showStepDots?: boolean;
   onAddNewTopic?: (value: string) => void;
   classBaseCheckbox?: string;
+  error?: string;
 }
 
 export default function StepInterests({
@@ -24,7 +25,8 @@ export default function StepInterests({
   errorApi,
   showStepDots = false,
   onAddNewTopic,
-  classBaseCheckbox
+  classBaseCheckbox,
+  error,
 }: StepInterestsProps) {
 
   return (
@@ -44,6 +46,7 @@ export default function StepInterests({
             errorApi={errorApi}
             formik={formik}
             origin={origin}
+            message={error}
           />
         )}
         <CheckboxGroupComponent

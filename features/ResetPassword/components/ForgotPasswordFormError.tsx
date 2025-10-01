@@ -15,8 +15,14 @@ export default function ForgotPasswordError({
     if (!!formik.errors.email && formik.touched.email) {
       return "¡Casi lo logras! tienes que agregar tu correo electrónico ✍️.";
     }
+    if (message === "email_not_found") {
+      return "Parece que este correo no está registrado 😊. Regístrate para obtener una cuenta.";
+    }
     if (message === "api_error") {
-      return "Algo no salió como esperábamos 😅. Intenta de nuevo en un momento.";
+      return "Algo no salió como esperábamos 😅. No se pudo enviar el correo de recuperación. Inténtalo nuevamente.";
+    }
+    if (message){
+      return `⚠️ ${message}`;
     }
 
     return undefined;

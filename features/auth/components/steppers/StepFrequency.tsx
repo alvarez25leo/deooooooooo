@@ -12,6 +12,7 @@ interface StepFrequencyProps {
   errorApi?: boolean;
   showStepDots?: boolean;
   classBaseCheckbox?: string;
+  error?: string;
 }
 
 export default function StepFrequency({
@@ -20,7 +21,8 @@ export default function StepFrequency({
   formik,
   errorApi,
   showStepDots = false,
-  classBaseCheckbox
+  classBaseCheckbox,
+  error,
 }: StepFrequencyProps) {
   return (
     <>
@@ -39,6 +41,7 @@ export default function StepFrequency({
             errorApi={errorApi}
             formik={formik}
             origin={origin}
+            message={error}
           />
         )}
         <CheckboxGroupComponent

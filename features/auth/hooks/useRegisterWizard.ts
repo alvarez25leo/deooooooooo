@@ -56,6 +56,7 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
   const [errorPhone, setErrorPhone] = useState<boolean>(false);
   const [errorEmail, setErrorEmail] = useState<boolean>(false);
   const [errorApi, setErrorApi] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
   // validation schema dinámico
   const validationSchema = useMemo(() => createRegisterValidationSchema(forcePsw), [forcePsw]);
@@ -170,6 +171,7 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
       if (errDetail) {
         setErrorPhone(!!errDetail.phone_exists);
         setErrorEmail(!!errDetail.email_exists);
+        setError(errDetail.message || null);
       } else {
         setErrorApi(true);
       }
@@ -212,9 +214,14 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
       try {
         response = await registerSubscription(payload);
         resetErrors();
-      } catch {
-        success = false;
-        setErrorApi(true);
+      } catch (err: any) {
+          const errDetail = err?.response?.data?.detail?.message;
+          if (errDetail) {
+              setError(errDetail);
+          }else{
+            setErrorApi(true);
+          }
+          success = false;
       }
 
       if (success) {
@@ -300,5 +307,7 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
     validateAndNext,
     handlePrev,
     handleAddNewTopic,
+    error,
+    setError
   };
 }

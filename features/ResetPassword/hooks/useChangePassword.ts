@@ -21,12 +21,12 @@ export function useChangePassword() {
 
       console.log("Respuesta del cambio de contraseña:", res);
       if (!res?.success) {
-        throw new Error(res?.message || "No se pudo cambiar la contraseña.");
+        throw new Error(res?.message || "api_error");
       }
 
       return res;
     } catch (e: any) {
-      const msg = e?.response?.data?.detail.error ?? "api_error";
+      const msg = e?.response?.data?.detail.error ?? e?.message ?? "api_error";
 
       setError(msg);
       throw e;

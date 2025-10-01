@@ -20,15 +20,14 @@ export default function ChangePasswordError({
     ) {
       return "¡Casi lo logras! Solo falta completar todos los campos obligatorios ✍️.";
     }
-    // if (message === "psw_error") {
-    //   return "🔐 Ups… la contraseña no coincide. Verifícala e inténtalo otra vez.";
-    // }
-    // if (message === "email_error") {
-    //   return "Parece que este correo no está registrado 😊. Regístrate para obtener una cuenta.";
-    // }
-
+    if (message === "invalid_token") {
+      return "⏰ El enlace de restablecimiento de contraseña ha expirado o es inválido. Solicita uno nuevo.";
+    }
     if (message === "api_error") {
       return "Algo no salió como esperábamos 😅. Intenta de nuevo en un momento.";
+    }
+    if (message){
+      return `⚠️ ${message}`
     }
 
     return undefined;

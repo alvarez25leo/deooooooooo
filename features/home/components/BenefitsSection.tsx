@@ -5,19 +5,32 @@ import HeadlineRise from "@/components/animations/HeadlineRise";
 export default function BenefitsSection() {
   const benefits = [
     {
-      title: "Aprendizaje Personalizado",
+      title: "100% Personalizado",
       description:
-        "Recibe palabras y conceptos adaptados a tu edad, intereses y nivel de dificultad.",
+        "La IA aprende tu nivel, intereses y objetivos. Cada lección es única para ti, no contenido genérico.",
+      icon: "🧠",
+      gradient: "from-purple-500 to-primary",
     },
     {
-      title: "Conversaciones Naturales",
+      title: "Mensajes Naturales",
       description:
-        "Interactúa como en un chat real: pregunta, responde y aclara dudas en segundos.",
+        "Conversaciones reales, no ejercicios robóticos. Aprende como realmente hablarías en la vida real.",
+      icon: "💬",
+      gradient: "from-purple-500 to-primary",
     },
     {
-      title: "Siempre en WhatsApp",
+      title: "Micro-Lecciones Diarias",
       description:
-        "Aprende sin salir de tu app de mensajería favorita. Simple, rápido y sin distracciones.",
+        "3-5 minutos al día. Suficiente para progresar, tan corto que siempre tendrás tiempo.",
+      icon: "⚡",
+      gradient: "from-purple-500 to-primary",
+    },
+    {
+      title: "Repetición Inteligente",
+      description:
+        "El sistema detecta lo que olvidas y lo refuerza automáticamente. Aprendizaje científico sin esfuerzo",
+      icon: "📱",
+      gradient: "from-purple-500 to-primary",
     },
   ];
 
@@ -42,15 +55,28 @@ export default function BenefitsSection() {
           </HeadlineRise>
         </div>
       </div>
-      <div className="flex flex-col md:flex-row gap-5 md:gap-20">
-        {benefits.map((benefit, idx) => (
-          <HeadlineRise key={idx} from="up">
-            <div key={idx} className="flex flex-1 flex-col gap-1">
-              <div className="font-bold text-lg">{benefit.title}</div>
-              <p className="text-base text-justify">{benefit.description}</p>
-            </div>
-          </HeadlineRise>
-        ))}
+      <div className="flex flex-col md:flex-row gap-2 md:gap-4">
+        {benefits.map((benefit, idx) => {
+          const IconComponent = benefit.icon;
+          return (
+            <HeadlineRise key={idx} from="up">
+              <div className="flex flex-1 flex-col gap-4 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-4 border border-gray-200 dark:border-gray-700">
+                {/* Icono con gradiente */}
+                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${benefit.gradient} p-3 shadow-md ring-4 ring-white/40`}> 
+                  {IconComponent && (
+                    <span className="w-full h-full text-white flex items-center justify-center text-2xl">
+                      {IconComponent}
+                    </span>
+                  )}
+                </div>
+                {/* Contenido */}
+                <div className="font-bold text-xl">{benefit.title}</div>
+                <div className={`h-1 w-12 bg-gradient-to-r ${benefit.gradient} rounded-full`}></div>
+                <p className="text-base text-justify text-gray-700">{benefit.description}</p>
+              </div>
+            </HeadlineRise>
+          );
+        })}
       </div>
     </section>
   );

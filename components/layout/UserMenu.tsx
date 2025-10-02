@@ -41,7 +41,7 @@ export default function UserMenu({ user, locale, className }: UserMenuProps) {
         tabIndex={0}
       >
         <Avatar 
-          className="bg-gradient-to-br from-primary to-primary-600 text-white ring-2 ring-white shadow-md font-bold text-sm" 
+          className="bg-gradient-to-r from-purple-500 to-primary text-white ring-2 ring-white shadow-md font-bold text-sm" 
           name={getInitials(user?.name)} 
           size="sm" 
         />
@@ -66,7 +66,7 @@ export default function UserMenu({ user, locale, className }: UserMenuProps) {
           <div className="px-4 py-3 border-b border-gray-100">
             <div className="flex items-center gap-3">
               <Avatar 
-                className="bg-gradient-to-br from-primary to-primary-600 text-white font-bold" 
+                className="bg-gradient-to-r from-purple-500 to-primary text-white font-bold" 
                 name={getInitials(user?.name)} 
                 size="sm" 
               />

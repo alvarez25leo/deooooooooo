@@ -32,7 +32,8 @@ export function useForgotPassword() {
 
       return res;
     } catch (e: any) {
-      const msg = e?.response?.data?.detail.error ?? e?.message ?? "api_error";
+      console.log(e?.response?.data?.detail.message);
+      const msg = e?.response?.data?.detail.message ?? e?.message ?? "api_error";
       setError(msg);
       throw e;
     } finally {

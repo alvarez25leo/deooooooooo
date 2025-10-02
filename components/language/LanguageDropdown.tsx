@@ -56,37 +56,67 @@ export default function LanguageDropdown() {
 
   return (
     <div className="relative" ref={dropdownRef}>
-      {/* Trigger button */}
+      {/* Trigger button - Circular */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-lg shadow-sm hover:bg-white hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/20"
+        className="relative w-12 h-12 bg-gradient-to-br from-primary/20 to-primary/10 dark:from-primary/30 dark:to-primary/20 backdrop-blur-md border border-primary/30 dark:border-primary/40 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2 dark:focus:ring-offset-dark group"
         aria-label="Select language"
       >
-        <div className="scale-75">{currentLanguage.flag}</div>
-        <ArrowDownIcon
-          className={`w-3 h-3 text-gray-500 transition-transform duration-200 ${
-            isOpen ? "rotate-180" : ""
-          }`}
-        />
+        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/80 to-white/60 dark:from-dark/80 dark:to-dark/60 backdrop-blur-sm"></div>
+        <div className="relative z-10 flex items-center justify-center w-full h-full">
+          <div className="scale-75 group-hover:scale-90 transition-transform duration-300">
+            {currentLanguage.flag}
+          </div>
+        </div>
+        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-primary/90 dark:bg-primary rounded-full flex items-center justify-center shadow-lg">
+          <ArrowDownIcon
+            className={`w-2 h-2 text-white transition-transform duration-300 ${
+              isOpen ? "rotate-180" : ""
+            }`}
+          />
+        </div>
       </button>
 
-      {/* Dropdown menu */}
+      {/* Dropdown menu - Circular */}
       {isOpen && (
-        <div className="absolute top-full mt-1 right-0 bg-white/95 backdrop-blur-sm border border-gray-200 rounded-lg shadow-lg py-1 min-w-[140px] z-50 animate-in slide-in-from-top-2 duration-200">
-          {languages.map((language) => (
+        <div className="absolute top-full mt-3 right-0 bg-white/95 dark:bg-dark/95 backdrop-blur-xl border border-primary/20 dark:border-primary/30 rounded-2xl shadow-2xl py-2 min-w-[160px] z-50 animate-in slide-in-from-top-2 fade-in duration-300">
+          {languages.map((language, index) => (
             <button
               key={language.code}
               onClick={() => handleLanguageChange(language.code)}
-              className={`w-full flex items-center gap-2 px-3 py-2 text-left hover:bg-gray-50 transition-colors duration-150 ${
+              className={`w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-gradient-to-r hover:from-primary/10 hover:to-primary/5 dark:hover:from-primary/20 dark:hover:to-primary/10 transition-all duration-200 group ${
                 locale === language.code
-                  ? "bg-primary/5 text-primary font-medium"
-                  : "text-gray-700"
+                  ? "bg-gradient-to-r from-primary/15 to-primary/10 dark:from-primary/25 dark:to-primary/15"
+                  : "text-gray-700 dark:text-gray-300"
               }`}
+              style={{
+                borderRadius:
+                  index === 0
+                    ? "16px 16px 8px 8px"
+                    : index === languages.length - 1
+                      ? "8px 8px 16px 16px"
+                      : "8px",
+              }}
             >
-              <div className="scale-75">{language.flag}</div>
-              <span className="text-xs">{language.name}</span>
+              <div className="relative">
+                <div className="scale-75 group-hover:scale-90 transition-transform duration-200">
+                  {language.flag}
+                </div>
+                {locale === language.code && (
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-primary rounded-full animate-pulse"></div>
+                )}
+              </div>
+              <span
+                className={`text-sm font-medium transition-colors duration-200 ${
+                  locale === language.code
+                    ? "text-primary dark:text-primary"
+                    : "text-gray-700 dark:text-gray-300 group-hover:text-primary dark:group-hover:text-primary"
+                }`}
+              >
+                {language.name}
+              </span>
               {locale === language.code && (
-                <div className="ml-auto w-1.5 h-1.5 bg-primary rounded-full"></div>
+                <div className="ml-auto w-2 h-2 bg-primary rounded-full animate-pulse shadow-lg"></div>
               )}
             </button>
           ))}

@@ -1,29 +1,31 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 
 import LearningBubble from "./LearningBubble";
 
 import SineFloat from "@/components/animations/SineFloat";
 
 export default function InstructionsFeed() {
+  const t = useTranslations("home.instructions");
   const instructions = [
     {
-      title: "Regístrate en segundos",
+      title: t("items.register.title"),
       avatar: "/instructions/account.gif",
-      text: "Deja tu nombre, correo y WhatsApp. Nada más.",
+      text: t("items.register.description"),
       logoPosition: "left" as const,
     },
     {
-      title: "Personaliza tu experiencia",
+      title: t("items.personalize.title"),
       avatar: "/instructions/setting.gif",
-      text: "Elige qué temas quieres aprender, cómo prefieres que te hable tu bot y cada cuánto recibir mensajes.",
+      text: t("items.personalize.description"),
       logoPosition: "left" as const,
     },
     {
-      title: "Aprende directo en WhatsApp Cam",
+      title: t("items.learn.title"),
       avatar: "/instructions/check.gif",
-      text: "Recibe conceptos claros, ejemplos y recordatorios prácticos en tu chat favorito.",
+      text: t("items.learn.description"),
       logoPosition: "left" as const,
     },
   ];

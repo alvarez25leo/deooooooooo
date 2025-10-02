@@ -1,10 +1,6 @@
-import { useTranslations } from "next-intl";
-
 import HomeLayout from "../homeLayout";
 
 export default function PrivacyPolicyPage() {
-  const t = useTranslations("common");
-
   return (
     <HomeLayout>
       <div className="mx-auto max-w-6xl mt-10 m-40 text-dark">

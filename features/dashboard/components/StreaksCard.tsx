@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Roadmap } from "../interfaces/roadmap";
 
 interface StreaksCardProps {
@@ -5,6 +6,7 @@ interface StreaksCardProps {
 }
 
 export function StreaksCard({ roadmaps }: StreaksCardProps) {
+  const t = useTranslations("dashboard.streaksCard");
   // Calculate streaks based on roadmaps data using available properties
   const totalUnits = roadmaps.reduce(
     (sum, roadmap) => sum + roadmap.total_units,
@@ -59,10 +61,10 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
           </div>
           <div>
             <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-              Rachas de Aprendizaje
+              {t("title")}
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              Mantén tu momentum y alcanza tus metas diarias
+              {t("subtitle")}
             </p>
           </div>
         </div>
@@ -71,7 +73,7 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
             {safeCurrentStreak}
           </div>
           <div className="text-xs text-gray-600 dark:text-gray-400">
-            días consecutivos
+            {t("consecutiveDays")}
           </div>
         </div>
       </div>
@@ -82,12 +84,12 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
         <div className="md:col-span-2 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-xl p-4 border border-white/50 dark:border-gray-700/50">
           <div className="flex items-center justify-between mb-3">
             <h4 className="text-base font-semibold text-gray-900 dark:text-white">
-              Racha Actual
+              {t("currentStreak")}
             </h4>
             <div className="flex items-center space-x-2">
               <div className="w-2 h-2 bg-gradient-to-r from-orange-400 to-red-500 rounded-full animate-pulse"></div>
               <span className="text-xs text-gray-600 dark:text-gray-400">
-                Activa
+                {t("active")}
               </span>
             </div>
           </div>
@@ -98,7 +100,7 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
             </div>
             <div className="flex-1">
               <div className="text-xs text-gray-600 dark:text-gray-400 mb-1">
-                Progreso hacia el siguiente hito
+                {t("progressToNextMilestone")}
               </div>
               <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                 <div
@@ -109,8 +111,12 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
                 />
               </div>
               <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
-                <span>Día {safeCurrentStreak}</span>
-                <span>Meta: 7 días</span>
+                <span>
+                  {t("day")} {safeCurrentStreak}
+                </span>
+                <span>
+                  {t("goal")}: 7 {t("days")}
+                </span>
               </div>
             </div>
           </div>
@@ -120,7 +126,7 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
         <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-xl p-4 border border-white/50 dark:border-gray-700/50">
           <div className="flex items-center justify-between mb-3">
             <h4 className="text-base font-semibold text-gray-900 dark:text-white">
-              Mejor Racha
+              {t("bestStreak")}
             </h4>
             <div className="text-lg">🏆</div>
           </div>
@@ -130,7 +136,7 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
               {safeLongestStreak}
             </div>
             <div className="text-xs text-gray-600 dark:text-gray-400">
-              días récord
+              {t("recordDays")}
             </div>
             <div className="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
               <div
@@ -148,7 +154,7 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
       <div className="mt-4 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-xl p-4 border border-white/50 dark:border-gray-700/50">
         <div className="flex items-center justify-between mb-3">
           <h4 className="text-base font-semibold text-gray-900 dark:text-white">
-            Meta Semanal
+            {t("weeklyGoal")}
           </h4>
           <div className="text-lg">📅</div>
         </div>
@@ -157,7 +163,7 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
           <div className="flex-1">
             <div className="flex justify-between items-center mb-1">
               <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
-                Palabras aprendidas esta semana
+                {t("wordsLearnedThisWeek")}
               </span>
               <span className="text-xs font-bold text-gray-900 dark:text-white">
                 {safeWeeklyProgressPercent.toFixed(0)}%
@@ -170,8 +176,12 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
               />
             </div>
             <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
-              <span>{safeWeeklyProgress} palabras</span>
-              <span>{weeklyGoal} objetivo</span>
+              <span>
+                {safeWeeklyProgress} {t("words")}
+              </span>
+              <span>
+                {weeklyGoal} {t("objective")}
+              </span>
             </div>
           </div>
 
@@ -180,7 +190,7 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
               {safeWeeklyProgress}
             </div>
             <div className="text-xs text-gray-600 dark:text-gray-400">
-              de {weeklyGoal}
+              {t("of")} {weeklyGoal}
             </div>
           </div>
         </div>
@@ -198,10 +208,10 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
           </div>
           <p className="text-sm text-gray-700 dark:text-gray-300 font-medium">
             {safeCurrentStreak >= 7
-              ? "¡Increíble! Mantén esa racha encendida 🔥"
+              ? t("motivationalMessages.excellent")
               : safeCurrentStreak >= 3
-                ? "¡Buen trabajo! Sigue construyendo ese momentum 💪"
-                : "¡Cada día cuenta! ¡Tú puedes construir una racha increíble! 🌟"}
+                ? t("motivationalMessages.good")
+                : t("motivationalMessages.start")}
           </p>
         </div>
       </div>

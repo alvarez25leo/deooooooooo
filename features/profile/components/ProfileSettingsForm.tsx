@@ -8,6 +8,7 @@ import { CheckboxGroup } from "@heroui/checkbox";
 import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Chip } from "@heroui/chip";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 import {
   UserSubscriptionService,
@@ -41,40 +42,36 @@ const initialSettings: ProfileSettings = {
   selectedVoice: "female-1",
 };
 
+// These will be populated with translations in the component
 const reminderFrequencies = [
-  { key: "daily", label: "Diario" },
-  { key: "weekly", label: "Semanal" },
-  { key: "biweekly", label: "Quincenal" },
-  { key: "interdiary", label: "Interdiario" },
-  { key: "weekend", label: "Fin de semana" },
-  { key: "custom", label: "Personalizado" },
+  { key: "daily" },
+  { key: "weekly" },
+  { key: "biweekly" },
+  { key: "interdiary" },
+  { key: "weekend" },
+  { key: "custom" },
 ];
 
 const communicationStyles = [
-  { key: "formal_professional", label: "Formal y Profesional" },
-  { key: "friendly_approachable", label: "Amigable y Accesible" },
-  { key: "inspirational_motivational", label: "Inspiracional y Motivacional" },
-  { key: "direct_straightforward", label: "Directo y Claro" },
+  { key: "formal_professional" },
+  { key: "friendly_approachable" },
+  { key: "inspirational_motivational" },
+  { key: "direct_straightforward" },
 ];
 
-const responseTypes = [
-  { key: "short", label: "Breve" },
-  { key: "long", label: "Detallado" },
-];
+const responseTypes = [{ key: "short" }, { key: "long" }];
 
-const explanationTypes = [
-  { key: "direct", label: "Directo" },
-  { key: "story_based", label: "Basado en Historias" },
-];
+const explanationTypes = [{ key: "direct" }, { key: "story_based" }];
 
 const voiceOptions = [
-  { key: "female-1", label: "Voz Femenina 1" },
-  { key: "female-2", label: "Voz Femenina 2" },
-  { key: "male-1", label: "Voz Masculina 1" },
-  { key: "male-2", label: "Voz Masculina 2" },
+  { key: "female-1" },
+  { key: "female-2" },
+  { key: "male-1" },
+  { key: "male-2" },
 ];
 
 export default function ProfileSettingsForm() {
+  const t = useTranslations("settings.profile");
   const { user, updateUser } = useUser();
   const { showNotification } = useNotification();
   const [settings, setSettings] = useState<ProfileSettings>(initialSettings);
@@ -82,6 +79,32 @@ export default function ProfileSettingsForm() {
     useState<ProfileSettings>(initialSettings);
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingData, setIsLoadingData] = useState(true);
+
+  // Create arrays with translations
+  const translatedReminderFrequencies = reminderFrequencies.map((freq) => ({
+    ...freq,
+    label: t(`frequencies.${freq.key}`),
+  }));
+
+  const translatedCommunicationStyles = communicationStyles.map((style) => ({
+    ...style,
+    label: t(`communicationStyles.${style.key}`),
+  }));
+
+  const translatedResponseTypes = responseTypes.map((type) => ({
+    ...type,
+    label: t(`responseTypes.${type.key}`),
+  }));
+
+  const translatedExplanationTypes = explanationTypes.map((type) => ({
+    ...type,
+    label: t(`explanationTypes.${type.key}`),
+  }));
+
+  const translatedVoiceOptions = voiceOptions.map((voice) => ({
+    ...voice,
+    label: t(`voices.${voice.key}`),
+  }));
 
   // Función para detectar si hay cambios
   const hasChanges = () => {
@@ -115,8 +138,8 @@ export default function ProfileSettingsForm() {
       // Show success notification
       showNotification({
         type: "success",
-        title: "¡Perfil actualizado!",
-        message: "Tus configuraciones se han guardado correctamente.",
+        title: t("notifications.success.title"),
+        message: t("notifications.success.message"),
         duration: 4000,
       });
     } catch (error) {
@@ -125,9 +148,8 @@ export default function ProfileSettingsForm() {
       // Show error notification
       showNotification({
         type: "error",
-        title: "Error al guardar",
-        message:
-          "No se pudieron guardar los cambios. Por favor, inténtalo de nuevo.",
+        title: t("notifications.error.title"),
+        message: t("notifications.error.message"),
         duration: 5000,
       });
     } finally {
@@ -232,10 +254,10 @@ export default function ProfileSettingsForm() {
                 </div>
                 <div>
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-                    Información Personal
+                    {t("personalInfo.title")}
                   </h2>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Configura tu información básica
+                    {t("personalInfo.description")}
                   </p>
                 </div>
               </div>
@@ -249,8 +271,8 @@ export default function ProfileSettingsForm() {
                     label: "text-gray-700 dark:text-gray-300",
                     input: "text-gray-900 dark:text-white",
                   }}
-                  label="Nombre completo"
-                  placeholder="Ingresa tu nombre completo"
+                  label={t("personalInfo.fullName")}
+                  placeholder={t("personalInfo.fullNamePlaceholder")}
                   radius="lg"
                   value={settings.name}
                   onChange={(e) => updateSetting("name", e.target.value)}
@@ -286,10 +308,10 @@ export default function ProfileSettingsForm() {
                 </div>
                 <div>
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-                    Suscripción
+                    {t("subscription.title")}
                   </h2>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Gestiona tu suscripción y preferencias
+                    {t("subscription.description")}
                   </p>
                 </div>
               </div>
@@ -300,10 +322,10 @@ export default function ProfileSettingsForm() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-lg font-medium text-gray-900 dark:text-white">
-                      Tipo de Suscripción
+                      {t("subscription.type")}
                     </h3>
                     <p className="text-sm text-gray-500 dark:text-gray-400">
-                      Tu plan actual de suscripción
+                      {t("subscription.typeDescription")}
                     </p>
                   </div>
                   <Chip
@@ -325,10 +347,10 @@ export default function ProfileSettingsForm() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-lg font-medium text-gray-900 dark:text-white">
-                      Suscripción Activa
+                      {t("subscription.active")}
                     </h3>
                     <p className="text-sm text-gray-500 dark:text-gray-400">
-                      Activar o desactivar tu suscripción
+                      {t("subscription.activeDescription")}
                     </p>
                   </div>
                   <Switch
@@ -346,7 +368,7 @@ export default function ProfileSettingsForm() {
                 {/* Reminder Frequency */}
                 <div>
                   <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-3">
-                    Frecuencia de Envío de Recordatorios
+                    {t("subscription.reminderFrequency")}
                   </h3>
                   <CheckboxGroup
                     classNames={{
@@ -366,7 +388,7 @@ export default function ProfileSettingsForm() {
                       }
                     }}
                   >
-                    {reminderFrequencies.map((frequency) => (
+                    {translatedReminderFrequencies.map((frequency) => (
                       <div
                         key={frequency.key}
                         className={`p-3 rounded-lg border cursor-pointer transition-all duration-200 ${
@@ -429,10 +451,10 @@ export default function ProfileSettingsForm() {
                 </div>
                 <div>
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-                    Preferencias de Comunicación
+                    {t("communication.title")}
                   </h2>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Personaliza cómo recibes el contenido
+                    {t("communication.description")}
                   </p>
                 </div>
               </div>
@@ -442,7 +464,7 @@ export default function ProfileSettingsForm() {
                 {/* Communication Style */}
                 <div>
                   <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-3">
-                    Estilo de Comunicación
+                    {t("communication.style")}
                   </h3>
                   <CheckboxGroup
                     classNames={{
@@ -462,7 +484,7 @@ export default function ProfileSettingsForm() {
                       }
                     }}
                   >
-                    {communicationStyles.map((style) => (
+                    {translatedCommunicationStyles.map((style) => (
                       <div
                         key={style.key}
                         className={`p-3 rounded-lg border cursor-pointer transition-all duration-200 ${
@@ -500,7 +522,7 @@ export default function ProfileSettingsForm() {
                 {/* Response Type */}
                 <div>
                   <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-3">
-                    Tipo de Respuesta
+                    {t("communication.responseType")}
                   </h3>
                   <CheckboxGroup
                     classNames={{
@@ -516,7 +538,7 @@ export default function ProfileSettingsForm() {
                       }
                     }}
                   >
-                    {responseTypes.map((type) => (
+                    {translatedResponseTypes.map((type) => (
                       <div
                         key={type.key}
                         className={`p-3 rounded-lg border cursor-pointer transition-all duration-200 ${
@@ -552,7 +574,7 @@ export default function ProfileSettingsForm() {
                 {/* Explanation Type */}
                 <div>
                   <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-3">
-                    Tipo de Explicación
+                    {t("communication.explanationType")}
                   </h3>
                   <CheckboxGroup
                     classNames={{
@@ -570,7 +592,7 @@ export default function ProfileSettingsForm() {
                       }
                     }}
                   >
-                    {explanationTypes.map((type) => (
+                    {translatedExplanationTypes.map((type) => (
                       <div
                         key={type.key}
                         className={`p-3 rounded-lg border cursor-pointer transition-all duration-200 ${
@@ -633,10 +655,10 @@ export default function ProfileSettingsForm() {
                 </div>
                 <div>
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-                    Configuración de Audio
+                    {t("audio.title")}
                   </h2>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Personaliza las respuestas por audio
+                    {t("audio.description")}
                   </p>
                 </div>
               </div>
@@ -647,10 +669,10 @@ export default function ProfileSettingsForm() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-lg font-medium text-gray-900 dark:text-white">
-                      Respuesta por Audio
+                      {t("audio.audioResponse")}
                     </h3>
                     <p className="text-sm text-gray-500 dark:text-gray-400">
-                      Activar respuestas de voz en lugar de texto
+                      {t("audio.audioResponseDescription")}
                     </p>
                   </div>
                   <Switch
@@ -673,7 +695,7 @@ export default function ProfileSettingsForm() {
                     <div className="border-t border-gray-200 dark:border-gray-600 my-4" />
                     <div>
                       <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-3">
-                        Seleccionar Voz
+                        {t("audio.selectVoice")}
                       </h3>
                       <CheckboxGroup
                         classNames={{
@@ -687,7 +709,7 @@ export default function ProfileSettingsForm() {
                           }
                         }}
                       >
-                        {voiceOptions.map((voice) => (
+                        {translatedVoiceOptions.map((voice) => (
                           <div
                             key={voice.key}
                             className={`p-3 rounded-lg border cursor-pointer transition-all duration-200 ${
@@ -750,7 +772,7 @@ export default function ProfileSettingsForm() {
               size="lg"
               onClick={handleSave}
             >
-              {isLoading ? "Guardando..." : "Guardar Cambios"}
+              {isLoading ? t("buttons.saving") : t("buttons.saveChanges")}
             </Button>
           </div>
         </div>

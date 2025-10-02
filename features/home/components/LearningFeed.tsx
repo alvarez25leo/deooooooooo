@@ -1,26 +1,74 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 
 import LearningBubble from "./LearningBubble";
+import { formatBoldText } from "@/utils/textFormatting";
 
 import SineFloat from "@/components/animations/SineFloat";
 
 export default function LearningFeed() {
+  const t = useTranslations("home.learning");
   const AMPLITUDE = 14;
   const DURATION = 4.2;
+
+  // Debug: Check what t function returns
+  console.log("LearningFeed - t function:", t);
+  console.log("LearningFeed - t type:", typeof t);
+
+  // Get raw translations first
+  const rawChurnQuestion =
+    t("items.churn.question") || "¿Qué significa churn rate en ventas?";
+  const rawBenchmarkQuestion =
+    t("items.benchmark.question") || "¿Qué es un benchmark?";
+  const rawCtaQuestion =
+    t("items.cta.question") || "Dame un ejemplo de call to action";
+  const rawCtaAnswer =
+    t("items.cta.answer") || "Un CTA es una frase que invita a actuar.";
+
+  // Debug: Check raw translations
+  console.log("Raw translations:", {
+    rawChurnQuestion,
+    rawBenchmarkQuestion,
+    rawCtaQuestion,
+    rawCtaAnswer,
+  });
+
+  // Get translations as strings for HTML rendering with fallbacks
+  const churnQuestion = formatBoldText(rawChurnQuestion);
+  const churnAnswer =
+    t("items.churn.answer") ||
+    "Es la tasa de clientes que dejan de usar tu servicio en un período.";
+  const benchmarkQuestion = formatBoldText(rawBenchmarkQuestion);
+  const benchmarkAnswer =
+    t("items.benchmark.answer") ||
+    "Es comparar tu desempeño con el de empresas referentes de tu sector.";
+  const ctaQuestion = formatBoldText(rawCtaQuestion);
+  const ctaAnswer = formatBoldText(rawCtaAnswer);
+
+  // Debug: Check what translations return
+  console.log("LearningFeed - translations:", {
+    churnQuestion,
+    churnAnswer,
+    benchmarkQuestion,
+    benchmarkAnswer,
+    ctaQuestion,
+    ctaAnswer,
+  });
+
   const learningSections = [
     [
       {
         userName: "Carlos Rodriguez",
         userAvatar: "/users/user1.webp",
-        text: "¿Qué significa <i><b>churn rate</b></i> en ventas?",
+        text: churnQuestion,
         logoPosition: "left" as const,
       },
       {
         userName: "Vocaria",
         userAvatar: "/users/vocaria.webp",
-        text: "Es la tasa de clientes que dejan de usar tu servicio en un período. Medirla ayuda a identificar fuga de clientes.",
+        text: churnAnswer,
         logoPosition: "right" as const,
       },
     ],
@@ -28,13 +76,13 @@ export default function LearningFeed() {
       {
         userName: "Paul Cam",
         userAvatar: "/users/user2.webp",
-        text: "¿Qué es un <i><b>benchmark</b></i>?",
+        text: benchmarkQuestion,
         logoPosition: "left" as const,
       },
       {
         userName: "Vocaria",
         userAvatar: "/users/vocaria.webp",
-        text: "Aprendí Es comparar tu desempeño con el de empresas referentes de tu sector para encontrar mejoras. el ciclo de vida de los componentes.",
+        text: benchmarkAnswer,
         logoPosition: "right" as const,
       },
     ],
@@ -42,13 +90,13 @@ export default function LearningFeed() {
       {
         userName: "Andrea De Las Casas",
         userAvatar: "/users/user3.webp",
-        text: "Dame un ejemplo de <i><b>call to action</b></i>",
+        text: ctaQuestion,
         logoPosition: "left" as const,
       },
       {
         userName: "Vocaria",
         userAvatar: "/users/vocaria.webp",
-        text: "Un CTA es una frase que invita a actuar. Ejemplo: “<i><b>Regístrate gratis hoy” o “Compra ahora y obtén 10% de descuento</b></i>.",
+        text: ctaAnswer,
         logoPosition: "right" as const,
       },
     ],

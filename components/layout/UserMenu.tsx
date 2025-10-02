@@ -1,6 +1,7 @@
 "use client";
 
 import { Avatar } from "@heroui/avatar";
+import { useTranslations } from "next-intl";
 import { useUserMenu } from "@/features/home/hooks/useUserMenu";
 import ArrowDownIcon from "@/common/icons/arrows/ArrowDownIcon";
 import ArrowUpIcon from "@/common/icons/arrows/ArrowUpIcon";
@@ -17,6 +18,8 @@ interface UserMenuProps {
 }
 
 export default function UserMenu({ user, locale, className }: UserMenuProps) {
+  const t = useTranslations("userMenu");
+  const tCommon = useTranslations();
   const {
     showUserMenu,
     toggleUserMenu,
@@ -51,7 +54,9 @@ export default function UserMenu({ user, locale, className }: UserMenuProps) {
           <span className="text-sm font-medium text-gray-800 leading-tight">
             {getDisplayName(user?.name)}
           </span>
-          <span className="text-xs text-gray-500 leading-tight">Mi perfil</span>
+          <span className="text-xs text-gray-500 leading-tight">
+            {t("myProfile")}
+          </span>
         </div>
         {showUserMenu ? (
           <ArrowUpIcon className="h-5 w-5 text-gray-400 transition-transform duration-200" />
@@ -100,7 +105,7 @@ export default function UserMenu({ user, locale, className }: UserMenuProps) {
                   d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
                 />
               </svg>
-              <span>Mi perfil</span>
+              <span>{t("profile")}</span>
             </button>
 
             <button
@@ -126,7 +131,7 @@ export default function UserMenu({ user, locale, className }: UserMenuProps) {
                   d="M8 5a2 2 0 012-2h4a2 2 0 012 2v6H8V5z"
                 />
               </svg>
-              <span>Dashboard</span>
+              <span>{t("dashboard")}</span>
             </button>
 
             <button
@@ -152,7 +157,7 @@ export default function UserMenu({ user, locale, className }: UserMenuProps) {
                   d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
                 />
               </svg>
-              <span>Configuración</span>
+              <span>{t("settings")}</span>
             </button>
           </div>
 
@@ -178,7 +183,7 @@ export default function UserMenu({ user, locale, className }: UserMenuProps) {
                   d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013 3v1"
                 />
               </svg>
-              <span>Cerrar sesión</span>
+              <span>{tCommon("logout")}</span>
             </button>
           </div>
         </div>

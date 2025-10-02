@@ -3,6 +3,7 @@ import * as React from "react";
 import { Button } from "@heroui/button";
 import { useFormik } from "formik";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { TokenStores } from "@/infrastructure/auth/TokenStores";
 import TitleSection from "@/features/SignIn/components/TitleSection";
@@ -27,6 +28,7 @@ export default function ChangePasswordForm({
   const { changePassword, loading, error, setError } = useChangePassword();
   const accessToken = TokenStores.accessToken.get();
   const resetToken = TokenStores.passwordResetToken.get();
+  const t = useTranslations();
 
   const formik = useFormik<ChangePasswordPayload>({
     initialValues: {
@@ -71,8 +73,8 @@ export default function ChangePasswordForm({
   return (
     <section className="flex flex-col gap-6 w-full">
       <TitleSection
-        description="Establece una nueva contraseña para tu cuenta"
-        title="Establece tu contraseña"
+        description={t("settings.password.setPasswordDescription")}
+        title={t("settings.password.setPasswordTitle")}
       />
       <ChangePasswordError formik={formik} message={error || undefined} />
       <form className="flex flex-col gap-4" onSubmit={formik.handleSubmit}>
@@ -83,7 +85,7 @@ export default function ChangePasswordForm({
               formik.touched.new_password && formik.errors.new_password,
             )}
             name="new_password"
-            placeholder="Ingresa nueva contraseña"
+            placeholder={t("settings.password.newPasswordPlaceholderReset")}
             value={formik.values.new_password}
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
@@ -105,7 +107,7 @@ export default function ChangePasswordForm({
               formik.touched.confirm_password && formik.errors.confirm_password,
             )}
             name="confirm_password"
-            placeholder="Repetir contraseña"
+            placeholder={t("settings.password.repeatPasswordPlaceholder")}
             value={formik.values.confirm_password}
             onBlur={formik.handleBlur}
             onChange={formik.handleChange}
@@ -129,14 +131,16 @@ export default function ChangePasswordForm({
             radius="full"
             type="submit"
           >
-            Cambiar contraseña
+            {loading
+              ? t("settings.password.changing")
+              : t("settings.password.changeButton")}
           </Button>
         </div>
       </form>
 
       <div className="text-[#0C0E3E]">
         <p>
-          ¿No tienes una cuenta?{" "}
+          {t("settings.password.noAccount")}{" "}
           <a
             className="text-primary"
             href="#"
@@ -145,7 +149,7 @@ export default function ChangePasswordForm({
               onChangeStep?.(AuthStep.SignUp);
             }}
           >
-            Regístrate
+            {t("settings.password.signUp")}
           </a>
         </p>
       </div>

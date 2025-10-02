@@ -1,33 +1,35 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 
 import LearningBubble from "./LearningBubble";
 
-export default function InstructionsFeed() {
+export default function MoreBenefitsSectionFeed() {
+  const t = useTranslations("home.moreBenefits");
   const instructions = [
     {
-      title: " Fácil acceso:",
+      title: t("items.access.title"),
       avatar: "/illustrations/emoji-phone.webp",
-      text: "Todo llega directo a tu WhatsApp.",
+      text: t("items.access.description"),
       logoPosition: "left" as const,
     },
     {
-      title: "Aprendizaje rápido:",
+      title: t("items.fast.title"),
       avatar: "/illustrations/emoji-ray.webp",
-      text: "Conceptos en minutos, no en horas.",
+      text: t("items.fast.description"),
       logoPosition: "left" as const,
     },
     {
-      title: "Aprende Contenido personalizado:",
+      title: t("items.personalized.title"),
       avatar: "/illustrations/emoji-happy.webp",
-      text: "Según tus intereses y tu estilo.",
+      text: t("items.personalized.description"),
       logoPosition: "left" as const,
     },
     {
-      title: "Recordatorios automáticos:",
+      title: t("items.reminders.title"),
       avatar: "/illustrations/emoji-watch.webp",
-      text: "Para que no pierdas la constancia.",
+      text: t("items.reminders.description"),
       logoPosition: "left" as const,
     },
   ];

@@ -2,7 +2,12 @@
   "hello": "Hello",
   "welcome": "Welcome to Vocaria!",
   "logout": "Logout",
-  "profile": "Profile",
+  "userMenu": {
+    "myProfile": "My Profile",
+    "profile": "Profile",
+    "dashboard": "Dashboard",
+    "settings": "Settings"
+  },
   "dashboard": {
     "title": "My Learning Dashboard",
     "subtitle": "Continue your learning journey with these personalized roadmaps",
@@ -14,6 +19,46 @@
     "exploreRoadmaps": "Explore Roadmaps",
     "noResults": "No roadmaps found",
     "noResultsDescription": "No roadmaps match the selected filter.",
+    "errors": {
+      "noAccessToken": "Access token not found. Please log in again.",
+      "loadTopicsError": "Error loading topics",
+      "noTopicsFound": "No topics found",
+      "loadTopicsGeneric": "Error loading topics. Please try again.",
+      "changeRoadmapError": "Error changing learning path",
+      "changeRoadmapGeneric": "Unexpected error changing learning path"
+    },
+    "emptyStates": {
+      "noTopics": {
+        "title": "You have no selected topics",
+        "description": "Start your learning journey by adding your first topic. Choose from a variety of technology topics and start learning today.",
+        "button": "Add my first topic"
+      },
+      "noRoadmaps": {
+        "title": "No roadmaps found",
+        "description": "No roadmaps match the selected filter."
+      },
+      "noRoadmapsAvailable": {
+        "title": "No roadmaps available",
+        "description": "Could not load available roadmaps. Please try again."
+      },
+      "noRelatedRoadmaps": {
+        "title": "No related roadmaps",
+        "description": "No roadmaps related to your topics of interest were found."
+      }
+    },
+    "sections": {
+      "myLearningPaths": "My Learning Paths",
+      "availableRoadmaps": "Available Roadmaps",
+      "availableRoadmapsDescription": "Explore and subscribe to available roadmaps to start your learning journey"
+    },
+    "tabs": {
+      "myRoadmaps": "My Paths",
+      "otherRoadmaps": "Other Paths"
+    },
+    "changeRoadmap": {
+      "errorTitle": "Error changing path",
+      "dismiss": "Dismiss"
+    },
     "stats": {
       "overallProgress": "Your Overall Progress",
       "roadmaps": "Roadmaps",
@@ -25,6 +70,37 @@
       "wordsLearned": "Words learned",
       "exams": "Exams",
       "examsCompleted": "Exams completed"
+    },
+    "statsCard": {
+      "overallProgress": "Your Overall Progress",
+      "roadmaps": "Roadmaps",
+      "totalUnits": "Total Units",
+      "generalProgress": "General Progress",
+      "completed": "completed",
+      "total": "total"
+    },
+    "streaksCard": {
+      "title": "Learning Streaks",
+      "subtitle": "Keep your momentum and reach your daily goals",
+      "currentStreak": "Current Streak",
+      "bestStreak": "Best Streak",
+      "weeklyGoal": "Weekly Goal",
+      "consecutiveDays": "consecutive days",
+      "active": "Active",
+      "progressToNextMilestone": "Progress to next milestone",
+      "day": "Day",
+      "goal": "Goal",
+      "days": "days",
+      "recordDays": "record days",
+      "wordsLearnedThisWeek": "Words learned this week",
+      "words": "words",
+      "objective": "objective",
+      "of": "of",
+      "motivationalMessages": {
+        "excellent": "Amazing! Keep that streak burning 🔥",
+        "good": "Great job! Keep building that momentum 💪",
+        "start": "Every day counts! You can build an amazing streak! 🌟"
+      }
     },
     "filters": {
       "all": "All",
@@ -38,6 +114,360 @@
       "inProgress": "In Progress",
       "pending": "Pending",
       "continueLearning": "Continue Learning"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Customize your account, display preferences and language",
+    "backToDashboard": "Back to Dashboard",
+    "profile": {
+      "personalInfo": {
+        "title": "Personal Information",
+        "description": "Configure your basic information",
+        "fullName": "Full name",
+        "fullNamePlaceholder": "Enter your full name"
+      },
+      "subscription": {
+        "title": "Subscription",
+        "description": "Manage your subscription and preferences",
+        "type": "Subscription Type",
+        "typeDescription": "Your current subscription plan",
+        "active": "Active Subscription",
+        "activeDescription": "Activate or deactivate your subscription",
+        "reminderFrequency": "Reminder Send Frequency"
+      },
+      "communication": {
+        "title": "Communication Preferences",
+        "description": "Customize how you receive content",
+        "style": "Communication Style",
+        "responseType": "Response Type",
+        "explanationType": "Explanation Type"
+      },
+      "audio": {
+        "title": "Audio Settings",
+        "description": "Customize audio responses",
+        "audioResponse": "Audio Response",
+        "audioResponseDescription": "Enable voice responses instead of text",
+        "selectVoice": "Select Voice"
+      },
+      "buttons": {
+        "saving": "Saving...",
+        "saveChanges": "Save Changes"
+      },
+      "notifications": {
+        "success": {
+          "title": "Profile updated!",
+          "message": "Your settings have been saved successfully."
+        },
+        "error": {
+          "title": "Error saving",
+          "message": "Could not save changes. Please try again."
+        }
+      },
+      "frequencies": {
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "biweekly": "Biweekly",
+        "interdiary": "Every other day",
+        "weekend": "Weekend",
+        "custom": "Custom"
+      },
+      "communicationStyles": {
+        "formal_professional": "Formal and Professional",
+        "friendly_approachable": "Friendly and Approachable",
+        "inspirational_motivational": "Inspirational and Motivational",
+        "direct_straightforward": "Direct and Clear"
+      },
+      "responseTypes": {
+        "short": "Brief",
+        "long": "Detailed"
+      },
+      "explanationTypes": {
+        "direct": "Direct",
+        "story_based": "Story-based"
+      },
+      "voices": {
+        "female-1": "Female Voice 1",
+        "female-2": "Female Voice 2",
+        "male-1": "Male Voice 1",
+        "male-2": "Male Voice 2"
+      }
+    },
+    "language": {
+      "title": "Select your preferred language",
+      "description": "The language will be applied to the entire application interface",
+      "infoTitle": "Important information",
+      "infoDescription": "When changing the language, the page will automatically reload to apply the changes. Make sure to save any pending work before continuing.",
+      "applying": "Applying language...",
+      "languages": {
+        "es": {
+          "name": "Español",
+          "nativeName": "Español",
+          "description": "Main application language"
+        },
+        "en": {
+          "name": "English",
+          "nativeName": "English",
+          "description": "English language support"
+        }
+      }
+    },
+    "theme": {
+      "title": "Select your preferred theme",
+      "description": "Choose how you want the application to look",
+      "smoothTransitions": "Smooth transitions",
+      "smoothTransitionsDescription": "Enable smooth animations when changing theme",
+      "applying": "Applying theme...",
+      "themes": {
+        "light": {
+          "name": "Light",
+          "description": "Light theme for better visibility during the day"
+        },
+        "dark": {
+          "name": "Dark",
+          "description": "Dark theme to reduce eye strain"
+        },
+        "system": {
+          "name": "System",
+          "description": "Follows your device settings"
+        }
+      }
+    },
+    "password": {
+      "title": "Change Password",
+      "description": "Update your account password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "currentPasswordPlaceholder": "Enter your current password",
+      "newPasswordPlaceholder": "Enter your new password",
+      "confirmPasswordPlaceholder": "Confirm your new password",
+      "passwordRequirements": "Minimum 8 characters, include uppercase, lowercase, numbers and special characters",
+      "updateButton": "Update password",
+      "updating": "Updating...",
+      "changeButton": "Change password",
+      "changing": "Changing...",
+      "successTitle": "Password updated!",
+      "successMessage": "Your password has been changed successfully.",
+      "setPasswordTitle": "Set your password",
+      "setPasswordDescription": "Set a new password for your account",
+      "newPasswordPlaceholderReset": "Enter new password",
+      "repeatPasswordPlaceholder": "Repeat password",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up"
+    },
+    "tabs": {
+      "password": "Password",
+      "theme": "Theme",
+      "language": "Language",
+      "settings": "Settings"
+    },
+    "dashboard": {
+      "tabs": {
+        "learningTopics": "Learning topics",
+        "active": "Active",
+        "addNewTopic": "Add new topic"
+      },
+      "filters": {
+        "all": "All",
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard"
+      },
+      "stats": {
+        "vocabulary": "Vocabulary",
+        "wordsLearned": "Words learned",
+        "learned": "learned",
+        "total": "total",
+        "exams": "Exams",
+        "examsCompleted": "Exams completed",
+        "completed": "completed"
+      },
+      "roadmap": {
+        "completed": "Completed",
+        "inProgress": "In Progress",
+        "pending": "Pending",
+        "deleteTitle": "Delete Learning Path",
+        "deleteConfirm": "Are you sure you want to delete the learning path",
+        "deleteWarning": "Warning",
+        "deleteWarningText": "This action will permanently delete the entire learning path and all progress will be lost",
+        "deleteButton": "Delete",
+        "cancelButton": "Cancel",
+        "subscribeButton": "Subscribe",
+        "subscribing": "Subscribing...",
+        "learningContent": "Learning content",
+        "evaluationExam": "Evaluation exam",
+        "noName": "Unnamed roadmap"
+      },
+      "errors": {
+        "noAccessToken": "Access token not found",
+        "loadTopicsError": "Error loading available topics",
+        "subscribeError": "Error subscribing to topic",
+        "removeTopicError": "Error removing topic",
+        "loadRoadmapsError": "Error loading roadmaps",
+        "deleteRoadmapError": "Error deleting roadmap",
+        "changeRoadmapError": "Error changing roadmap",
+        "subscribeRoadmapError": "Error subscribing to roadmap",
+        "loadRelatedRoadmapsError": "Error loading related roadmaps"
+      },
+      "achievements": {
+        "dedication": "Dedication",
+        "perfectionist": "Perfectionist"
+      }
+    }
+  },
+  "profile": {
+    "title": "My Profile",
+    "description": "Customize your learning experience and configure your preferences",
+    "backToDashboard": "Back to Dashboard"
+  },
+  "auth": {
+    "steps": {
+      "identity": {
+        "title": "Identification",
+        "description": "First, tell us who you are",
+        "fullName": "Full Name",
+        "email": "Email",
+        "phone": "Phone"
+      }
+    }
+  },
+  "registerSection": {
+    "title": "Your learning,",
+    "subtitle": "your way",
+    "description1": "We want to get to know you a bit so that Vocaria adapts to you.",
+    "description2": "Choose how you want to be spoken to, what topics you prefer and the difficulty that suits you best."
+  },
+  "home": {
+    "hero": {
+      "badge": "PERSONALIZED MICROLEARNING ON WHATSAPP",
+      "title": "Learn what matters, without wasting time searching.",
+      "description": "Receive brief words and concepts, with clear examples adapted to your style. Everything in short messages, without new apps and without extra effort.",
+      "cta": "Start now for free"
+    },
+    "benefits": {
+      "title": "Learn without pressure,",
+      "subtitle": "just brief and clear messages",
+      "description": "Vocaria is made for curious people who want to learn every day in a practical way, without new apps and without wasting time.",
+      "items": {
+        "personalized": {
+          "title": "100% Personalized",
+          "description": "AI learns your level, interests and objectives. Each lesson is unique to you, not generic content."
+        },
+        "natural": {
+          "title": "Natural Messages",
+          "description": "Real conversations, not robotic exercises. Learn as you would actually speak in real life."
+        },
+        "micro": {
+          "title": "Daily Micro-Lessons",
+          "description": "3-5 minutes a day. Enough to progress, so short that you'll always have time."
+        },
+        "repetition": {
+          "title": "Smart Repetition",
+          "description": "The system detects what you forget and reinforces it automatically. Scientific learning without effort"
+        }
+      }
+    },
+    "faq": {
+      "badge": "Frequently Asked Questions",
+      "title": "Solve your doubts",
+      "subtitle": "Frequently Asked Questions",
+      "description": "Learn without leaving your favorite messaging app. Vocaria allows you to consume and manage content directly from WhatsApp: simple, fast and without distractions. Everything in one place, with the security and support you need.",
+      "items": {
+        "what": {
+          "title": "What is Vocaria?",
+          "content": "Vocaria is a digital platform that offers a brief explanation of Vocaria's main service, for example: \"voice and artificial intelligence-based business communication solutions\"."
+        },
+        "register": {
+          "title": "Do I need to register to use Vocaria?",
+          "content": "Yes, it is necessary to create an account to access all functionalities."
+        },
+        "devices": {
+          "title": "Can I use Vocaria from any device?",
+          "content": "Yes, you can access Vocaria from any device with an Internet connection."
+        },
+        "cancel": {
+          "title": "Can I cancel my account?",
+          "content": "You can cancel your account at any time from your profile settings."
+        }
+      }
+    },
+    "testimonials": {
+      "badge": "Testimonials",
+      "title": "What our users say",
+      "subtitle": ", real people with real results.",
+      "description": "Thousands of people are already learning intelligently with Vocaria. Discover how it's transforming their way of acquiring knowledge.",
+      "items": {
+        "carlos1": {
+          "name": "Carlos González",
+          "role": "Entrepreneur",
+          "testimonial": "Vocaria changed my way of learning. Now I understand marketing concepts that seemed impossible to me before, all from WhatsApp and in minutes."
+        },
+        "carlos2": {
+          "name": "Carlos Rodríguez",
+          "role": "Business Student",
+          "testimonial": "The best thing is that I can learn while I'm on the subway. The concepts arrive just when I need them and are super clear."
+        },
+        "ana": {
+          "name": "Ana Martínez",
+          "role": "Sales Professional",
+          "testimonial": "Incredible how something so simple can be so effective. Now I handle terms that I didn't understand before and my team notices."
+        }
+      }
+    },
+    "learning": {
+      "items": {
+        "churn": {
+          "question": "What does **churn rate** mean in sales?",
+          "answer": "It's the rate of customers who stop using your service in a period. Measuring it helps identify customer churn."
+        },
+        "benchmark": {
+          "question": "What is a **benchmark**?",
+          "answer": "It's comparing your performance with that of reference companies in your sector to find improvements."
+        },
+        "cta": {
+          "question": "Give me an example of **call to action**",
+          "answer": "A CTA is a phrase that invites action. Example: \"**Sign up for free today**\" or \"**Buy now and get 10% discount**\"."
+        }
+      }
+    },
+    "instructions": {
+      "title": "Learn in 3 simple steps,",
+      "subtitle": "without new apps or complications.",
+      "items": {
+        "register": {
+          "title": "Register in seconds",
+          "description": "Leave your name, email and WhatsApp. That's it."
+        },
+        "personalize": {
+          "title": "Personalize your experience",
+          "description": "Choose what topics you want to learn, how you prefer your bot to talk to you and how often to receive messages."
+        },
+        "learn": {
+          "title": "Learn directly on WhatsApp",
+          "description": "Receive clear concepts, examples and practical reminders in your favorite chat."
+        }
+      }
+    },
+    "moreBenefits": {
+      "items": {
+        "access": {
+          "title": "Easy access:",
+          "description": "Everything arrives directly to your WhatsApp."
+        },
+        "fast": {
+          "title": "Fast learning:",
+          "description": "Concepts in minutes, not hours."
+        },
+        "personalized": {
+          "title": "Personalized content:",
+          "description": "According to your interests and style."
+        },
+        "reminders": {
+          "title": "Automatic reminders:",
+          "description": "So you don't lose consistency."
+        }
+      }
     }
   }
 }

@@ -11,18 +11,23 @@ export function AchievementsCard({ roadmaps }: AchievementsCardProps) {
     0,
   );
   const learnedWords = roadmaps.reduce(
-    (sum, roadmap) => 
-      sum + roadmap.units.filter(unit => unit.word_info?.progress_state === "learned").length,
+    (sum, roadmap) =>
+      sum +
+      roadmap.units.filter(
+        (unit) => unit.word_info?.progress_state === "learned",
+      ).length,
     0,
   );
   const totalExams = roadmaps.reduce(
-    (sum, roadmap) => 
-      sum + roadmap.units.filter(unit => unit.exam_id !== null).length,
+    (sum, roadmap) =>
+      sum + roadmap.units.filter((unit) => unit.exam_id !== null).length,
     0,
   );
   const completedExams = roadmaps.reduce(
-    (sum, roadmap) => 
-      sum + roadmap.units.filter(unit => unit.exam_info?.is_completed === true).length,
+    (sum, roadmap) =>
+      sum +
+      roadmap.units.filter((unit) => unit.exam_info?.is_completed === true)
+        .length,
     0,
   );
   const totalRoadmaps = roadmaps.length;

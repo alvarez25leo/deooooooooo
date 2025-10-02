@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Roadmap } from "../interfaces/roadmap";
 
 interface DetailedStatsProps {
@@ -5,6 +6,8 @@ interface DetailedStatsProps {
 }
 
 export function DetailedStats({ roadmaps }: DetailedStatsProps) {
+  const t = useTranslations();
+
   const totalWords = roadmaps.reduce((sum, roadmap) => {
     return sum + roadmap.units.filter((unit) => unit.word_info).length;
   }, 0);
@@ -38,14 +41,14 @@ export function DetailedStats({ roadmaps }: DetailedStatsProps) {
       <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-            Vocabulario
+            {t("dashboard.stats.vocabulary")}
           </h3>
           <div className="text-2xl">📝</div>
         </div>
         <div className="mb-4">
           <div className="flex justify-between items-center mb-2">
             <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              Palabras aprendidas
+              {t("dashboard.stats.wordsLearned")}
             </span>
             <span className="text-sm font-bold text-gray-900 dark:text-white">
               {wordsProgress.toFixed(1)}%
@@ -58,8 +61,12 @@ export function DetailedStats({ roadmaps }: DetailedStatsProps) {
             />
           </div>
           <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
-            <span>{learnedWords} aprendidas</span>
-            <span>{totalWords} total</span>
+            <span>
+              {learnedWords} {t("settings.dashboard.stats.learned")}
+            </span>
+            <span>
+              {totalWords} {t("dashboard.stats.total")}
+            </span>
           </div>
         </div>
       </div>
@@ -68,14 +75,14 @@ export function DetailedStats({ roadmaps }: DetailedStatsProps) {
       <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-            Exámenes
+            {t("dashboard.stats.exams")}
           </h3>
           <div className="text-2xl">🎯</div>
         </div>
         <div className="mb-4">
           <div className="flex justify-between items-center mb-2">
             <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              Exámenes completados
+              {t("dashboard.stats.examsCompleted")}
             </span>
             <span className="text-sm font-bold text-gray-900 dark:text-white">
               {examsProgress.toFixed(1)}%
@@ -88,8 +95,12 @@ export function DetailedStats({ roadmaps }: DetailedStatsProps) {
             />
           </div>
           <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
-            <span>{completedExams} completados</span>
-            <span>{totalExams} total</span>
+            <span>
+              {completedExams} {t("dashboard.stats.completed")}
+            </span>
+            <span>
+              {totalExams} {t("dashboard.stats.total")}
+            </span>
           </div>
         </div>
       </div>

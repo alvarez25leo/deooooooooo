@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 
 import { useDashboard } from "@/features/dashboard/hooks/useDashboard";
 import { useRelatedRoadmaps } from "@/features/dashboard/hooks/useRelatedRoadmaps";
@@ -16,12 +17,16 @@ import {
   AddTopicModal,
   StreaksCard,
 } from "@/features/dashboard/components";
-import { getUserTopics, changeUserRoadmap } from "@/features/dashboard/services/roadmaps";
+import {
+  getUserTopics,
+  changeUserRoadmap,
+} from "@/features/dashboard/services/roadmaps";
 import { UserTopic } from "@/features/dashboard/interfaces/topic";
 import { CookiesClient } from "@/infrastructure/cookies/cookies.client";
 import { CookiesKey } from "@/infrastructure/cookies/cookie-keys";
 
 export default function Dashboard() {
+  const t = useTranslations("dashboard");
   const [topics, setTopics] = useState<UserTopic[]>([]);
   const [selectedTopicId, setSelectedTopicId] = useState<number | null>(null);
   const [topicsLoading, setTopicsLoading] = useState(true);
@@ -31,7 +36,9 @@ export default function Dashboard() {
   >("my-roadmaps");
   const [isAddTopicModalOpen, setIsAddTopicModalOpen] = useState(false);
   const [isChangingRoadmap, setIsChangingRoadmap] = useState(false);
-  const [roadmapChangeError, setRoadmapChangeError] = useState<string | null>(null);
+  const [roadmapChangeError, setRoadmapChangeError] = useState<string | null>(
+    null,
+  );
 
   // Fetch topics on mount
   useEffect(() => {
@@ -41,9 +48,7 @@ export default function Dashboard() {
         const token = CookiesClient.get(CookiesKey.AccessToken);
 
         if (!token) {
-          setTopicsError(
-            "No se encontró el token de acceso. Por favor, inicia sesión nuevamente.",
-          );
+          setTopicsError(t("errors.noAccessToken"));
           return;
         }
 
@@ -60,13 +65,11 @@ export default function Dashboard() {
           );
           setSelectedTopicId(firstTopicId);
         } else {
-          setTopicsError("No se encontraron temas disponibles");
+          setTopicsError(t("errors.noTopicsFound"));
         }
       } catch (err) {
         console.error("Error fetching topics:", err);
-        setTopicsError(
-          "Error al cargar los temas. Por favor, intenta nuevamente.",
-        );
+        setTopicsError(t("errors.loadTopicsGeneric"));
       } finally {
         setTopicsLoading(false);
       }
@@ -139,25 +142,25 @@ export default function Dashboard() {
     try {
       setIsChangingRoadmap(true);
       setRoadmapChangeError(null);
-      
+
       const token = CookiesClient.get(CookiesKey.AccessToken);
-      
+
       if (!token) {
-        setRoadmapChangeError("No se encontró el token de acceso. Por favor, inicia sesión nuevamente.");
+        setRoadmapChangeError(t("errors.noAccessToken"));
         return;
       }
 
       const response = await changeUserRoadmap(token, roadmapId);
-      
+
       if (response.success) {
         // Refetch roadmaps to get updated data including new current_roadmap_id
         await refetch();
       } else {
-        setRoadmapChangeError(response.error || "Error al cambiar la ruta de aprendizaje");
+        setRoadmapChangeError(response.error || t("errors.changeRoadmapError"));
       }
     } catch (error) {
       console.error("Error changing roadmap:", error);
-      setRoadmapChangeError("Error inesperado al cambiar la ruta de aprendizaje");
+      setRoadmapChangeError(t("errors.changeRoadmapGeneric"));
     } finally {
       setIsChangingRoadmap(false);
     }
@@ -203,7 +206,7 @@ export default function Dashboard() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-6 text-center">
               <div className="text-red-600 dark:text-red-400 text-lg font-semibold mb-2">
-                Error al cargar los temas
+                {t("errors.loadTopicsError")}
               </div>
               <div className="text-red-500 dark:text-red-300">
                 {topicsError}
@@ -212,7 +215,7 @@ export default function Dashboard() {
                 className="mt-4 bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
                 onClick={() => window.location.reload()}
               >
-                Reintentar
+                {t("retry")}
               </button>
             </div>
           </div>
@@ -229,14 +232,14 @@ export default function Dashboard() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-6 text-center">
               <div className="text-red-600 dark:text-red-400 text-lg font-semibold mb-2">
-                Error al cargar el dashboard
+                {t("error")}
               </div>
               <div className="text-red-500 dark:text-red-300">{error}</div>
               <button
                 className="mt-4 bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
                 onClick={refetch}
               >
-                Reintentar
+                {t("retry")}
               </button>
             </div>
           </div>
@@ -255,11 +258,9 @@ export default function Dashboard() {
           {/* Page Title */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-              Mi Dashboard de Aprendizaje
+              {t("title")}
             </h1>
-            <p className="text-gray-600 dark:text-gray-400">
-              Continúa tu viaje de aprendizaje con estos roadmaps personalizados
-            </p>
+            <p className="text-gray-600 dark:text-gray-400">{t("subtitle")}</p>
           </div>
 
           {/* Topic Tabs o Estado Vacío */}
@@ -277,12 +278,10 @@ export default function Dashboard() {
                   <div className="max-w-md mx-auto">
                     <div className="text-6xl mb-4">📚</div>
                     <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                      No tienes tópicos seleccionados
+                      {t("emptyStates.noTopics.title")}
                     </h3>
                     <p className="text-gray-600 dark:text-gray-400 mb-6">
-                      Comienza tu viaje de aprendizaje agregando tu primer
-                      tópico. Elige entre una variedad de temas tecnológicos y
-                      empieza a aprender hoy mismo.
+                      {t("emptyStates.noTopics.description")}
                     </p>
                     <button
                       onClick={handleAddTopicClick}
@@ -301,7 +300,7 @@ export default function Dashboard() {
                           d="M12 4v16m8-8H4"
                         />
                       </svg>
-                      Agregar mi primer tópico
+                      {t("emptyStates.noTopics.button")}
                     </button>
                   </div>
                 </div>
@@ -340,13 +339,21 @@ export default function Dashboard() {
               <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4">
                 <div className="flex items-center">
                   <div className="flex-shrink-0">
-                    <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                    <svg
+                      className="h-5 w-5 text-red-400"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                        clipRule="evenodd"
+                      />
                     </svg>
                   </div>
                   <div className="ml-3">
                     <h3 className="text-sm font-medium text-red-800 dark:text-red-200">
-                      Error al cambiar ruta
+                      {t("changeRoadmap.errorTitle")}
                     </h3>
                     <div className="mt-2 text-sm text-red-700 dark:text-red-300">
                       {roadmapChangeError}
@@ -358,9 +365,19 @@ export default function Dashboard() {
                         onClick={() => setRoadmapChangeError(null)}
                         className="inline-flex bg-red-50 dark:bg-red-900/20 rounded-md p-1.5 text-red-500 hover:bg-red-100 dark:hover:bg-red-900/40 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-red-50 dark:focus:ring-offset-red-900/20 focus:ring-red-600"
                       >
-                        <span className="sr-only">Dismiss</span>
-                        <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
-                          <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                        <span className="sr-only">
+                          {t("changeRoadmap.dismiss")}
+                        </span>
+                        <svg
+                          className="h-3 w-3"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                            clipRule="evenodd"
+                          />
                         </svg>
                       </button>
                     </div>
@@ -371,7 +388,7 @@ export default function Dashboard() {
           )}
 
           <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-            Mis Rutas de Aprendizaje
+            {t("sections.myLearningPaths")}
           </h4>
           {/* Tabs */}
           {roadmaps.length > 0 && (
@@ -386,7 +403,7 @@ export default function Dashboard() {
                     }`}
                     onClick={() => handleTabChange("my-roadmaps")}
                   >
-                    Mis Rutas
+                    {t("tabs.myRoadmaps")}
                   </button>
                   <button
                     className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
@@ -396,7 +413,7 @@ export default function Dashboard() {
                     }`}
                     onClick={() => handleTabChange("related-roadmaps")}
                   >
-                    Otras Rutas
+                    {t("tabs.otherRoadmaps")}
                   </button>
                 </nav>
               </div>
@@ -435,10 +452,10 @@ export default function Dashboard() {
                       🔍
                     </div>
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                      No se encontraron roadmaps
+                      {t("emptyStates.noRoadmaps.title")}
                     </h3>
                     <p className="text-gray-600 dark:text-gray-400">
-                      No hay roadmaps que coincidan con el filtro seleccionado.
+                      {t("emptyStates.noRoadmaps.description")}
                     </p>
                   </div>
                 </div>
@@ -454,11 +471,10 @@ export default function Dashboard() {
                           📚
                         </div>
                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                          No tienes roadmaps disponibles
+                          {t("emptyStates.noRoadmapsAvailable.title")}
                         </h3>
                         <p className="text-gray-600 dark:text-gray-400">
-                          No se pudieron cargar los roadmaps disponibles. Por
-                          favor, intenta nuevamente.
+                          {t("emptyStates.noRoadmapsAvailable.description")}
                         </p>
                       </div>
                     </div>
@@ -470,11 +486,10 @@ export default function Dashboard() {
                             🎯
                           </div>
                           <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                            Roadmaps Disponibles
+                            {t("sections.availableRoadmaps")}
                           </h3>
                           <p className="text-gray-600 dark:text-gray-400">
-                            Explora y suscríbete a los roadmaps disponibles para
-                            comenzar tu viaje de aprendizaje
+                            {t("sections.availableRoadmapsDescription")}
                           </p>
                         </div>
                       </div>
@@ -495,11 +510,10 @@ export default function Dashboard() {
                           📚
                         </div>
                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                          No hay roadmaps disponibles
+                          {t("emptyStates.noRoadmapsAvailable.title")}
                         </h3>
                         <p className="text-gray-600 dark:text-gray-400">
-                          No se encontraron roadmaps disponibles para este
-                          tópico.
+                          {t("emptyStates.noRoadmapsAvailable.description")}
                         </p>
                       </div>
                     </div>
@@ -519,7 +533,7 @@ export default function Dashboard() {
                       ⚠️
                     </div>
                     <h3 className="text-xl font-semibold text-red-900 dark:text-red-100 mb-2">
-                      Error al cargar roadmaps relacionados
+                      {t("errors.loadRelatedRoadmapsError")}
                     </h3>
                     <p className="text-red-700 dark:text-red-300">
                       {relatedError}
@@ -543,11 +557,10 @@ export default function Dashboard() {
                       🔍
                     </div>
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                      No hay roadmaps relacionados
+                      {t("emptyStates.noRelatedRoadmaps.title")}
                     </h3>
                     <p className="text-gray-600 dark:text-gray-400">
-                      No se encontraron roadmaps relacionados con tus temas de
-                      interés.
+                      {t("emptyStates.noRelatedRoadmaps.description")}
                     </p>
                   </div>
                 </div>

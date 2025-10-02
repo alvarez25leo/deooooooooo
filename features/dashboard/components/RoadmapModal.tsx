@@ -6,6 +6,7 @@ import { Roadmap, Unit } from "../interfaces/roadmap";
 
 import ArrowRightIcon from "@/common/icons/arrows/ArrowRightIcon";
 import ArrowDownIcon from "@/common/icons/arrows/ArrowDownIcon";
+import LockIcon from "@/common/icons/lock/LockIcon";
 
 interface RoadmapModalProps {
   isOpen: boolean;
@@ -20,7 +21,12 @@ export default function RoadmapModal({
 }: RoadmapModalProps) {
   const [expandedUnits, setExpandedUnits] = useState<Set<number>>(new Set());
 
-  const toggleUnitExpansion = (unitId: number) => {
+  const toggleUnitExpansion = (unitId: number, unit: Unit) => {
+    // No permitir expansión si la unidad está pendiente
+    if (unit.completion_percentage === 0 && !unit.is_completed) {
+      return;
+    }
+
     setExpandedUnits((prev) => {
       const newSet = new Set(prev);
 
@@ -40,12 +46,8 @@ export default function RoadmapModal({
     if (unit.completion_percentage > 0) {
       return <span className="text-lg">🔄</span>;
     }
-    // Determine if it's a learning topic or exam
-    if (unit.exam_info) {
-      return <span className="text-lg">📝</span>; // Exam emoji
-    }
-
-    return <span className="text-lg">📚</span>; // Learning topic emoji
+    // Para unidades pendientes, mostrar candado
+    return <LockIcon fill="#9CA3AF" />;
   };
 
   const getUnitStatusColor = (unit: Unit) => {
@@ -56,7 +58,7 @@ export default function RoadmapModal({
       return "border-blue-200 bg-blue-50";
     }
 
-    return "border-orange-200 bg-orange-50";
+    return "border-gray-200 bg-gray-50";
   };
 
   const getUnitStatusText = (unit: Unit) => {
@@ -78,7 +80,7 @@ export default function RoadmapModal({
       return "text-blue-700";
     }
 
-    return "text-orange-600";
+    return "text-gray-600";
   };
 
   const capitalizeText = (text: string) => {
@@ -125,8 +127,15 @@ export default function RoadmapModal({
                         className={`rounded-lg border ${getUnitStatusColor(unit)} transition-all duration-200 hover:shadow-sm`}
                       >
                         <div
-                          className="flex items-center gap-3 p-3 cursor-pointer"
-                          onClick={() => toggleUnitExpansion(unit.unit_id)}
+                          className={`flex items-center gap-3 p-3 ${
+                            unit.completion_percentage === 0 &&
+                            !unit.is_completed
+                              ? "cursor-not-allowed opacity-75"
+                              : "cursor-pointer"
+                          }`}
+                          onClick={() =>
+                            toggleUnitExpansion(unit.unit_id, unit)
+                          }
                         >
                           <div className="flex-shrink-0">
                             {getUnitStatusIcon(unit)}
@@ -186,7 +195,10 @@ export default function RoadmapModal({
                           </div>
 
                           <div className="flex-shrink-0">
-                            {isExpanded ? (
+                            {unit.completion_percentage === 0 &&
+                            !unit.is_completed ? (
+                              <LockIcon fill="#9CA3AF" />
+                            ) : isExpanded ? (
                               <ArrowDownIcon fill="#9CA3AF" />
                             ) : (
                               <ArrowRightIcon fill="#9CA3AF" />

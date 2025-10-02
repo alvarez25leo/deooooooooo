@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 import { Roadmap } from "../interfaces/roadmap";
 
@@ -12,22 +13,23 @@ export function DifficultyFilter({
   onFilterChange,
 }: DifficultyFilterProps) {
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>("all");
+  const t = useTranslations();
 
   const difficulties = [
-    { key: "all", label: "Todos", count: roadmaps.length },
+    { key: "all", label: t("dashboard.filters.all"), count: roadmaps.length },
     {
       key: "easy",
-      label: "Fácil",
+      label: t("dashboard.filters.easy"),
       count: roadmaps.filter((r) => r.difficulty === "easy").length,
     },
     {
       key: "medium",
-      label: "Medio",
+      label: t("dashboard.filters.medium"),
       count: roadmaps.filter((r) => r.difficulty === "medium").length,
     },
     {
       key: "hard",
-      label: "Difícil",
+      label: t("dashboard.filters.hard"),
       count: roadmaps.filter((r) => r.difficulty === "hard").length,
     },
   ];

@@ -10,6 +10,7 @@ import AuthModal from "@/features/auth/components/modals/AuthModal";
 import UserMenu from "@/components/layout/UserMenu";
 import { useUser } from "@/contexts/UserContext";
 import { useAuthGate } from "@/features/auth/hooks/useAuthGate";
+import LanguageDropdown from "@/components/language/LanguageDropdown";
 
 interface Props {
   className?: string;
@@ -47,13 +48,16 @@ export default function Header({ className }: Props) {
         {isAuthenticated ? (
           <UserMenu user={user} locale={locale} />
         ) : (
-          <CTAButton
-            text="Iniciar sesión"
-            onPress={() => {
-              setAuthStep(null);
-              openLogin();
-            }}
-          />
+          <div className="flex items-center gap-3">
+            <LanguageDropdown />
+            <CTAButton
+              text="Iniciar sesión"
+              onPress={() => {
+                setAuthStep(null);
+                openLogin();
+              }}
+            />
+          </div>
         )}
       </div>
 

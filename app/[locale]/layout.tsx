@@ -1,6 +1,7 @@
 import "@/styles/globals.css";
 import { Metadata, Viewport } from "next";
 import clsx from "clsx";
+import { getMessages } from "next-intl/server";
 
 import { Providers } from "./providers";
 
@@ -37,6 +38,7 @@ export default async function RootLayout({
   params,
 }: RootLayoutProps) {
   const { locale } = await params;
+  const messages = await getMessages();
 
   return (
     <html suppressHydrationWarning lang={locale}>
@@ -50,7 +52,11 @@ export default async function RootLayout({
           fontCairo.variable,
         )}
       >
-        <Providers themeProps={{ attribute: "class", defaultTheme: "light" }}>
+        <Providers
+          themeProps={{ attribute: "class", defaultTheme: "light" }}
+          locale={locale}
+          messages={messages}
+        >
           {children}
         </Providers>
       </body>

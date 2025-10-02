@@ -3,6 +3,7 @@
 import { Tabs, Tab } from "@heroui/tabs";
 import { Chip } from "@heroui/chip";
 import { Button } from "@heroui/button";
+import { useTranslations } from "next-intl";
 import { UserTopic } from "../interfaces/topic";
 
 interface TopicTabsProps {
@@ -18,12 +19,14 @@ export function TopicTabs({
   onTopicChange,
   onAddTopicClick,
 }: TopicTabsProps) {
+  const t = useTranslations();
+
   return (
     <div className="w-full mb-8">
       <div className="flex items-center gap-4">
         <div className="flex-1">
           <Tabs
-            aria-label="Temas de aprendizaje"
+            aria-label={t("settings.dashboard.tabs.learningTopics")}
             selectedKey={selectedTopicId.toString()}
             onSelectionChange={(key) => onTopicChange(Number(key))}
             variant="underlined"
@@ -48,7 +51,7 @@ export function TopicTabs({
                         variant="flat"
                         className="ml-2 bg-primary/10 text-primary border-primary/20"
                       >
-                        Activo
+                        {t("settings.dashboard.tabs.active")}
                       </Chip>
                     )}
                   </div>
@@ -63,7 +66,7 @@ export function TopicTabs({
           size="md"
           onClick={onAddTopicClick}
           className="min-w-10 h-10 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
-          aria-label="Agregar nuevo tópico"
+          aria-label={t("settings.dashboard.tabs.addNewTopic")}
         >
           <svg
             className="w-5 h-5"

@@ -12,8 +12,11 @@ export interface UserTopicsResponse {
 export interface Topic {
   topic_id: number;
   name: string;
+  created_by?: number | null;
   description?: string;
+  users_joined?: number;
   image_url?: string;
+  // Legacy field for backward compatibility
   user_count?: number;
 }
 

@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 import StepperHeader from "./StepperHeader";
 import StepRegisterError from "./StepRegisterError";
 
@@ -21,6 +23,8 @@ export default function StepIdentity({
   errorApi,
   error,
 }: StepIdentityProps) {
+  const t = useTranslations("auth.steps.identity");
+
   const clearFieldError = (field: string) => {
     if (formik.errors[field]) {
       formik.setFieldError(field, undefined);
@@ -30,12 +34,12 @@ export default function StepIdentity({
   return (
     <>
       <StepperHeader
-        description="Primero, cuéntanos quién eres"
+        description={t("description")}
         descriptionClassName={origin === "footer" ? "text-white" : ""}
         showStepDots={origin === "footer" ? false : true}
         stepDotCurrent={1}
         stepDotTotal={4}
-        title="Identificación"
+        title={t("title")}
         titleClassName={origin === "footer" ? "text-white" : ""}
       />
       <div className="flex flex-col gap-2">
@@ -59,7 +63,7 @@ export default function StepIdentity({
           <CustomInput
             isError={!!formik.errors.fullName && formik.touched.fullName}
             name="fullName"
-            placeholder="Nombre Completo"
+            placeholder={t("fullName")}
             theme={origin === "footer" ? "secondary" : "primary"}
             value={formik.values.fullName}
             onChange={formik.handleChange}
@@ -70,7 +74,7 @@ export default function StepIdentity({
               (!!formik.errors.email && formik.touched.email) || errorEmail
             }
             name="email"
-            placeholder="Correo electrónico"
+            placeholder={t("email")}
             theme={origin === "footer" ? "secondary" : "primary"}
             value={formik.values.email}
             onChange={formik.handleChange}

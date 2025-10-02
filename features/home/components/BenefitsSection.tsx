@@ -1,34 +1,32 @@
 import * as React from "react";
+import { useTranslations } from "next-intl";
 
 import HeadlineRise from "@/components/animations/HeadlineRise";
 
 export default function BenefitsSection() {
+  const t = useTranslations("home.benefits");
   const benefits = [
     {
-      title: "100% Personalizado",
-      description:
-        "La IA aprende tu nivel, intereses y objetivos. Cada lección es única para ti, no contenido genérico.",
+      title: t("items.personalized.title"),
+      description: t("items.personalized.description"),
       icon: "🧠",
       gradient: "from-purple-500 to-primary",
     },
     {
-      title: "Mensajes Naturales",
-      description:
-        "Conversaciones reales, no ejercicios robóticos. Aprende como realmente hablarías en la vida real.",
+      title: t("items.natural.title"),
+      description: t("items.natural.description"),
       icon: "💬",
       gradient: "from-purple-500 to-primary",
     },
     {
-      title: "Micro-Lecciones Diarias",
-      description:
-        "3-5 minutos al día. Suficiente para progresar, tan corto que siempre tendrás tiempo.",
+      title: t("items.micro.title"),
+      description: t("items.micro.description"),
       icon: "⚡",
       gradient: "from-purple-500 to-primary",
     },
     {
-      title: "Repetición Inteligente",
-      description:
-        "El sistema detecta lo que olvidas y lo refuerza automáticamente. Aprendizaje científico sin esfuerzo",
+      title: t("items.repetition.title"),
+      description: t("items.repetition.description"),
       icon: "📱",
       gradient: "from-purple-500 to-primary",
     },
@@ -39,19 +37,13 @@ export default function BenefitsSection() {
       <div className="flex items-end gap-10 md:gap-30 flex-col md:flex-row">
         <div className="text-5xl flex-1">
           <HeadlineRise from="left">
-            <span className="font-bold">Aprende sin presión,</span>
-            <span className="font-extralight">
-              solo mensajes breves y claros
-            </span>
+            <span className="font-bold">{t("title")}</span>
+            <span className="font-extralight">{t("subtitle")}</span>
           </HeadlineRise>
         </div>
         <div className="font-semibold text-xl flex-1">
           <HeadlineRise from="right">
-            <div className="md:pl-30 text-justify">
-              Vocaria está hecho para personas curiosas que quieren aprender
-              todos los días de manera práctica, sin apps nuevas y sin perder
-              tiempo.
-            </div>
+            <div className="md:pl-30 text-justify">{t("description")}</div>
           </HeadlineRise>
         </div>
       </div>
@@ -59,9 +51,14 @@ export default function BenefitsSection() {
         {benefits.map((benefit, idx) => {
           const IconComponent = benefit.icon;
           return (
-            <div key={idx} className="flex flex-1 flex-row md:flex-col gap-4 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-4 border border-gray-200 dark:border-gray-700 w-full h-full auto-rows-fr">
+            <div
+              key={idx}
+              className="flex flex-1 flex-row md:flex-col gap-4 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-4 border border-gray-200 dark:border-gray-700 w-full h-full auto-rows-fr"
+            >
               {/* Icono con gradiente */}
-              <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${benefit.gradient} p-3 shadow-md ring-4 ring-white/40`}> 
+              <div
+                className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${benefit.gradient} p-3 shadow-md ring-4 ring-white/40`}
+              >
                 {IconComponent && (
                   <span className="w-full h-full text-white flex items-center justify-center text-2xl">
                     {IconComponent}
@@ -70,11 +67,15 @@ export default function BenefitsSection() {
               </div>
               {/* Contenido */}
               <HeadlineRise from="up">
-              <div className="flex flex-1 flex-col gap-4">
-                <div className="font-bold text-xl">{benefit.title}</div>
-                <div className={`h-1 w-12 bg-gradient-to-r ${benefit.gradient} rounded-full`}></div>
-                <p className="text-sm text-justify text-gray-700">{benefit.description}</p>
-              </div>
+                <div className="flex flex-1 flex-col gap-4">
+                  <div className="font-bold text-xl">{benefit.title}</div>
+                  <div
+                    className={`h-1 w-12 bg-gradient-to-r ${benefit.gradient} rounded-full`}
+                  ></div>
+                  <p className="text-sm text-justify text-gray-700">
+                    {benefit.description}
+                  </p>
+                </div>
               </HeadlineRise>
             </div>
           );

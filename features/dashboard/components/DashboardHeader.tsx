@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 
 import VocariaLogoShort from "@/common/svgs/logo/VocariaLogoShort";
 import UserMenu from "@/components/layout/UserMenu";
@@ -12,10 +13,11 @@ interface DashboardHeaderProps {
 
 export function DashboardHeader({ className }: DashboardHeaderProps) {
   const router = useRouter();
+  const { locale } = useParams() as { locale: string };
   const { user } = useUser();
 
   const handleShowHome = () => {
-    router.push("/");
+    router.push(`/${locale}`);
   };
 
   return (
@@ -33,7 +35,7 @@ export function DashboardHeader({ className }: DashboardHeaderProps) {
 
           {/* User Actions */}
           <div className="flex items-center">
-            <UserMenu user={user} locale="es" />
+            <UserMenu user={user} locale={locale} />
           </div>
         </div>
       </div>

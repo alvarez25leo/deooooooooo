@@ -15,6 +15,10 @@ import {
   ForgotPasswordPayload,
   ForgotPasswordResponse,
 } from "@/features/ResetPassword/interfaces/forgotPassword";
+import {
+  ChangePasswordWithCurrentPayload,
+  ChangePasswordWithCurrentResponse,
+} from "@/features/settings/interfaces/changePasswordWithCurrent";
 
 export async function signInService(payload: SignInPayload) {
   const { data } = await axios.post(`${BASE_URL}/auth/login`, payload, {
@@ -44,4 +48,15 @@ export async function forgotPasswordService(payload: ForgotPasswordPayload) {
   );
 
   return data as ForgotPasswordResponse;
+}
+
+export async function changePasswordWithCurrentService(
+  payload: ChangePasswordWithCurrentPayload,
+) {
+  const { data } = await api.post<ChangePasswordWithCurrentResponse>(
+    "/auth/change-password-with-current",
+    payload,
+  );
+
+  return data;
 }

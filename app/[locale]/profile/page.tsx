@@ -1,13 +1,15 @@
 "use client";
 
 import { Button } from "@heroui/button";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 import { DashboardHeader } from "@/features/dashboard/components";
 import ProfileSettingsForm from "@/features/profile/components/ProfileSettingsForm";
 
 export default function ProfilePage() {
   const router = useRouter();
+  const t = useTranslations("profile");
 
   const handleBackToDashboard = () => {
     router.push("/dashboard");
@@ -42,18 +44,17 @@ export default function ProfilePage() {
               variant="light"
               onClick={handleBackToDashboard}
             >
-              Volver al Dashboard
+              {t("backToDashboard")}
             </Button>
           </div>
 
           {/* Page Title */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-              Mi Perfil
+              {t("title")}
             </h1>
             <p className="text-gray-600 dark:text-gray-400">
-              Personaliza tu experiencia de aprendizaje y configura tus
-              preferencias
+              {t("description")}
             </p>
           </div>
 

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Roadmap } from "../interfaces/roadmap";
 
 interface StatsCardProps {
@@ -5,6 +6,7 @@ interface StatsCardProps {
 }
 
 export function StatsCard({ roadmaps }: StatsCardProps) {
+  const t = useTranslations("dashboard.statsCard");
   const totalRoadmaps = roadmaps.length;
   const totalUnits = roadmaps.reduce(
     (sum, roadmap) => sum + roadmap.total_units,
@@ -28,20 +30,20 @@ export function StatsCard({ roadmaps }: StatsCardProps) {
   return (
     <div className="bg-gradient-to-br from-primary/10 to-purple-600/10 dark:from-primary/20 dark:to-purple-600/20 rounded-xl p-6 border border-primary/20 dark:border-primary/30">
       <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-        Tu Progreso General
+        {t("overallProgress")}
       </h2>
 
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div className="text-center">
           <div className="text-2xl font-bold text-primary">{totalRoadmaps}</div>
           <div className="text-sm text-gray-600 dark:text-gray-400">
-            Roadmaps
+            {t("roadmaps")}
           </div>
         </div>
         <div className="text-center">
           <div className="text-2xl font-bold text-purple-600">{totalUnits}</div>
           <div className="text-sm text-gray-600 dark:text-gray-400">
-            Unidades Totales
+            {t("totalUnits")}
           </div>
         </div>
       </div>
@@ -49,7 +51,7 @@ export function StatsCard({ roadmaps }: StatsCardProps) {
       <div className="mb-4">
         <div className="flex justify-between items-center mb-2">
           <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-            Progreso General
+            {t("generalProgress")}
           </span>
           <span
             className={`text-sm font-bold ${getProgressColor(overallProgress)}`}
@@ -64,8 +66,12 @@ export function StatsCard({ roadmaps }: StatsCardProps) {
           />
         </div>
         <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
-          <span>{completedUnits} completadas</span>
-          <span>{totalUnits} total</span>
+          <span>
+            {completedUnits} {t("completed")}
+          </span>
+          <span>
+            {totalUnits} {t("total")}
+          </span>
         </div>
       </div>
     </div>

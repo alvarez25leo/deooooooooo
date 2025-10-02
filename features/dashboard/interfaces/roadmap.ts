@@ -6,6 +6,8 @@ export interface WordInfo {
   times_sent: number;
   times_omitted: number;
   last_status_at: string | null;
+  word_text?: string;
+  word_meaning?: string;
 }
 
 export interface ExamInfo {
@@ -53,6 +55,8 @@ export interface RoadmapUnit {
   order: number;
   level: number;
   exam_id: number | null;
+  word_text: string;
+  word_meaning: string;
 }
 
 export interface RelatedRoadmap {

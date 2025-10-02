@@ -144,8 +144,8 @@ export default function RoadmapModal({
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between">
                               <h3 className="text-sm font-medium text-gray-900 truncate">
-                                {unit.word_info
-                                  ? capitalizeText(unit.word_info.word)
+                                {unit.word_info?.word_text || unit.word_info?.word
+                                  ? capitalizeText(unit.word_info.word_text || unit.word_info.word)
                                   : `Unidad ${unit.order}`}
                               </h3>
                               <span
@@ -155,12 +155,10 @@ export default function RoadmapModal({
                               </span>
                             </div>
 
-                            {unit.word_info && (
-                              <p className="text-xs text-gray-600 mt-1">
-                                Palabra:{" "}
-                                <span className="font-medium">
-                                  {capitalizeText(unit.word_info.word)}
-                                </span>
+                            {unit.word_info && (unit.word_info.word_meaning  ) && (
+                              <p className="text-xs text-gray-600 mt-1 line-clamp-2">
+                                {unit.word_info.word_meaning || 
+                                  `Significado: ${capitalizeText(unit.word_info?.word_meaning || "")}`}
                               </p>
                             )}
 

@@ -7,6 +7,13 @@ import { subscribeToRoadmap } from "../services/roadmaps";
 import { CookiesClient } from "@/infrastructure/cookies/cookies.client";
 import { CookiesKey } from "@/infrastructure/cookies/cookie-keys";
 
+const capitalizeText = (text: string) => {
+  return text
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+};
+
 interface RelatedRoadmapCardProps {
   roadmap: RelatedRoadmap;
   onSubscribe: (roadmapId: number) => void;
@@ -157,19 +164,21 @@ export function RelatedRoadmapCard({
                               <div className="flex items-center justify-between">
                                 <h3 className="text-sm font-medium text-gray-900">
                                   {unit.exam_id
-                                    ? `Examen ${unit.order}`
-                                    : `Unidad ${unit.order}`}
+                                    ? `Examen ${unit.level}`
+                                    : unit.word_text 
+                                      ? capitalizeText(unit.word_text)
+                                      : `Unidad ${unit.order}`}
                                 </h3>
                                 <span className="text-xs font-medium text-gray-500">
                                   Nivel {unit.level}
                                 </span>
                               </div>
 
-                              <p className="text-xs text-gray-600 mt-1">
-                                {unit.exam_id
-                                  ? "Examen de evaluación"
-                                  : "Contenido de aprendizaje"}
-                              </p>
+                              {unit.word_meaning && (
+                                <p className="text-xs text-gray-600 mt-1 line-clamp-2">
+                                  {unit.word_meaning}
+                                </p>
+                              )}
                             </div>
                           </div>
                         </div>

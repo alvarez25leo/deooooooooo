@@ -20,7 +20,18 @@ export function useUserMenu(locale: string) {
 
   function handleProfileClick() {
     closeUserMenu();
+    router.push(`/${locale}/profile`);
+  }
+
+  function handleDashboardClick() {
+    closeUserMenu();
     router.push(`/${locale}/dashboard`);
+  }
+
+  function handleSettingsClick() {
+    closeUserMenu();
+    // Por ahora redirigimos a profile, pero podrías crear una página de configuración específica
+    router.push(`/${locale}/profile`);
   }
 
   function handleLogout() {
@@ -59,6 +70,8 @@ export function useUserMenu(locale: string) {
     toggleUserMenu,
     closeUserMenu,
     handleProfileClick,
+    handleDashboardClick,
+    handleSettingsClick,
     handleLogout,
     getInitials,
     getDisplayName,

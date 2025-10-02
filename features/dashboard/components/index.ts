@@ -9,3 +9,5 @@ export { DetailedStats } from "./DetailedStats";
 export { DashboardHeader } from "./DashboardHeader";
 export { TopicTabs } from "./TopicTabs";
 export { AddTopicModal } from "./AddTopicModal";
+export { StreaksCard } from "./StreaksCard";
+export { AchievementsCard } from "./AchievementsCard";

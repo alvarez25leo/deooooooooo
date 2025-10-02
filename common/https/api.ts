@@ -118,6 +118,18 @@ export async function delJSON<T = unknown>(
   url: string,
   config?: AxiosRequestConfig,
 ): Promise<T> {
+  // Si la URL empieza con /api/, usar axios directamente sin baseURL
+  if (url.startsWith('/api/')) {
+    const res = await axios.delete<T>(url, {
+      ...config,
+      headers: {
+        ...config?.headers,
+        'Content-Type': 'application/json',
+      },
+    });
+    return res.data;
+  }
+  
   const res = await api.delete<T>(url, config);
 
   return res.data;

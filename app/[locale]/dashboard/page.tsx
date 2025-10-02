@@ -14,6 +14,7 @@ import {
   DashboardHeader,
   TopicTabs,
   AddTopicModal,
+  StreaksCard,
 } from "@/features/dashboard/components";
 import { getUserTopics } from "@/features/dashboard/services/roadmaps";
 import { UserTopic } from "@/features/dashboard/interfaces/topic";
@@ -121,41 +122,13 @@ export default function Dashboard() {
     }
   };
 
-  const handleSubscribe = (roadmapId: number) => {
+  const handleSubscribe = async (roadmapId: number) => {
     // Remover de la lista de roadmaps relacionados
     removeRoadmap(roadmapId);
 
-    // TODO: Cuando el endpoint real esté disponible, aquí se haría la llamada a la API
-    // Por ahora simulamos agregando el roadmap a la lista del usuario
-    const subscribedRoadmap = relatedRoadmaps.find(
-      (roadmap) => roadmap.roadmap_id === roadmapId,
-    );
-
-    if (subscribedRoadmap) {
-      // Convertir RelatedRoadmap a Roadmap para agregarlo a la lista del usuario
-      const newUserRoadmap = {
-        roadmap_id: subscribedRoadmap.roadmap_id,
-        name: subscribedRoadmap.name || "Roadmap sin nombre",
-        topic_id: subscribedRoadmap.topic_id,
-        difficulty: subscribedRoadmap.difficulty,
-        created_by: subscribedRoadmap.created_by,
-        topic_name: `Topic ${subscribedRoadmap.topic_id}`, // Placeholder
-        units: [],
-        total_units: subscribedRoadmap.roadmap_units.length,
-        completed_units: 0,
-        completion_percentage: 0,
-        units_by_status: {
-          completed: [],
-          in_progress: [],
-          not_started: subscribedRoadmap.roadmap_units.map(
-            (unit) => unit.unit_id,
-          ),
-        },
-      };
-
-      // Agregar a la lista de roadmaps del usuario
-      addRoadmap(newUserRoadmap);
-    }
+    // Refetch los roadmaps del usuario para obtener los datos actualizados desde el servidor
+    // Esto asegura que tengamos los datos correctos después de la suscripción
+    await refetch();
   };
 
   if (topicsLoading || (selectedTopicId && loading)) {
@@ -297,15 +270,15 @@ export default function Dashboard() {
               </div>
             </div>
           )}
-
-          {/* Add Topic Modal */}
           <AddTopicModal
             isOpen={isAddTopicModalOpen}
             onClose={() => setIsAddTopicModalOpen(false)}
             userTopics={topics}
             onTopicAdded={handleTopicAdded}
             onTopicRemoved={handleTopicRemoved}
-          />
+          /> 
+          {/* Add Topic Modal */}
+         
 
           {/* Stats Overview */}
           {roadmaps.length > 0 && (
@@ -316,6 +289,13 @@ export default function Dashboard() {
 
           {/* Detailed Stats */}
           {roadmaps.length > 0 && <DetailedStats roadmaps={roadmaps} />}
+
+          {/* Streaks Section - Full Width */}
+          {roadmaps.length > 0 && (
+            <div className="mb-8">
+              <StreaksCard roadmaps={roadmaps} />
+            </div>
+          )}
 
           <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
             Mis Rutas de Aprendizaje
@@ -387,23 +367,65 @@ export default function Dashboard() {
                   </div>
                 </div>
               ) : (
-                <div className="text-center py-12">
-                  <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 border border-gray-200 dark:border-gray-700">
-                    <div className="text-gray-400 dark:text-gray-500 text-6xl mb-4">
-                      📚
+                <>
+                  {/* Mostrar roadmaps disponibles cuando el usuario no tenga ninguno */}
+                  {relatedLoading ? (
+                    <LoadingSkeleton count={6} />
+                  ) : relatedError ? (
+                    <div className="text-center py-12">
+                      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 border border-gray-200 dark:border-gray-700">
+                        <div className="text-gray-400 dark:text-gray-500 text-6xl mb-4">
+                          📚
+                        </div>
+                        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                          No tienes roadmaps disponibles
+                        </h3>
+                        <p className="text-gray-600 dark:text-gray-400">
+                          No se pudieron cargar los roadmaps disponibles. Por favor, intenta nuevamente.
+                        </p>
+                      </div>
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                      No tienes roadmaps disponibles
-                    </h3>
-                    <p className="text-gray-600 dark:text-gray-400 mb-4">
-                      Parece que aún no tienes roadmaps asignados. Contacta con
-                      tu instructor para obtener acceso.
-                    </p>
-                    <button className="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-6 rounded-lg transition-colors">
-                      Explorar Roadmaps
-                    </button>
-                  </div>
-                </div>
+                  ) : relatedRoadmaps.length > 0 ? (
+                    <>
+                      <div className="text-center mb-8">
+                        <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6">
+                          <div className="text-blue-600 dark:text-blue-400 text-4xl mb-3">
+                            🎯
+                          </div>
+                          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                            Roadmaps Disponibles
+                          </h3>
+                          <p className="text-gray-600 dark:text-gray-400">
+                            Explora y suscríbete a los roadmaps disponibles para comenzar tu viaje de aprendizaje
+                          </p>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {relatedRoadmaps.map((roadmap) => (
+                          <RelatedRoadmapCard
+                            key={roadmap.roadmap_id}
+                            roadmap={roadmap}
+                            onSubscribe={handleSubscribe}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <div className="text-center py-12">
+                      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 border border-gray-200 dark:border-gray-700">
+                        <div className="text-gray-400 dark:text-gray-500 text-6xl mb-4">
+                          📚
+                        </div>
+                        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                          No hay roadmaps disponibles
+                        </h3>
+                        <p className="text-gray-600 dark:text-gray-400">
+                          No se encontraron roadmaps disponibles para este tópico.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </>
           ) : (

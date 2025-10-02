@@ -5,7 +5,7 @@ interface Props {
   className?: string;
 }
 
-export default function CheckIcon({
+export default function CheckIconCustom({
   fill = "currentColor",
   width = 24,
   height = 24,

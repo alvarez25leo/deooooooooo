@@ -55,26 +55,28 @@ export default function BenefitsSection() {
           </HeadlineRise>
         </div>
       </div>
-      <div className="flex flex-col md:flex-row gap-2 md:gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {benefits.map((benefit, idx) => {
           const IconComponent = benefit.icon;
           return (
-            <HeadlineRise key={idx} from="up">
-              <div className="flex flex-1 flex-col gap-4 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-4 border border-gray-200 dark:border-gray-700">
-                {/* Icono con gradiente */}
-                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${benefit.gradient} p-3 shadow-md ring-4 ring-white/40`}> 
-                  {IconComponent && (
-                    <span className="w-full h-full text-white flex items-center justify-center text-2xl">
-                      {IconComponent}
-                    </span>
-                  )}
-                </div>
-                {/* Contenido */}
+            <div key={idx} className="flex flex-1 flex-row md:flex-col gap-4 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-4 border border-gray-200 dark:border-gray-700 w-full h-full auto-rows-fr">
+              {/* Icono con gradiente */}
+              <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${benefit.gradient} p-3 shadow-md ring-4 ring-white/40`}> 
+                {IconComponent && (
+                  <span className="w-full h-full text-white flex items-center justify-center text-2xl">
+                    {IconComponent}
+                  </span>
+                )}
+              </div>
+              {/* Contenido */}
+              <HeadlineRise from="up">
+              <div className="flex flex-1 flex-col gap-4">
                 <div className="font-bold text-xl">{benefit.title}</div>
                 <div className={`h-1 w-12 bg-gradient-to-r ${benefit.gradient} rounded-full`}></div>
-                <p className="text-base text-justify text-gray-700">{benefit.description}</p>
+                <p className="text-sm text-justify text-gray-700">{benefit.description}</p>
               </div>
-            </HeadlineRise>
+              </HeadlineRise>
+            </div>
           );
         })}
       </div>

@@ -11,6 +11,7 @@ export function useDashboard(topicId: number | null) {
   const [filteredRoadmaps, setFilteredRoadmaps] = useState<Roadmap[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [currentRoadmapId, setCurrentRoadmapId] = useState<number | null>(null);
 
   useEffect(() => {
     const fetchRoadmaps = async () => {
@@ -42,9 +43,14 @@ export function useDashboard(topicId: number | null) {
         if (response.success && response.roadmap_details) {
           setRoadmaps(response.roadmap_details);
           setFilteredRoadmaps(response.roadmap_details);
+          setCurrentRoadmapId(response.current_roadmap_id);
           console.log(
             "✅ useDashboard: Roadmaps actualizados:",
             response.roadmap_details.length,
+          );
+          console.log(
+            "🎯 useDashboard: Current roadmap ID:",
+            response.current_roadmap_id,
           );
         } else {
           setError(response.error || "Error al cargar los roadmaps");
@@ -74,6 +80,7 @@ export function useDashboard(topicId: number | null) {
           if (response.success && response.roadmap_details) {
             setRoadmaps(response.roadmap_details);
             setFilteredRoadmaps(response.roadmap_details);
+            setCurrentRoadmapId(response.current_roadmap_id);
           } else {
             setError(response.error || "Error al cargar los roadmaps");
           }
@@ -132,5 +139,6 @@ export function useDashboard(topicId: number | null) {
     refetch,
     addRoadmap,
     deleteRoadmap,
+    currentRoadmapId,
   };
 }

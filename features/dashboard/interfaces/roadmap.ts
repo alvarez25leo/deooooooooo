@@ -75,4 +75,5 @@ export interface RoadmapsResponse {
   success: boolean;
   error: string | null;
   roadmap_details: Roadmap[];
+  current_roadmap_id: number | null;
 }

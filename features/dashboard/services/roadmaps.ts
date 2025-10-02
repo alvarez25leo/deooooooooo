@@ -4,7 +4,7 @@ import {
 } from "../interfaces/roadmap";
 import { UserTopic, UserTopicsResponse, Topic } from "../interfaces/topic";
 
-import { api, delJSON, getJSON, postJSON } from "@/common/https/api";
+import { api, delJSON, getJSON, postJSON, putJSON } from "@/common/https/api";
 
 export async function getUserTopics(token: string): Promise<UserTopic[]> {
   return getJSON<UserTopic[]>("/user-subscriptions/topics", {
@@ -106,6 +106,48 @@ export async function subscribeToRoadmap(
         error instanceof Error
           ? error.message
           : "Error al suscribirse al roadmap",
+    };
+  }
+}
+
+export async function changeUserRoadmap(
+  token: string,
+  roadmapId: number,
+): Promise<{ success: boolean; error?: string }> {
+  console.log("📡 changeUserRoadmap: Cambiando roadmap:", roadmapId);
+  try {
+    const result = await putJSON<{ message?: string; success?: boolean; error?: string }>(
+      `/user-subscriptions/change-roadmap/${roadmapId}`,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+    console.log("📡 changeUserRoadmap: Respuesta recibida:", result);
+    
+    // Si la respuesta tiene un mensaje de éxito o success: true, consideramos que fue exitosa
+    if (result.success === true || (result.message && result.message.includes("exitosamente"))) {
+      return { success: true };
+    }
+    
+    // Si hay un error en la respuesta
+    if (result.error) {
+      return {
+        success: false,
+        error: result.error,
+      };
+    }
+    
+    // Por defecto, si llegamos aquí sin error, consideramos exitoso
+    return { success: true };
+  } catch (error) {
+    console.error("📡 changeUserRoadmap: Error al cambiar roadmap:", error);
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Error al cambiar el roadmap",
     };
   }
 }

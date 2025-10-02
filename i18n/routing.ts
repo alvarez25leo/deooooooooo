@@ -9,6 +9,7 @@ export const routing = defineRouting({
     "/": "/",
     "/dashboard": { es: "/dashboard", en: "/dashboard" },
     "/profile": { es: "/profile", en: "/profile" },
+    "/settings": { es: "/settings", en: "/settings" },
     "/terms": { es: "/terms", en: "/terms" },
     "/privacy": { es: "/privacy", en: "/privacy" },
   },

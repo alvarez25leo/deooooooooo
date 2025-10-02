@@ -16,7 +16,7 @@ import {
   AddTopicModal,
   StreaksCard,
 } from "@/features/dashboard/components";
-import { getUserTopics } from "@/features/dashboard/services/roadmaps";
+import { getUserTopics, changeUserRoadmap } from "@/features/dashboard/services/roadmaps";
 import { UserTopic } from "@/features/dashboard/interfaces/topic";
 import { CookiesClient } from "@/infrastructure/cookies/cookies.client";
 import { CookiesKey } from "@/infrastructure/cookies/cookie-keys";
@@ -30,6 +30,8 @@ export default function Dashboard() {
     "my-roadmaps" | "related-roadmaps"
   >("my-roadmaps");
   const [isAddTopicModalOpen, setIsAddTopicModalOpen] = useState(false);
+  const [isChangingRoadmap, setIsChangingRoadmap] = useState(false);
+  const [roadmapChangeError, setRoadmapChangeError] = useState<string | null>(null);
 
   // Fetch topics on mount
   useEffect(() => {
@@ -82,6 +84,7 @@ export default function Dashboard() {
     refetch,
     addRoadmap,
     deleteRoadmap,
+    currentRoadmapId,
   } = useDashboard(selectedTopicId);
 
   const {
@@ -130,6 +133,34 @@ export default function Dashboard() {
     // Refetch los roadmaps del usuario para obtener los datos actualizados desde el servidor
     // Esto asegura que tengamos los datos correctos después de la suscripción
     await refetch();
+  };
+
+  const handleRoadmapSelect = async (roadmapId: number) => {
+    try {
+      setIsChangingRoadmap(true);
+      setRoadmapChangeError(null);
+      
+      const token = CookiesClient.get(CookiesKey.AccessToken);
+      
+      if (!token) {
+        setRoadmapChangeError("No se encontró el token de acceso. Por favor, inicia sesión nuevamente.");
+        return;
+      }
+
+      const response = await changeUserRoadmap(token, roadmapId);
+      
+      if (response.success) {
+        // Refetch roadmaps to get updated data including new current_roadmap_id
+        await refetch();
+      } else {
+        setRoadmapChangeError(response.error || "Error al cambiar la ruta de aprendizaje");
+      }
+    } catch (error) {
+      console.error("Error changing roadmap:", error);
+      setRoadmapChangeError("Error inesperado al cambiar la ruta de aprendizaje");
+    } finally {
+      setIsChangingRoadmap(false);
+    }
   };
 
   if (topicsLoading || (selectedTopicId && loading)) {
@@ -303,6 +334,42 @@ export default function Dashboard() {
             </div>
           )}
 
+          {/* Roadmap Change Error */}
+          {roadmapChangeError && (
+            <div className="mb-6">
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4">
+                <div className="flex items-center">
+                  <div className="flex-shrink-0">
+                    <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <div className="ml-3">
+                    <h3 className="text-sm font-medium text-red-800 dark:text-red-200">
+                      Error al cambiar ruta
+                    </h3>
+                    <div className="mt-2 text-sm text-red-700 dark:text-red-300">
+                      {roadmapChangeError}
+                    </div>
+                  </div>
+                  <div className="ml-auto pl-3">
+                    <div className="-mx-1.5 -my-1.5">
+                      <button
+                        onClick={() => setRoadmapChangeError(null)}
+                        className="inline-flex bg-red-50 dark:bg-red-900/20 rounded-md p-1.5 text-red-500 hover:bg-red-100 dark:hover:bg-red-900/40 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-red-50 dark:focus:ring-offset-red-900/20 focus:ring-red-600"
+                      >
+                        <span className="sr-only">Dismiss</span>
+                        <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
             Mis Rutas de Aprendizaje
           </h4>
@@ -340,12 +407,12 @@ export default function Dashboard() {
           {activeTab === "my-roadmaps" ? (
             <>
               {/* Difficulty Filter */}
-              {roadmaps.length > 0 && (
+              {/* {roadmaps.length > 0 && (
                 <DifficultyFilter
                   roadmaps={roadmaps}
                   onFilterChange={setFilteredRoadmaps}
                 />
-              )}
+              )} */}
 
               {/* Roadmaps Grid */}
               {filteredRoadmaps.length > 0 ? (
@@ -355,6 +422,9 @@ export default function Dashboard() {
                       key={roadmap.roadmap_id}
                       roadmap={roadmap}
                       onDelete={deleteRoadmap}
+                      isSelected={currentRoadmapId === roadmap.roadmap_id}
+                      onSelect={() => handleRoadmapSelect(roadmap.roadmap_id)}
+                      isLoading={isChangingRoadmap}
                     />
                   ))}
                 </div>

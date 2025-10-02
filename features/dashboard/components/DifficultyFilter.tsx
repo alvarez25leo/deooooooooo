@@ -49,7 +49,7 @@ export function DifficultyFilter({
           key={difficulty.key}
           className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
             selectedDifficulty === difficulty.key
-              ? "bg-primary text-white shadow-lg transform scale-105"
+              ? "bg-purple-50 border border-primary text-primary shadow-lg transform scale-105"
               : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-primary hover:text-primary"
           }`}
           onClick={() => handleFilterChange(difficulty.key)}
@@ -58,7 +58,7 @@ export function DifficultyFilter({
           <span
             className={`ml-2 px-2 py-0.5 rounded-full text-xs ${
               selectedDifficulty === difficulty.key
-                ? "bg-white/20"
+                ? "bg-purple-100"
                 : "bg-gray-100 dark:bg-gray-700"
             }`}
           >

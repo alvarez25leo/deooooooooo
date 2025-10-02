@@ -30,8 +30,7 @@ export function useUserMenu(locale: string) {
 
   function handleSettingsClick() {
     closeUserMenu();
-    // Por ahora redirigimos a profile, pero podrías crear una página de configuración específica
-    router.push(`/${locale}/profile`);
+    router.push(`/${locale}/settings`);
   }
 
   function handleLogout() {

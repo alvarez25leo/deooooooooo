@@ -27,7 +27,7 @@ export default function loginError({
     if (message === "api_error") {
       return "Algo no salió como esperábamos 😅. Intenta de nuevo en un momento.";
     }
-    if (message){
+    if (message) {
       return `⚠️ ${message}`;
     }
 

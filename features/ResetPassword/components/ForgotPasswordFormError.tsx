@@ -21,7 +21,7 @@ export default function ForgotPasswordError({
     if (message === "api_error") {
       return "Algo no salió como esperábamos 😅. No se pudo enviar el correo de recuperación. Inténtalo nuevamente.";
     }
-    if (message){
+    if (message) {
       return `⚠️ ${message}`;
     }
 

@@ -6,7 +6,7 @@
 @import "@fontsource/namdhinggo/800.css";
 
 :root {
-  --font-namdhinggo: 'Namdhinggo', sans-serif;
+  --font-namdhinggo: "Namdhinggo", sans-serif;
 }
 
-@config "../tailwind.config.js"
+@config "../tailwind.config.js";

@@ -3,7 +3,10 @@ interface Props {
   className?: string;
 }
 
-export default function VocariaLogo({ fill = "currentColor", className }: Props) {
+export default function VocariaLogo({
+  fill = "currentColor",
+  className,
+}: Props) {
   return (
     <svg
       aria-label="Vocaria"

@@ -16,7 +16,9 @@ Este dashboard moderno muestra el progreso del usuario en sus roadmaps de aprend
 ## Componentes
 
 ### RoadmapCard
+
 Muestra información detallada de un roadmap individual:
+
 - Nombre y tema del roadmap
 - Nivel de dificultad
 - Progreso visual con barra de progreso
@@ -24,23 +26,30 @@ Muestra información detallada de un roadmap individual:
 - Botón de acción para continuar aprendiendo
 
 ### StatsCard
+
 Vista general del progreso del usuario:
+
 - Número total de roadmaps
 - Unidades totales
 - Progreso general con barra visual
 
 ### DetailedStats
+
 Estadísticas más específicas:
+
 - Progreso en vocabulario (palabras aprendidas)
 - Progreso en exámenes completados
 
 ### DifficultyFilter
+
 Filtro interactivo por dificultad:
+
 - Botones para cada nivel de dificultad
 - Contador de roadmaps por dificultad
 - Animaciones suaves al seleccionar
 
 ### LoadingSkeleton
+
 Skeletons de carga para mejorar la experiencia de usuario durante la carga de datos.
 
 ## Tecnologías utilizadas
@@ -55,6 +64,7 @@ Skeletons de carga para mejorar la experiencia de usuario durante la carga de da
 ## Paleta de colores
 
 El dashboard utiliza la paleta de colores del proyecto:
+
 - **Primary**: #FD88FF (rosa/magenta)
 - **Secondary**: rgba(255, 255, 255, 0.1)
 - **Brand**: #E82438 (rojo)
@@ -63,12 +73,14 @@ El dashboard utiliza la paleta de colores del proyecto:
 ## API
 
 El dashboard consume el endpoint:
+
 ```
 GET /api/v1/roadmaps/user
 Authorization: Bearer {token}
 ```
 
 La respuesta incluye información detallada sobre:
+
 - Roadmaps del usuario
 - Unidades de cada roadmap
 - Progreso de vocabulario

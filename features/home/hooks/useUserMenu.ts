@@ -20,7 +20,18 @@ export function useUserMenu(locale: string) {
 
   function handleProfileClick() {
     closeUserMenu();
+    router.push(`/${locale}/profile`);
+  }
+
+  function handleDashboardClick() {
+    closeUserMenu();
     router.push(`/${locale}/dashboard`);
+  }
+
+  function handleSettingsClick() {
+    closeUserMenu();
+    // Por ahora redirigimos a profile, pero podrías crear una página de configuración específica
+    router.push(`/${locale}/profile`);
   }
 
   function handleLogout() {
@@ -30,17 +41,17 @@ export function useUserMenu(locale: string) {
   }
 
   function getInitials(name?: string | null): string {
-    if (!name?.trim()) return 'VO';
-    
+    if (!name?.trim()) return "VO";
+
     const parts = name.trim().split(/\s+/).filter(Boolean);
-    
-    return parts.length === 1 
+
+    return parts.length === 1
       ? parts[0].substring(0, 2).toUpperCase()
       : `${parts[0][0]}${parts[1][0]}`.toUpperCase();
   }
 
   function getDisplayName(name?: string) {
-    return name?.trim().split(/\s+/, 2).join(' ') || "Usuario";
+    return name?.trim().split(/\s+/, 2).join(" ") || "Usuario";
   }
 
   useEffect(() => {
@@ -59,6 +70,8 @@ export function useUserMenu(locale: string) {
     toggleUserMenu,
     closeUserMenu,
     handleProfileClick,
+    handleDashboardClick,
+    handleSettingsClick,
     handleLogout,
     getInitials,
     getDisplayName,

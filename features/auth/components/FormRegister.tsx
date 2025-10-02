@@ -6,10 +6,10 @@ import { Button } from "@heroui/button";
 import { useRegisterWizard } from "../hooks/useRegisterWizard";
 
 import StepIdentity from "./steppers/StepIdentity";
-import StepInterests from "./steppers/StepInterests"; 
-import StepCommunication from "./steppers/StepCommunication"; 
-import StepFrequency from "./steppers/StepFrequency"; 
-import StepConfirmation from "./steppers/StepConfirmation"; 
+import StepInterests from "./steppers/StepInterests";
+import StepCommunication from "./steppers/StepCommunication";
+import StepFrequency from "./steppers/StepFrequency";
+import StepConfirmation from "./steppers/StepConfirmation";
 import StepIdentityError from "./steppers/StepRegisterError";
 
 import Loading from "@/components/loadings/loading";
@@ -83,7 +83,9 @@ export default function FormRegister({ origin }: Props) {
           />
         );
       case 4:
-        return <StepConfirmation origin={origin} username={firstNameCapitalized} />;
+        return (
+          <StepConfirmation origin={origin} username={firstNameCapitalized} />
+        );
       default:
         return null;
     }
@@ -100,7 +102,10 @@ export default function FormRegister({ origin }: Props) {
   ]);
 
   return (
-    <form className="flex w-full flex-col gap-10" onSubmit={(e) => e.preventDefault()}>
+    <form
+      className="flex w-full flex-col gap-10"
+      onSubmit={(e) => e.preventDefault()}
+    >
       <div className="w-full">{renderStep()}</div>
 
       {step !== 4 && (

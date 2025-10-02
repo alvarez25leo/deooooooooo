@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://core.vocaria.pe/api/v1";
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://core.vocaria.pe/api/v1";
 
 export async function GET(request: NextRequest) {
   try {
@@ -9,16 +10,16 @@ export async function GET(request: NextRequest) {
     if (!authHeader) {
       return NextResponse.json(
         { error: "No authorization header provided" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
     const response = await fetch(`${API_BASE_URL}/topics`, {
       method: "GET",
       headers: {
-        "Authorization": authHeader,
+        Authorization: authHeader,
         "Content-Type": "application/json",
-        "Accept": "application/json",
+        Accept: "application/json",
       },
     });
 
@@ -26,7 +27,7 @@ export async function GET(request: NextRequest) {
       const errorData = await response.json().catch(() => ({}));
       return NextResponse.json(
         { error: errorData.detail || "Failed to fetch topics" },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -36,7 +37,7 @@ export async function GET(request: NextRequest) {
     console.error("Error fetching topics:", error);
     return NextResponse.json(
       { error: error.message || "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

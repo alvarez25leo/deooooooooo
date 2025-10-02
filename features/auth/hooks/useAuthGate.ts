@@ -25,7 +25,10 @@ export function useAuthGate() {
 
   const showLogin = sp.get("login") === "1";
   const rawNext = sp.get("next") ?? `/${locale}/dashboard`;
-  const target = useMemo(() => ensureLocalePath(rawNext, locale), [rawNext, locale]);
+  const target = useMemo(
+    () => ensureLocalePath(rawNext, locale),
+    [rawNext, locale],
+  );
 
   function cleanParams(keys: string[]) {
     const params = new URLSearchParams(sp.toString());

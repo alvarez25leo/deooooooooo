@@ -103,7 +103,7 @@ export default function TestimonialCard({
 
         {/* Testimonial Text */}
         <p className="text-customGray dark:text-gray-300 text-sm leading-relaxed font-normal text-center">
-          "{testimonial}"
+          &quot;{testimonial}&quot;
         </p>
       </div>
     </CardComponent>

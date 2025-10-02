@@ -3,7 +3,6 @@ interface Props {
   width?: number | string;
   height?: number | string;
   className?: string;
-
 }
 
 export default function ArrowUpIcon({

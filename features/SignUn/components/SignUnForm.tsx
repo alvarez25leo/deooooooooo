@@ -6,9 +6,9 @@ import { Button } from "@heroui/button";
 import { useRegisterWizard } from "@/features/auth/hooks/useRegisterWizard";
 
 import StepIdentityMore from "@/features/auth/components/steppers/StepIdentityMore";
-import StepInterests from "@/features/auth/components/steppers/StepInterests"; 
-import StepCommunication from "@/features/auth/components/steppers/StepCommunication"; 
-import StepFrequency from "@/features/auth/components/steppers/StepFrequency"; 
+import StepInterests from "@/features/auth/components/steppers/StepInterests";
+import StepCommunication from "@/features/auth/components/steppers/StepCommunication";
+import StepFrequency from "@/features/auth/components/steppers/StepFrequency";
 import StepConfirmation from "@/features/auth/components/steppers/StepConfirmation";
 import ArrowRightIcon from "@/common/icons/arrows/ArrowRightIcon";
 
@@ -77,7 +77,9 @@ export default function FormRegister({ origin }: Props) {
           />
         );
       case 4:
-        return <StepConfirmation origin={origin} username={firstNameCapitalized} />;
+        return (
+          <StepConfirmation origin={origin} username={firstNameCapitalized} />
+        );
       default:
         return null;
     }
@@ -94,25 +96,28 @@ export default function FormRegister({ origin }: Props) {
   ]);
 
   return (
-    <form className="flex w-full flex-col gap-10" onSubmit={(e) => e.preventDefault()}>
+    <form
+      className="flex w-full flex-col gap-10"
+      onSubmit={(e) => e.preventDefault()}
+    >
       <div className="w-full">{renderStep()}</div>
 
       {step !== 4 && (
-          <div className="w-full flex">
-            {step < 4 && (
-              <Button
-                className="w-full font-semibold bg-dark text-white"
-                color="primary"
-                isLoading={loading}
-                radius="full"
-                type="button"
-                onClick={validateAndNext}
-              >
-                <span>Continuar</span>
-                <ArrowRightIcon fill="currentColor" />
-              </Button>
-            )}
-          </div>
+        <div className="w-full flex">
+          {step < 4 && (
+            <Button
+              className="w-full font-semibold bg-dark text-white"
+              color="primary"
+              isLoading={loading}
+              radius="full"
+              type="button"
+              onClick={validateAndNext}
+            >
+              <span>Continuar</span>
+              <ArrowRightIcon fill="currentColor" />
+            </Button>
+          )}
+        </div>
       )}
     </form>
   );

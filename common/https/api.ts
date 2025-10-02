@@ -68,17 +68,17 @@ export async function getJSON<T = unknown>(
   config?: AxiosRequestConfig,
 ): Promise<T> {
   // Si la URL empieza con /api/, usar axios directamente sin baseURL
-  if (url.startsWith('/api/')) {
+  if (url.startsWith("/api/")) {
     const res = await axios.get<T>(url, {
       ...config,
       headers: {
         ...config?.headers,
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
     });
     return res.data;
   }
-  
+
   const res = await api.get<T>(url, config);
   return res.data;
 }
@@ -89,17 +89,17 @@ export async function postJSON<T = unknown, B = unknown>(
   config?: AxiosRequestConfig,
 ): Promise<T> {
   // Si la URL empieza con /api/, usar axios directamente sin baseURL
-  if (url.startsWith('/api/')) {
+  if (url.startsWith("/api/")) {
     const res = await axios.post<T>(url, body, {
       ...config,
       headers: {
         ...config?.headers,
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
     });
     return res.data;
   }
-  
+
   const res = await api.post<T>(url, body, config);
   return res.data;
 }
@@ -119,17 +119,17 @@ export async function delJSON<T = unknown>(
   config?: AxiosRequestConfig,
 ): Promise<T> {
   // Si la URL empieza con /api/, usar axios directamente sin baseURL
-  if (url.startsWith('/api/')) {
+  if (url.startsWith("/api/")) {
     const res = await axios.delete<T>(url, {
       ...config,
       headers: {
         ...config?.headers,
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
     });
     return res.data;
   }
-  
+
   const res = await api.delete<T>(url, config);
 
   return res.data;

@@ -36,19 +36,21 @@ export default function StepIdentityMore({
         showStepDots={false}
         title="Identificación"
       />
-        <div className="flex flex-col gap-2">
-          <StepRegisterError
-            errorApi={errorApi}
-            errorEmail={errorEmail}
-            errorPhone={errorPhone}
-            message={error}
-            formik={formik}
-            origin={origin}
-            className="mb-4"
+      <div className="flex flex-col gap-2">
+        <StepRegisterError
+          errorApi={errorApi}
+          errorEmail={errorEmail}
+          errorPhone={errorPhone}
+          message={error}
+          formik={formik}
+          origin={origin}
+          className="mb-4"
         />
         <div className="flex flex-col gap-4">
           <CustomInputForm
-            isError={Boolean(!!formik.errors.fullName && formik.touched.fullName)}
+            isError={Boolean(
+              !!formik.errors.fullName && formik.touched.fullName,
+            )}
             errorMessage={
               formik.touched.fullName ? formik.errors.fullName : undefined
             }
@@ -60,9 +62,9 @@ export default function StepIdentityMore({
             onFocus={() => clearFieldError("fullName")}
           />
           <CustomInputForm
-            isError={
-              Boolean((!!formik.errors.email && formik.touched.email) || errorEmail)
-            }
+            isError={Boolean(
+              (!!formik.errors.email && formik.touched.email) || errorEmail,
+            )}
             errorMessage={
               formik.touched.email ? formik.errors.email : undefined
             }
@@ -74,9 +76,9 @@ export default function StepIdentityMore({
             onFocus={() => clearFieldError("email")}
           />
           <PhoneInputForm
-            isError={
-              Boolean((!!formik.errors.phone && formik.touched.phone) || errorPhone)
-            }
+            isError={Boolean(
+              (!!formik.errors.phone && formik.touched.phone) || errorPhone,
+            )}
             errorMessage={
               formik.touched.phone ? formik.errors.phone : undefined
             }
@@ -85,51 +87,52 @@ export default function StepIdentityMore({
             onChange={formik.handleChange}
             onFocus={() => clearFieldError("phone")}
           />
-        {/* NEW PASSWORD */}
-        <div>
-          <PswInputForm
-            isError={Boolean(
-              formik.touched.password && formik.errors.password,
-            )}
-            name="password"
-            placeholder="Ingresa nueva contraseña"
-            value={formik.values.password}
-            onBlur={formik.handleBlur}
-            onChange={formik.handleChange}
-            onFocus={() => clearFieldError("password")}
-          />
-          {formik.touched.password &&
-            formik.errors.password &&
-            formik.errors.password !== "required" && (
-              <ErrorMessage
-                className="text-sm"
-                message={formik.errors.password}
-              />
-            )}
-        </div>
+          {/* NEW PASSWORD */}
+          <div>
+            <PswInputForm
+              isError={Boolean(
+                formik.touched.password && formik.errors.password,
+              )}
+              name="password"
+              placeholder="Ingresa nueva contraseña"
+              value={formik.values.password}
+              onBlur={formik.handleBlur}
+              onChange={formik.handleChange}
+              onFocus={() => clearFieldError("password")}
+            />
+            {formik.touched.password &&
+              formik.errors.password &&
+              formik.errors.password !== "required" && (
+                <ErrorMessage
+                  className="text-sm"
+                  message={formik.errors.password}
+                />
+              )}
+          </div>
 
-        {/* CONFIRM PASSWORD */}
-        <div>
-          <PswInputForm
-            isError={Boolean(
-              formik.touched.confirm_password && formik.errors.confirm_password,
-            )}
-            name="confirm_password"
-            placeholder="Repetir contraseña"
-            value={formik.values.confirm_password}
-            onBlur={formik.handleBlur}
-            onChange={formik.handleChange}
-            onFocus={() => clearFieldError("confirm_password")}
-          />
-          {formik.touched.confirm_password &&
-            formik.errors.confirm_password &&
-            formik.errors.confirm_password !== "required" && (
-              <ErrorMessage
-                className="text-sm"
-                message={formik.errors.confirm_password}
-              />
-            )}
-        </div>
+          {/* CONFIRM PASSWORD */}
+          <div>
+            <PswInputForm
+              isError={Boolean(
+                formik.touched.confirm_password &&
+                  formik.errors.confirm_password,
+              )}
+              name="confirm_password"
+              placeholder="Repetir contraseña"
+              value={formik.values.confirm_password}
+              onBlur={formik.handleBlur}
+              onChange={formik.handleChange}
+              onFocus={() => clearFieldError("confirm_password")}
+            />
+            {formik.touched.confirm_password &&
+              formik.errors.confirm_password &&
+              formik.errors.confirm_password !== "required" && (
+                <ErrorMessage
+                  className="text-sm"
+                  message={formik.errors.confirm_password}
+                />
+              )}
+          </div>
         </div>
       </div>
     </>

@@ -28,10 +28,12 @@ export function TopicTabs({
             onSelectionChange={(key) => onTopicChange(Number(key))}
             variant="underlined"
             classNames={{
-              tabList: "gap-6 w-full relative rounded-none p-0 border-b border-divider",
+              tabList:
+                "gap-6 w-full relative rounded-none p-0 border-b border-divider",
               cursor: "w-full bg-primary",
               tab: "max-w-fit px-4 h-12",
-              tabContent: "group-data-[selected=true]:text-primary font-semibold"
+              tabContent:
+                "group-data-[selected=true]:text-primary font-semibold",
             }}
           >
             {topics.map((topic) => (

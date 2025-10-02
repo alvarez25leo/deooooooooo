@@ -1,12 +1,12 @@
-import {heroui} from "@heroui/theme"
+import { heroui } from "@heroui/theme";
 
 /** @type {import('tailwindcss').Config} */
 const config = {
   content: [
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-    './features/**/*.{js,ts,jsx,tsx,mdx}',
-    "./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}"
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./features/**/*.{js,ts,jsx,tsx,mdx}",
+    "./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
@@ -15,16 +15,16 @@ const config = {
           DEFAULT: "#777777",
         },
         primary: {
-          DEFAULT: '#FD88FF',
+          DEFAULT: "#FD88FF",
         },
         secondary: {
-          DEFAULT: 'rgba(255, 255, 255, 0.1)',
+          DEFAULT: "rgba(255, 255, 255, 0.1)",
         },
         brand: {
-          DEFAULT: '#E82438',
+          DEFAULT: "#E82438",
         },
         dark: {
-          DEFAULT: '#1E1E1E',
+          DEFAULT: "#1E1E1E",
         },
       },
       fontFamily: {
@@ -37,6 +37,6 @@ const config = {
   },
   darkMode: "class",
   plugins: [heroui()],
-}
+};
 
 module.exports = config;

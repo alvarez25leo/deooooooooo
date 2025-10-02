@@ -47,7 +47,7 @@ export default function StepRegisterError({
     if (errorPhone) {
       return "Ups… este número ya está asociado a otra cuenta 📱. Intenta con uno diferente.";
     }
-    if (message){
+    if (message) {
       return `⚠️ ${message}`;
     }
     if (errorApi) {
@@ -63,6 +63,9 @@ export default function StepRegisterError({
       : "text-brand text-center px-4 py-4 rounded-2xl bg-[#FF778533] w-auto";
 
   return getErrorMessage() ? (
-    <ErrorMessage className={classNameError + " " + className} message={getErrorMessage()} />
+    <ErrorMessage
+      className={classNameError + " " + className}
+      message={getErrorMessage()}
+    />
   ) : null;
 }

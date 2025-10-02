@@ -28,7 +28,6 @@ export default function StepInterests({
   classBaseCheckbox,
   error,
 }: StepInterestsProps) {
-
   return (
     <>
       <StepperHeader

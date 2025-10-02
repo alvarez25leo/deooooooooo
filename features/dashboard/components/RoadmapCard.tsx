@@ -31,7 +31,7 @@ export function RoadmapCard({ roadmap, onDelete }: RoadmapCardProps) {
 
   const handleConfirmDelete = async () => {
     if (!onDelete) return;
-    
+
     setIsDeleting(true);
     try {
       await onDelete(roadmap.roadmap_id);
@@ -166,7 +166,7 @@ export function RoadmapCard({ roadmap, onDelete }: RoadmapCardProps) {
         roadmap={roadmap}
         onOpenChange={setIsModalOpen}
       />
-      
+
       <DeleteRoadmapModal
         isOpen={isDeleteModalOpen}
         roadmap={roadmap}

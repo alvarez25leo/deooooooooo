@@ -1,6 +1,12 @@
 "use client";
 import React from "react";
-import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter } from "@heroui/modal";
+import {
+  Modal,
+  ModalContent,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+} from "@heroui/modal";
 import { Button } from "@heroui/button";
 
 import { Roadmap } from "../interfaces/roadmap";
@@ -61,9 +67,10 @@ export default function DeleteRoadmapModal({
                   ¿Estás seguro de que quieres eliminar la ruta de aprendizaje{" "}
                   <span className="font-semibold text-gray-900 dark:text-white">
                     "{roadmap?.name}"
-                  </span>?
+                  </span>
+                  ?
                 </p>
-                
+
                 <div className="bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800 rounded-lg p-4">
                   <div className="flex items-start gap-3">
                     <div className="flex-shrink-0">
@@ -74,9 +81,13 @@ export default function DeleteRoadmapModal({
                         Advertencia
                       </h4>
                       <p className="text-sm text-red-700 dark:text-red-300">
-                        Esta acción eliminará permanentemente toda la ruta de aprendizaje y{" "}
-                        <span className="font-semibold">se perderá todo el progreso</span> que 
-                        hayas realizado en esta ruta. Esta acción no se puede deshacer.
+                        Esta acción eliminará permanentemente toda la ruta de
+                        aprendizaje y{" "}
+                        <span className="font-semibold">
+                          se perderá todo el progreso
+                        </span>{" "}
+                        que hayas realizado en esta ruta. Esta acción no se
+                        puede deshacer.
                       </p>
                     </div>
                   </div>

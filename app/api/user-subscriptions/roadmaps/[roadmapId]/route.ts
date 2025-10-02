@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://core.vocaria.pe/api/v1";
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://core.vocaria.pe/api/v1";
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { roadmapId: string } }
+  { params }: { params: Promise<{ roadmapId: string }> },
 ) {
   try {
     const authHeader = request.headers.get("Authorization");
@@ -12,27 +13,33 @@ export async function POST(
     if (!authHeader) {
       return NextResponse.json(
         { error: "No authorization header provided" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
-    const { roadmapId } = params;
+    const { roadmapId } = await params;
 
-    const response = await fetch(`${API_BASE_URL}/user-subscriptions/roadmaps/${roadmapId}`, {
-      method: "POST",
-      headers: {
-        "Authorization": authHeader,
-        "Content-Type": "application/json",
-        "Accept": "application/json",
+    const response = await fetch(
+      `${API_BASE_URL}/user-subscriptions/roadmaps/${roadmapId}`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: authHeader,
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({}),
       },
-      body: JSON.stringify({}),
-    });
+    );
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       return NextResponse.json(
-        { success: false, error: errorData.detail || "Failed to subscribe to roadmap" },
-        { status: response.status }
+        {
+          success: false,
+          error: errorData.detail || "Failed to subscribe to roadmap",
+        },
+        { status: response.status },
       );
     }
 
@@ -42,14 +49,14 @@ export async function POST(
     console.error("Error subscribing to roadmap:", error);
     return NextResponse.json(
       { success: false, error: error.message || "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { roadmapId: string } }
+  { params }: { params: Promise<{ roadmapId: string }> },
 ) {
   try {
     const authHeader = request.headers.get("Authorization");
@@ -57,25 +64,31 @@ export async function DELETE(
     if (!authHeader) {
       return NextResponse.json(
         { error: "No authorization header provided" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
-    const { roadmapId } = params;
+    const { roadmapId } = await params;
 
-    const response = await fetch(`${API_BASE_URL}/user-subscriptions/roadmaps/${roadmapId}`, {
-      method: "DELETE",
-      headers: {
-        "Authorization": authHeader,
-        "Accept": "application/json",
+    const response = await fetch(
+      `${API_BASE_URL}/user-subscriptions/roadmaps/${roadmapId}`,
+      {
+        method: "DELETE",
+        headers: {
+          Authorization: authHeader,
+          Accept: "application/json",
+        },
       },
-    });
+    );
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       return NextResponse.json(
-        { success: false, error: errorData.detail || "Failed to delete roadmap subscription" },
-        { status: response.status }
+        {
+          success: false,
+          error: errorData.detail || "Failed to delete roadmap subscription",
+        },
+        { status: response.status },
       );
     }
 
@@ -84,8 +97,7 @@ export async function DELETE(
     console.error("Error deleting roadmap subscription:", error);
     return NextResponse.json(
       { success: false, error: error.message || "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-

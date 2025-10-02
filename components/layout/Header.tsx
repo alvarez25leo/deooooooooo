@@ -22,22 +22,25 @@ export default function Header({ className }: Props) {
   const setStartedFromCta = useCtaStore((s) => s.setStartedFromCta);
   const startedFromCta = useCtaStore((s) => s.startedFromCta);
 
-  const {
-    isOpen,
-    authStep,
-    setAuthStep,
-    handleOpenChange,
-    openLogin,
-  } = useAuthGate();
+  const { isOpen, authStep, setAuthStep, handleOpenChange, openLogin } =
+    useAuthGate();
 
   function handleShowHome() {
     if (startedFromCta) setStartedFromCta(false);
   }
 
   return (
-    <header className={["w-full bg-transparent h-15 md:h-20", className || ""].join(" ")}>
+    <header
+      className={["w-full bg-transparent h-15 md:h-20", className || ""].join(
+        " ",
+      )}
+    >
       <div className="mx-auto max-w-6xl px-4 py-4 md:py-6 flex items-center justify-between h-full">
-        <Link className="h-full w-auto" href={`/${locale}`} onClick={handleShowHome}>
+        <Link
+          className="h-full w-auto"
+          href={`/${locale}`}
+          onClick={handleShowHome}
+        >
           <VocariaLogo className="h-5 md:h-8" />
         </Link>
 

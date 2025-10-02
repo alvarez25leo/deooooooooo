@@ -22,9 +22,7 @@ export function useForgotPassword() {
       const res = await forgotPasswordService(payload);
 
       if (!res?.success) {
-        throw new Error(
-          res?.message || "api_error",
-        );
+        throw new Error(res?.message || "api_error");
       }
       setSuccess(
         "🥳🎈 ¡Listo! Te enviamos un correo con instrucciones para recuperar tu contraseña. Revisa tu bandeja de entrada. 🎉😊",

@@ -4,7 +4,12 @@ import type { NextRequest } from "next/server";
 
 import { routing } from "./i18n/routing";
 import { CookiesKey } from "@/infrastructure/cookies/cookie-keys";
-import { isPublicRoute, getLocaleFromPath, buildCleanNext, isJwtExpired } from "@/i18n/routes/custom-routes-helpers";
+import {
+  isPublicRoute,
+  getLocaleFromPath,
+  buildCleanNext,
+  isJwtExpired,
+} from "@/i18n/routes/custom-routes-helpers";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -21,7 +26,11 @@ export default function middleware(request: NextRequest) {
   // 3) Rutas privadas → necesitan token
   const token = request.cookies.get(CookiesKey.AccessToken)?.value;
   if (!token || isJwtExpired(token)) {
-    const locale = getLocaleFromPath(pathname, routing.locales, routing.defaultLocale);
+    const locale = getLocaleFromPath(
+      pathname,
+      routing.locales,
+      routing.defaultLocale,
+    );
     const cleanNext = buildCleanNext(url);
     const redirectUrl = new URL(`/${locale}`, request.url);
     redirectUrl.searchParams.set("login", "1"); // abre modal en Home

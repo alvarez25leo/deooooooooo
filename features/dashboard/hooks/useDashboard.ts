@@ -15,7 +15,7 @@ export function useDashboard(topicId: number | null) {
   useEffect(() => {
     const fetchRoadmaps = async () => {
       console.log("🔍 useDashboard: Verificando topicId:", topicId);
-      
+
       if (!topicId) {
         console.log("⏸️ useDashboard: No hay topicId, esperando...");
         setLoading(false);
@@ -42,7 +42,10 @@ export function useDashboard(topicId: number | null) {
         if (response.success && response.roadmap_details) {
           setRoadmaps(response.roadmap_details);
           setFilteredRoadmaps(response.roadmap_details);
-          console.log("✅ useDashboard: Roadmaps actualizados:", response.roadmap_details.length);
+          console.log(
+            "✅ useDashboard: Roadmaps actualizados:",
+            response.roadmap_details.length,
+          );
         } else {
           setError(response.error || "Error al cargar los roadmaps");
         }
@@ -95,17 +98,21 @@ export function useDashboard(topicId: number | null) {
   const deleteRoadmap = async (roadmapId: number) => {
     try {
       const token = CookiesClient.get(CookiesKey.AccessToken);
-      
+
       if (!token) {
         throw new Error("No se encontró el token de acceso");
       }
 
       const response = await deleteUserRoadmap(token, roadmapId);
-      
+
       if (response.success) {
         // Eliminar de la lista local
-        setRoadmaps((prev) => prev.filter(roadmap => roadmap.roadmap_id !== roadmapId));
-        setFilteredRoadmaps((prev) => prev.filter(roadmap => roadmap.roadmap_id !== roadmapId));
+        setRoadmaps((prev) =>
+          prev.filter((roadmap) => roadmap.roadmap_id !== roadmapId),
+        );
+        setFilteredRoadmaps((prev) =>
+          prev.filter((roadmap) => roadmap.roadmap_id !== roadmapId),
+        );
         return true;
       } else {
         throw new Error(response.error || "Error al eliminar el roadmap");

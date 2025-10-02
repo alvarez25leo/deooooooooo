@@ -10,14 +10,14 @@ import { createRegisterValidationSchema } from "@/features/auth/schemas/register
 
 import type { TopicsResponse } from "@/features/auth/interfaces/topics";
 import type { RegisterUserResponse } from "@/features/auth/interfaces/RegisterUser";
-import type {
-  RegisterFormDefaults,
-} from "@/features/auth/interfaces/RegisterForm";
+import type { RegisterFormDefaults } from "@/features/auth/interfaces/RegisterForm";
 import { registerFormInitialValues } from "@/features/auth/interfaces/RegisterForm";
 
 type Params = { origin?: string; forcePsw?: boolean };
 
-const createStepFields = (forcePsw?: boolean): Record<number, (keyof RegisterFormDefaults)[]> => {
+const createStepFields = (
+  forcePsw?: boolean,
+): Record<number, (keyof RegisterFormDefaults)[]> => {
   const baseFields = {
     0: ["fullName", "email", "phone"] as (keyof RegisterFormDefaults)[],
     1: ["interests"] as (keyof RegisterFormDefaults)[],
@@ -28,7 +28,13 @@ const createStepFields = (forcePsw?: boolean): Record<number, (keyof RegisterFor
 
   if (forcePsw) {
     return {
-      0: ["fullName", "email", "phone", "password", "confirm_password"] as (keyof RegisterFormDefaults)[],
+      0: [
+        "fullName",
+        "email",
+        "phone",
+        "password",
+        "confirm_password",
+      ] as (keyof RegisterFormDefaults)[],
       1: ["interests"] as (keyof RegisterFormDefaults)[],
       2: ["communication"] as (keyof RegisterFormDefaults)[],
       3: ["frequency"] as (keyof RegisterFormDefaults)[],
@@ -59,7 +65,10 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
   const [error, setError] = useState<string | null>(null);
 
   // validation schema dinámico
-  const validationSchema = useMemo(() => createRegisterValidationSchema(forcePsw), [forcePsw]);
+  const validationSchema = useMemo(
+    () => createRegisterValidationSchema(forcePsw),
+    [forcePsw],
+  );
   const stepFields = useMemo(() => createStepFields(forcePsw), [forcePsw]);
 
   // formik
@@ -101,12 +110,16 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
       const filled = apiResponse.filled_fields;
       const updatedValues: RegisterFormDefaults = {
         ...formik.values,
-        ...(filled.communication_style && { communication: filled.communication_style }),
+        ...(filled.communication_style && {
+          communication: filled.communication_style,
+        }),
         ...(Array.isArray(filled.user_subscription_topics) && {
           interests: filled.user_subscription_topics.map(String),
         }),
         ...(filled.frequency && { frequency: filled.frequency }),
-        ...(apiResponse.new_topic_id && { new_topic_id: apiResponse.new_topic_id }),
+        ...(apiResponse.new_topic_id && {
+          new_topic_id: apiResponse.new_topic_id,
+        }),
       };
 
       setFormInitialValues(updatedValues);
@@ -115,16 +128,19 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
     [formik],
   );
 
-  const shouldRedirectStepByMissingFields = useCallback((missingFields: string[]) => {
-    if (!Array.isArray(missingFields)) return;
+  const shouldRedirectStepByMissingFields = useCallback(
+    (missingFields: string[]) => {
+      if (!Array.isArray(missingFields)) return;
 
-    if (missingFields.includes("user_subscription_topics")) setStep(1);
-    else if (missingFields.includes("communication_style")) setStep(2);
-    else if (missingFields.includes("frequency")) setStep(3);
-    else setStep(4);
+      if (missingFields.includes("user_subscription_topics")) setStep(1);
+      else if (missingFields.includes("communication_style")) setStep(2);
+      else if (missingFields.includes("frequency")) setStep(3);
+      else setStep(4);
 
-    resetErrors();
-  }, [resetErrors]);
+      resetErrors();
+    },
+    [resetErrors],
+  );
 
   const handleRegisterStep1 = useCallback(async () => {
     if (userId && !isStepDirty(0)) {
@@ -133,7 +149,8 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
       return;
     }
 
-    const { fullName, email, phone, password, confirm_password } = formik.values;
+    const { fullName, email, phone, password, confirm_password } =
+      formik.values;
 
     // Crear payload base
     const payload: any = {
@@ -160,7 +177,9 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
         setUserId(response["user_id"] ?? response["user_uuid"]);
 
         if (response["missing_fields"]) {
-          shouldRedirectStepByMissingFields(response["missing_fields"] as string[]);
+          shouldRedirectStepByMissingFields(
+            response["missing_fields"] as string[],
+          );
         } else {
           setStep(1);
           resetErrors();
@@ -206,7 +225,8 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
         payload.topic_ids = formik.values.interests
           .map(Number)
           .filter((id) => id !== null && !isNaN(id));
-        payload.new_topic = payload.topic_ids.length > 0 ? null : formik.values.new_topic;
+        payload.new_topic =
+          payload.topic_ids.length > 0 ? null : formik.values.new_topic;
       }
       if (s === 2) payload.communication_style = formik.values.communication;
       if (s === 3) payload.frequency = formik.values.frequency;
@@ -215,13 +235,13 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
         response = await registerSubscription(payload);
         resetErrors();
       } catch (err: any) {
-          const errDetail = err?.response?.data?.detail?.message;
-          if (errDetail) {
-              setError(errDetail);
-          }else{
-            setErrorApi(true);
-          }
-          success = false;
+        const errDetail = err?.response?.data?.detail?.message;
+        if (errDetail) {
+          setError(errDetail);
+        } else {
+          setErrorApi(true);
+        }
+        success = false;
       }
 
       if (success) {
@@ -246,14 +266,19 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
 
       formik.setTouched(
         fields.reduce(
-          (acc: Record<string, boolean>, f: keyof RegisterFormDefaults) => ({ ...acc, [f]: true }),
+          (acc: Record<string, boolean>, f: keyof RegisterFormDefaults) => ({
+            ...acc,
+            [f]: true,
+          }),
           {} as Record<string, boolean>,
         ),
         true,
       );
 
       const errors = await formik.validateForm();
-      const hasErrors = fields.some((f: keyof RegisterFormDefaults) => !!(errors as any)[f]);
+      const hasErrors = fields.some(
+        (f: keyof RegisterFormDefaults) => !!(errors as any)[f],
+      );
 
       if (!hasErrors && step < 4) {
         if (step === 0) {
@@ -271,21 +296,33 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
         }
       }
     },
-    [formik, handleRegisterStep1, handleRegisterSubscriptionStep, isStepDirty, step],
+    [
+      formik,
+      handleRegisterStep1,
+      handleRegisterSubscriptionStep,
+      isStepDirty,
+      step,
+    ],
   );
 
-  const handlePrev = useCallback((e: React.FormEvent) => {
-    e.preventDefault();
-    if (step > 0) setStep((s) => s - 1);
-    resetErrors();
-  }, [resetErrors, step]);
+  const handlePrev = useCallback(
+    (e: React.FormEvent) => {
+      e.preventDefault();
+      if (step > 0) setStep((s) => s - 1);
+      resetErrors();
+    },
+    [resetErrors, step],
+  );
 
-  const handleAddNewTopic = useCallback((value: string) => {
-    const newTopic = { name: value, topic_id: value, sub_topics: [] };
-    setTopics((prev) => [...prev, newTopic]);
-    formik.setFieldValue("new_topic", value);
-    formik.setFieldValue("interests", [value]);
-  }, [formik]);
+  const handleAddNewTopic = useCallback(
+    (value: string) => {
+      const newTopic = { name: value, topic_id: value, sub_topics: [] };
+      setTopics((prev) => [...prev, newTopic]);
+      formik.setFieldValue("new_topic", value);
+      formik.setFieldValue("interests", [value]);
+    },
+    [formik],
+  );
 
   // cargar topics cuando hay userId
   useEffect(() => {
@@ -308,6 +345,6 @@ export function useRegisterWizard({ origin, forcePsw }: Params = {}) {
     handlePrev,
     handleAddNewTopic,
     error,
-    setError
+    setError,
   };
 }

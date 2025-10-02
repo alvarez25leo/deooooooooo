@@ -16,12 +16,17 @@ export const createRegisterValidationSchema = (forcePsw?: boolean) => {
       .required("El correo electrónico es obligatorio"),
     phone: Yup.string()
       .trim()
-      .matches(/^9\d{8}$/, "El número de celular debe tener 9 dígitos y empezar con 9")
+      .matches(
+        /^9\d{8}$/,
+        "El número de celular debe tener 9 dígitos y empezar con 9",
+      )
       .required("El número de celular es obligatorio"),
     interests: Yup.array()
       .min(1, "Selecciona al menos un interés")
       .required("Selecciona al menos un interés"),
-    communication: Yup.string().trim().required("Selecciona un estilo de comunicación"),
+    communication: Yup.string()
+      .trim()
+      .required("Selecciona un estilo de comunicación"),
     frequency: Yup.string().trim().required("Selecciona una frecuencia"),
   };
 
@@ -60,12 +65,17 @@ export const registerSchemaBase = Yup.object({
     .required("El correo electrónico es obligatorio"),
   phone: Yup.string()
     .trim()
-    .matches(/^9\d{8}$/, "El número de celular debe tener 9 dígitos y empezar con 9")
+    .matches(
+      /^9\d{8}$/,
+      "El número de celular debe tener 9 dígitos y empezar con 9",
+    )
     .required("El número de celular es obligatorio"),
   interests: Yup.array()
     .min(1, "Selecciona al menos un interés")
     .required("Selecciona al menos un interés"),
-  communication: Yup.string().trim().required("Selecciona un estilo de comunicación"),
+  communication: Yup.string()
+    .trim()
+    .required("Selecciona un estilo de comunicación"),
   frequency: Yup.string().trim().required("Selecciona una frecuencia"),
 });
 
@@ -83,5 +93,5 @@ export const passwordValidationSchema = {
 };
 
 export const registerSchemaWithPassword = registerSchemaBase.concat(
-  Yup.object(passwordValidationSchema)
+  Yup.object(passwordValidationSchema),
 );

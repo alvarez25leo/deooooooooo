@@ -9,7 +9,11 @@ type Props = {
   classBase?: string;
 } & Record<string, any>;
 
-export const CustomCheckbox = ({ variant = "primary", classBase = "", ...props }: Props) => {
+export const CustomCheckbox = ({
+  variant = "primary",
+  classBase = "",
+  ...props
+}: Props) => {
   const checkbox = tv({
     slots: {
       // ——— estilos base por defecto (primary) ———

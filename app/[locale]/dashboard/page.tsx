@@ -52,12 +52,13 @@ export default function Dashboard() {
           setTopics(response);
           // Set the first topic as default
           const firstTopicId = response[0].topic_id;
-          console.log("🎯 Dashboard: Seleccionando primer topic:", firstTopicId);
+          console.log(
+            "🎯 Dashboard: Seleccionando primer topic:",
+            firstTopicId,
+          );
           setSelectedTopicId(firstTopicId);
         } else {
-          setTopicsError(
-            "No se encontraron temas disponibles",
-          );
+          setTopicsError("No se encontraron temas disponibles");
         }
       } catch (err) {
         console.error("Error fetching topics:", err);
@@ -109,11 +110,11 @@ export default function Dashboard() {
   };
 
   const handleTopicRemoved = (topicId: number) => {
-    setTopics((prev) => prev.filter(topic => topic.topic_id !== topicId));
-    
+    setTopics((prev) => prev.filter((topic) => topic.topic_id !== topicId));
+
     // Si el tópico removido es el seleccionado, cambiar al primero disponible
     if (selectedTopicId === topicId) {
-      const remainingTopics = topics.filter(t => t.topic_id !== topicId);
+      const remainingTopics = topics.filter((t) => t.topic_id !== topicId);
       if (remainingTopics.length > 0) {
         setSelectedTopicId(remainingTopics[0].topic_id);
       } else {
@@ -173,7 +174,9 @@ export default function Dashboard() {
               <div className="text-red-600 dark:text-red-400 text-lg font-semibold mb-2">
                 Error al cargar los temas
               </div>
-              <div className="text-red-500 dark:text-red-300">{topicsError}</div>
+              <div className="text-red-500 dark:text-red-300">
+                {topicsError}
+              </div>
               <button
                 className="mt-4 bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
                 onClick={() => window.location.reload()}
@@ -236,39 +239,43 @@ export default function Dashboard() {
               onTopicChange={handleTopicChange}
               onAddTopicClick={handleAddTopicClick}
             />
-          ) : !topicsLoading && (
-            <div className="mb-8">
-              <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-12 border border-gray-200 dark:border-gray-700 text-center">
-                <div className="max-w-md mx-auto">
-                  <div className="text-6xl mb-4">📚</div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                    No tienes tópicos seleccionados
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-6">
-                    Comienza tu viaje de aprendizaje agregando tu primer tópico. Elige entre una variedad de temas tecnológicos y empieza a aprender hoy mismo.
-                  </p>
-                  <button
-                    onClick={handleAddTopicClick}
-                    className="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-brand text-white font-semibold px-6 py-3 rounded-lg hover:shadow-lg hover:shadow-primary/30 transition-all duration-300"
-                  >
-                    <svg
-                      className="w-5 h-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
+          ) : (
+            !topicsLoading && (
+              <div className="mb-8">
+                <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-12 border border-gray-200 dark:border-gray-700 text-center">
+                  <div className="max-w-md mx-auto">
+                    <div className="text-6xl mb-4">📚</div>
+                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                      No tienes tópicos seleccionados
+                    </h3>
+                    <p className="text-gray-600 dark:text-gray-400 mb-6">
+                      Comienza tu viaje de aprendizaje agregando tu primer
+                      tópico. Elige entre una variedad de temas tecnológicos y
+                      empieza a aprender hoy mismo.
+                    </p>
+                    <button
+                      onClick={handleAddTopicClick}
+                      className="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-brand text-white font-semibold px-6 py-3 rounded-lg hover:shadow-lg hover:shadow-primary/30 transition-all duration-300"
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2.5}
-                        d="M12 4v16m8-8H4"
-                      />
-                    </svg>
-                    Agregar mi primer tópico
-                  </button>
+                      <svg
+                        className="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2.5}
+                          d="M12 4v16m8-8H4"
+                        />
+                      </svg>
+                      Agregar mi primer tópico
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
+            )
           )}
           <AddTopicModal
             isOpen={isAddTopicModalOpen}
@@ -276,9 +283,8 @@ export default function Dashboard() {
             userTopics={topics}
             onTopicAdded={handleTopicAdded}
             onTopicRemoved={handleTopicRemoved}
-          /> 
+          />
           {/* Add Topic Modal */}
-         
 
           {/* Stats Overview */}
           {roadmaps.length > 0 && (
@@ -345,9 +351,9 @@ export default function Dashboard() {
               {filteredRoadmaps.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {filteredRoadmaps.map((roadmap) => (
-                    <RoadmapCard 
-                      key={roadmap.roadmap_id} 
-                      roadmap={roadmap} 
+                    <RoadmapCard
+                      key={roadmap.roadmap_id}
+                      roadmap={roadmap}
                       onDelete={deleteRoadmap}
                     />
                   ))}
@@ -381,7 +387,8 @@ export default function Dashboard() {
                           No tienes roadmaps disponibles
                         </h3>
                         <p className="text-gray-600 dark:text-gray-400">
-                          No se pudieron cargar los roadmaps disponibles. Por favor, intenta nuevamente.
+                          No se pudieron cargar los roadmaps disponibles. Por
+                          favor, intenta nuevamente.
                         </p>
                       </div>
                     </div>
@@ -396,7 +403,8 @@ export default function Dashboard() {
                             Roadmaps Disponibles
                           </h3>
                           <p className="text-gray-600 dark:text-gray-400">
-                            Explora y suscríbete a los roadmaps disponibles para comenzar tu viaje de aprendizaje
+                            Explora y suscríbete a los roadmaps disponibles para
+                            comenzar tu viaje de aprendizaje
                           </p>
                         </div>
                       </div>
@@ -420,7 +428,8 @@ export default function Dashboard() {
                           No hay roadmaps disponibles
                         </h3>
                         <p className="text-gray-600 dark:text-gray-400">
-                          No se encontraron roadmaps disponibles para este tópico.
+                          No se encontraron roadmaps disponibles para este
+                          tópico.
                         </p>
                       </div>
                     </div>

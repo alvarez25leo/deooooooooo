@@ -6,9 +6,7 @@ import { UserTopic, UserTopicsResponse, Topic } from "../interfaces/topic";
 
 import { api, delJSON, getJSON, postJSON } from "@/common/https/api";
 
-export async function getUserTopics(
-  token: string,
-): Promise<UserTopic[]> {
+export async function getUserTopics(token: string): Promise<UserTopic[]> {
   return getJSON<UserTopic[]>("/user-subscriptions/topics", {
     headers: {
       Authorization: `Bearer ${token}`,
@@ -16,10 +14,11 @@ export async function getUserTopics(
   });
 }
 
-export async function getAllTopics(
-  token: string,
-): Promise<Topic[]> {
-  console.log("📡 getAllTopics: Llamando a /api/topics con token:", token ? "✓" : "✗");
+export async function getAllTopics(token: string): Promise<Topic[]> {
+  console.log(
+    "📡 getAllTopics: Llamando a /api/topics con token:",
+    token ? "✓" : "✗",
+  );
   try {
     // Usar la ruta API local como proxy para evitar problemas de CORS
     const result = await api.get("/topics", {
@@ -42,15 +41,15 @@ export async function subscribeToTopic(
   console.log("📡 subscribeToTopic: Suscribiendo a topic:", topicId);
   try {
     // Usar la ruta API local como proxy para evitar problemas de CORS
-  
+
     const result = await postJSON<{ success: boolean; error?: string }>(
       `/user-subscriptions/topics/${topicId}`,
-      { },
+      {},
       {
         headers: {
           Authorization: `Bearer ${token}`,
         },
-      }
+      },
     );
     console.log("📡 subscribeToTopic: Suscripción exitosa:", result);
     return result;
@@ -95,7 +94,7 @@ export async function subscribeToRoadmap(
         headers: {
           Authorization: `Bearer ${token}`,
         },
-      }
+      },
     );
     console.log("📡 subscribeToRoadmap: Suscripción exitosa:", result);
     return result;
@@ -103,7 +102,10 @@ export async function subscribeToRoadmap(
     console.error("📡 subscribeToRoadmap: Error en la suscripción:", error);
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Error al suscribirse al roadmap"
+      error:
+        error instanceof Error
+          ? error.message
+          : "Error al suscribirse al roadmap",
     };
   }
 }
@@ -120,13 +122,17 @@ export async function deleteUserRoadmap(
         Authorization: `Bearer ${token}`,
       },
     });
-    console.log("📡 deleteUserRoadmap: Roadmap eliminado exitosamente:", roadmapId);
+    console.log(
+      "📡 deleteUserRoadmap: Roadmap eliminado exitosamente:",
+      roadmapId,
+    );
     return { success: true };
   } catch (error) {
     console.error("📡 deleteUserRoadmap: Error al eliminar roadmap:", error);
-    return { 
-      success: false, 
-      error: error instanceof Error ? error.message : "Error al eliminar el roadmap" 
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Error al eliminar el roadmap",
     };
   }
 }

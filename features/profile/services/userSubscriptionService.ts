@@ -23,6 +23,7 @@ export interface UpdateUserSubscriptionFieldsRequest {
   response_detail?: "short" | "long";
   name: string;
   voice: "male" | "female";
+  reply_by_audio?: boolean;
 }
 
 export class UserSubscriptionService {

@@ -131,6 +131,7 @@ export default function ProfileSettingsForm() {
         name: settings.name,
         is_active: settings.subscriptionActive,
         voice: settings.selectedVoice,
+        reply_by_audio: settings.audioResponse,
         // Only include fields that have values (not empty strings)
         ...(settings.reminderFrequency && {
           frequency: settings.reminderFrequency,

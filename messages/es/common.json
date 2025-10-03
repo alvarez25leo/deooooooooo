@@ -538,5 +538,27 @@
         }
       }
     }
+  },
+  "footer": {
+    "sections": {
+      "product": {
+        "title": "Producto",
+        "howItWorks": "Cómo Funciona",
+        "faq": "Preguntas Frecuentes", 
+        "startNow": "Empezar ahora"
+      },
+      "company": {
+        "title": "Compañía",
+        "aboutUs": "Sobre Nosotros",
+        "privacy": "Política de privacidad",
+        "terms": "Términos y Condiciones"
+      },
+      "conecta": {
+        "title": "Conecta",
+        "whatsapp": "Empieza en WhatsApp",
+        "email": "contacto@vocaria.lat"
+      }
+    },
+    "copyright": "© {year} On Road Technology Solutions | Powered by On Road Technology Solutions"
   }
 }

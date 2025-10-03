@@ -88,7 +88,7 @@ export default function TestimonialsSection() {
   return (
     <section className="w-full flex flex-col items-center gap-12 mx-auto max-w-6xl my-30 md:my-40 px-4 md:px-0">
       {/* Header Section - Now on top */}
-      <div>
+      <div className="w-full">
         <BadgeComponent {...badgeProps}>
           <div className="bg-primary text-base text-[#2D0A2D] px-4 py-2 rounded-full inline-flex gap-2 mb-6">
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">

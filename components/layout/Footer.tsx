@@ -1,5 +1,6 @@
 // components/layout/Footer.tsx
 import Link from "next/link";
+import { useTranslations } from 'next-intl';
 
 import VocariaLogo from "@/common/svgs/logo/VocariaLogo";
 
@@ -10,6 +11,8 @@ type Props = {
 const year = new Date().getFullYear();
 
 export default function Footer({ className }: Props) {
+  const t = useTranslations('footer');
+
   return (
     <footer
       className={["w-full bg-transparent text-white/80", className || ""].join(
@@ -25,28 +28,28 @@ export default function Footer({ className }: Props) {
             </Link>
           </div>
 
-          {/* Producto */}
+          {/* Product */}
           <nav
-            aria-labelledby="footer-producto"
+            aria-labelledby="footer-product"
             className="space-y-3 text-[#D4D4D4]"
           >
-            <h3 className="text-white font-semibold" id="footer-producto">
-              Producto
+            <h3 className="text-white font-semibold" id="footer-product">
+              {t('sections.product.title')}
             </h3>
             <ul className="space-y-1 text-sm">
               <li>
                 <Link className="hover:text-white" href="#">
-                  Cómo Funciona
+                  {t('sections.product.howItWorks')}
                 </Link>
               </li>
               <li>
                 <Link className="hover:text-white" href="#">
-                  Preguntas Frecuentes
+                  {t('sections.product.faq')}
                 </Link>
               </li>
               <li>
                 <Link className="hover:text-white" href="#">
-                  Empezar ahora
+                  {t('sections.product.startNow')}
                 </Link>
               </li>
             </ul>
@@ -54,26 +57,26 @@ export default function Footer({ className }: Props) {
 
           {/* Compañía */}
           <nav
-            aria-labelledby="footer-compania"
+            aria-labelledby="footer-company"
             className="space-y-3 text-[#D4D4D4]"
           >
-            <h3 className="text-white font-semibold" id="footer-compania">
-              Compañía
+            <h3 className="text-white font-semibold" id="footer-company">
+              {t('sections.company.title')}
             </h3>
             <ul className="space-y-1 text-sm">
               <li>
                 <Link className="hover:text-white" href="#">
-                  Sobre Nosotros
+                  {t('sections.company.aboutUs')}
                 </Link>
               </li>
               <li>
                 <Link className="hover:text-white" href="/privacy">
-                  Política de privacidad
+                  {t('sections.company.privacy')}
                 </Link>
               </li>
               <li>
                 <Link className="hover:text-white" href="/terms">
-                  Términos y Condiciones
+                  {t('sections.company.terms')}
                 </Link>
               </li>
             </ul>
@@ -85,7 +88,7 @@ export default function Footer({ className }: Props) {
             className="space-y-3 text-[#D4D4D4]"
           >
             <h3 className="text-white font-semibold" id="footer-conecta">
-              Conecta
+              {t('sections.conecta.title')}
             </h3>
             <ul className="space-y-1 text-sm text-red">
               <li>
@@ -95,7 +98,7 @@ export default function Footer({ className }: Props) {
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  <span>👉</span> Empieza en WhatsApp
+                  <span>👉</span> {t('sections.conecta.whatsapp')}
                 </a>
               </li>
               <li>
@@ -103,7 +106,7 @@ export default function Footer({ className }: Props) {
                   className="hover:text-white inline-flex items-center gap-2"
                   href="/"
                 >
-                  <span>📧</span> contacto@vocaria.lat
+                  <span>📧</span> {t('sections.conecta.email')}
                 </a>
               </li>
             </ul>
@@ -112,8 +115,7 @@ export default function Footer({ className }: Props) {
 
         {/* Copy */}
         <div className="mt-10 text-center text-xs text-white">
-          © {year} On Road Technology Solutions | Powered by On Road Technology
-          Solutions
+          {t('copyright', { year })}
         </div>
       </div>
     </footer>

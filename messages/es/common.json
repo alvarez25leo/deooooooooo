@@ -187,10 +187,8 @@
         "story_based": "Basado en Historias"
       },
       "voices": {
-        "female-1": "Voz Femenina 1",
-        "female-2": "Voz Femenina 2",
-        "male-1": "Voz Masculina 1",
-        "male-2": "Voz Masculina 2"
+        "female": "Voz Femenina",
+        "male": "Voz Masculina"
       }
     },
     "language": {
@@ -387,10 +385,8 @@
         "story_based": "Basado en Historias"
       },
       "voices": {
-        "female-1": "Voz Femenina 1",
-        "female-2": "Voz Femenina 2",
-        "male-1": "Voz Masculina 1",
-        "male-2": "Voz Masculina 2"
+        "female": "Voz Femenina",
+        "male": "Voz Masculina"
       }
     }
   },

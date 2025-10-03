@@ -165,7 +165,7 @@ export function RelatedRoadmapCard({
                                 <h3 className="text-sm font-medium text-gray-900">
                                   {unit.exam_id
                                     ? `Examen ${unit.level}`
-                                    : unit.word_text 
+                                    : unit.word_text
                                       ? capitalizeText(unit.word_text)
                                       : `Unidad ${unit.order}`}
                                 </h3>

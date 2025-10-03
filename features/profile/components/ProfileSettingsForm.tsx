@@ -27,7 +27,7 @@ interface ProfileSettings {
   responseType: string;
   explanationType: string;
   audioResponse: boolean;
-  selectedVoice: string;
+  selectedVoice: "male" | "female";
 }
 
 const initialSettings: ProfileSettings = {
@@ -39,7 +39,7 @@ const initialSettings: ProfileSettings = {
   responseType: "",
   explanationType: "",
   audioResponse: false,
-  selectedVoice: "female-1",
+  selectedVoice: "female",
 };
 
 // These will be populated with translations in the component
@@ -64,10 +64,22 @@ const responseTypes = [{ key: "short" }, { key: "long" }];
 const explanationTypes = [{ key: "direct" }, { key: "story_based" }];
 
 const voiceOptions = [
-  { key: "female-1" },
-  { key: "female-2" },
-  { key: "male-1" },
-  { key: "male-2" },
+  {
+    key: "female",
+    icon: (
+      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 1H5C3.89 1 3 1.89 3 3V21C3 22.11 3.89 23 5 23H11V21H5V3H13V9H21Z" />
+      </svg>
+    ),
+  },
+  {
+    key: "male",
+    icon: (
+      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M9 9C10.29 9 11.5 9.41 12.47 10.11L17.58 5H13V3H21V11H19V6.41L13.89 11.5C14.59 12.5 15 13.7 15 15C15 18.31 12.31 21 9 21S3 18.31 3 15S5.69 9 9 9M9 11A4 4 0 0 0 5 15A4 4 0 0 0 9 19A4 4 0 0 0 13 15A4 4 0 0 0 9 11Z" />
+      </svg>
+    ),
+  },
 ];
 
 export default function ProfileSettingsForm() {
@@ -116,12 +128,22 @@ export default function ProfileSettingsForm() {
     try {
       // Prepare the data for the API call
       const updateData: UpdateUserSubscriptionFieldsRequest = {
-        frequency: settings.reminderFrequency,
-        is_active: settings.subscriptionActive,
-        communication_style: settings.communicationStyle,
-        explanation_type: settings.explanationType,
-        response_detail: settings.responseType as "short" | "long",
         name: settings.name,
+        is_active: settings.subscriptionActive,
+        voice: settings.selectedVoice,
+        // Only include fields that have values (not empty strings)
+        ...(settings.reminderFrequency && {
+          frequency: settings.reminderFrequency,
+        }),
+        ...(settings.communicationStyle && {
+          communication_style: settings.communicationStyle,
+        }),
+        ...(settings.explanationType && {
+          explanation_type: settings.explanationType,
+        }),
+        ...(settings.responseType && {
+          response_detail: settings.responseType as "short" | "long",
+        }),
       };
 
       // Call the API to update user subscription fields
@@ -705,37 +727,48 @@ export default function ProfileSettingsForm() {
                         value={[settings.selectedVoice]}
                         onValueChange={(values) => {
                           if (values.length > 0) {
-                            updateSetting("selectedVoice", values[0]);
+                            updateSetting(
+                              "selectedVoice",
+                              values[0] as "male" | "female",
+                            );
                           }
                         }}
                       >
                         {translatedVoiceOptions.map((voice) => (
                           <div
                             key={voice.key}
-                            className={`p-3 rounded-lg border cursor-pointer transition-all duration-200 ${
+                            className={`p-4 rounded-lg border cursor-pointer transition-all duration-200 ${
                               settings.selectedVoice === voice.key
                                 ? "border-primary bg-primary/5 text-primary"
                                 : "border-gray-200 dark:border-gray-600 hover:border-primary/50"
                             }`}
                             onClick={() =>
-                              updateSetting("selectedVoice", voice.key)
+                              updateSetting(
+                                "selectedVoice",
+                                voice.key as "male" | "female",
+                              )
                             }
                           >
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-4">
                               <div
-                                className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                                className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
                                   settings.selectedVoice === voice.key
                                     ? "border-primary bg-primary"
                                     : "border-gray-300 dark:border-gray-500"
                                 }`}
                               >
-                                {settings.selectedVoice === voice.key && (
-                                  <div className="w-2 h-2 bg-white rounded-full" />
-                                )}
+                                {settings.selectedVoice === voice.key ? (
+                                  <div className="w-3 h-3 bg-white rounded-full" />
+                                ) : null}
                               </div>
-                              <span className="text-gray-900 dark:text-white font-medium">
-                                {voice.label}
-                              </span>
+                              <div className="flex items-center gap-2">
+                                <div className="text-gray-600 dark:text-gray-400">
+                                  {voice.icon}
+                                </div>
+                                <span className="text-gray-900 dark:text-white font-medium">
+                                  {voice.label}
+                                </span>
+                              </div>
                             </div>
                           </div>
                         ))}

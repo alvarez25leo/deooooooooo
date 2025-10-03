@@ -16,12 +16,13 @@ export interface UserSubscription {
 }
 
 export interface UpdateUserSubscriptionFieldsRequest {
-  frequency: string;
+  frequency?: string;
   is_active: boolean;
-  communication_style: string;
-  explanation_type: string;
-  response_detail: "short" | "long";
+  communication_style?: string;
+  explanation_type?: string;
+  response_detail?: "short" | "long";
   name: string;
+  voice: "male" | "female";
 }
 
 export class UserSubscriptionService {

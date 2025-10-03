@@ -187,10 +187,8 @@
         "story_based": "Story-based"
       },
       "voices": {
-        "female-1": "Female Voice 1",
-        "female-2": "Female Voice 2",
-        "male-1": "Male Voice 1",
-        "male-2": "Male Voice 2"
+        "female": "Female Voice",
+        "male": "Male Voice"
       }
     },
     "language": {

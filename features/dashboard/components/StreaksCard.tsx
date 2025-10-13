@@ -171,7 +171,7 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
             </div>
             <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
               <div
-                className="h-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-1000"
+                className="h-2 rounded-full bg-primary bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-1000"
                 style={{ width: `${safeWeeklyProgressPercent}%` }}
               />
             </div>
@@ -186,7 +186,7 @@ export function StreaksCard({ roadmaps }: StreaksCardProps) {
           </div>
 
           <div className="text-center">
-            <div className="text-xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+            <div className="text-xl font-bold bg-primary bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
               {safeWeeklyProgress}
             </div>
             <div className="text-xs text-gray-600 dark:text-gray-400">

@@ -43,7 +43,10 @@ export default function BenefitsSection() {
         </div>
         <div className="font-semibold text-xl flex-1">
           <HeadlineRise from="right">
-            <div className="md:pl-30 text-justify">{t("description")}</div>
+            <div className="md:pl-30 text-justify">
+              <p>{t("description1")}</p>
+              <p>{t("description2")}</p>
+            </div>
           </HeadlineRise>
         </div>
       </div>

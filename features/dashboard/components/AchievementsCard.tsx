@@ -142,7 +142,7 @@ export function AchievementsCard({ roadmaps }: AchievementsCardProps) {
                 className="flex items-center space-x-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg"
               >
                 <div
-                  className={`w-8 h-8 bg-gradient-to-r ${achievement.color} rounded-full flex items-center justify-center`}
+                  className={`w-8 h-8 bg-primary bg-gradient-to-r ${achievement.color} rounded-full flex items-center justify-center`}
                 >
                   <span className="text-white text-sm">{achievement.icon}</span>
                 </div>

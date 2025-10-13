@@ -338,78 +338,89 @@
   },
   "home": {
     "hero": {
-      "badge": "PERSONALIZED MICROLEARNING ON WHATSAPP",
-      "title": "Learn what matters, without wasting time searching.",
-      "description": "Receive brief words and concepts, with clear examples adapted to your style. Everything in short messages, without new apps and without extra effort.",
-      "cta": "Start now for free"
+      "badge": "Microlearning that transforms how you speak and think",
+      "title1": "Learn without searching.",
+      "title2": "Words that change how you think, speak and connect.",
+      "description": "Receive a word or concept daily —in English or Spanish— with real examples and clear meaning. Learn it, remember it, and use it naturally in your conversations, presentations, or projects.",
+      "cta": "Learn your first word today"
     },
     "benefits": {
       "title": "Learn without pressure,",
-      "subtitle": "just brief and clear messages",
-      "description": "Vocaria is made for curious people who want to learn every day in a practical way, without new apps and without wasting time.",
+      "subtitle": "Just messages that make you think, remember and connect.",
+      "description1": "Vocaria is for those who want to learn naturally —curious, creative people eager to better understand the language of the world around them.",
+      "description2": "No new apps, no stress. Just clear messages that inspire you and help you communicate better every day.",
       "items": {
         "personalized": {
           "title": "100% Personalized",
-          "description": "AI learns your level, interests and objectives. Each lesson is unique to you, not generic content."
+          "description": "Vocaria learns from you and adapts each word to your interests and pace."
         },
         "natural": {
           "title": "Natural Messages",
-          "description": "Real conversations, not robotic exercises. Learn as you would actually speak in real life."
+          "description": "You learn in the same language you speak, without robotic phrases."
         },
         "micro": {
           "title": "Daily Micro-Lessons",
-          "description": "3-5 minutes a day. Enough to progress, so short that you'll always have time."
+          "description": "5 minutes a day, enough to progress without feeling pressure."
         },
         "repetition": {
           "title": "Smart Repetition",
-          "description": "The system detects what you forget and reinforces it automatically. Scientific learning without effort"
+          "description": "Reinforces what you forget and turns learning into a habit."
         }
       }
     },
     "faq": {
-      "badge": "Frequently Asked Questions",
-      "title": "Solve your doubts",
+      "badge": "Real questions",
+      "title": "simple answers.",
       "subtitle": "Frequently Asked Questions",
-      "description": "Learn without leaving your favorite messaging app. Vocaria allows you to consume and manage content directly from WhatsApp: simple, fast and without distractions. Everything in one place, with the security and support you need.",
+      "description1": "We want you to learn without interruptions and with complete confidence.",
+      "description2": "Here are some quick answers about how Vocaria works.",
       "items": {
-        "what": {
+        "faq1": {
           "title": "What is Vocaria?",
-          "content": "Vocaria is a digital platform that offers a brief explanation of Vocaria's main service, for example: \"voice and artificial intelligence-based business communication solutions\"."
+          "content": "Your learning companion on WhatsApp. It sends you words and concepts with real examples, so you can use them naturally in your daily life."
         },
-        "register": {
-          "title": "Do I need to register to use Vocaria?",
-          "content": "Yes, it is necessary to create an account to access all functionalities."
+        "faq2": {
+          "title": "Do I need to register?",
+          "content": "Yes, just once. In less than a minute you'll be ready to learn without searching."
         },
-        "devices": {
-          "title": "Can I use Vocaria from any device?",
-          "content": "Yes, you can access Vocaria from any device with an Internet connection."
+        "faq3": {
+          "title": "Can I use it from any device?",
+          "content": "Yes. It works directly from WhatsApp, whether mobile or web."
         },
-        "cancel": {
+        "faq4": {
           "title": "Can I cancel my account?",
-          "content": "You can cancel your account at any time from your profile settings."
+          "content": "Of course. Just write “Stop” and we'll pause your messages (although many come back 😉)."
+        },
+        "faq5": {
+          "title": "Can I choose the topics?",
+          "content": "Yes, Vocaria adapts to you: technology, mindset, sports, marketing and more."
+        },
+        "faq6": {
+          "title": "Does it cost anything?",
+          "content": "Start free with no commitment. If you like it, you'll be able to access advanced paths later on."
         }
       }
     },
     "testimonials": {
       "badge": "Testimonials",
-      "title": "What our users say",
-      "subtitle": ", real people with real results.",
-      "description": "Thousands of people are already learning intelligently with Vocaria. Discover how it's transforming their way of acquiring knowledge.",
+      "title": "Real people",
+      "subtitle": ", real learning.",
+      "description": "Every day more people discover that learning doesn't require effort, just curiosity. These are some of their experiences with Vocaria.",
       "items": {
-        "carlos1": {
-          "name": "Carlos González",
-          "role": "Entrepreneur",
-          "testimonial": "Vocaria changed my way of learning. Now I understand marketing concepts that seemed impossible to me before, all from WhatsApp and in minutes."
+        "user1": {
+          "name": "Diego Fernández",
+          "role": "Tech Entrepreneur",
+          "testimonial": "Vocaria took away the frustration of having to search all the time. Now I learn words that I use in my meetings and they sound natural."
         },
-        "carlos2": {
-          "name": "Carlos Rodríguez",
-          "role": "Business Student",
-          "testimonial": "The best thing is that I can learn while I'm on the subway. The concepts arrive just when I need them and are super clear."
+        "user2": {
+          "name": "Roberto Salas",
+          "role": "Digital Marketer",
+          "testimonial": "An app teaches me through WhatsApp... and without realizing it, I've already incorporated dozens of concepts. It's learning without feeling like I'm studying."
         },
-        "ana": {
-          "name": "Ana Martínez",
-          "role": "Sales Professional",
-          "testimonial": "Incredible how something so simple can be so effective. Now I handle terms that I didn't understand before and my team notices."
+        "user3": {
+          "name": "Sofía Rivas",
+          "role": "Leadership Coach",
+          "testimonial": "I love how each word comes with a real example. I don't just learn, I connect with the meaning."
         }
       }
     },
@@ -431,39 +442,42 @@
     },
     "instructions": {
       "title": "Learn in 3 simple steps,",
-      "subtitle": "without new apps or complications.",
+      "subtitle": "No new apps, no complications. Just curiosity, intention and your desire to learn.",
       "items": {
         "register": {
           "title": "Register in seconds",
-          "description": "Leave your name, email and WhatsApp. That's it."
+          "description": "Just your name and your WhatsApp. In less than a minute, you're already part of a community that learns without searching."
         },
         "personalize": {
           "title": "Personalize your experience",
-          "description": "Choose what topics you want to learn, how you prefer your bot to talk to you and how often to receive messages."
+          "description": "Choose the topics that inspire you most —technology, leadership, sports, mindset or whatever moves you. Vocaria adapts to you: tone, pace and frequency, all your way."
         },
         "learn": {
           "title": "Learn directly on WhatsApp",
-          "description": "Receive clear concepts, examples and practical reminders in your favorite chat."
+          "description": "Receive words and concepts with real examples, in the same chat where you talk to your friends. Simple, natural and effortless: learning as it should be."
         }
       }
     },
     "moreBenefits": {
+      "title": "Learn how you speak. ",
+      "subtitle": "In the same chat where you talk, now you also grow.",
+      "description": "One word a day can change the way you speak, think and connect.",
       "items": {
         "access": {
-          "title": "Easy access:",
-          "description": "Everything arrives directly to your WhatsApp."
+          "title": "Frictionless access:",
+          "description": "Everything comes directly to your WhatsApp. You don't need new apps or external reminders: Vocaria adapts to you, wherever you are."
         },
         "fast": {
-          "title": "Fast learning:",
-          "description": "Concepts in minutes, not hours."
+          "title": "Instant learning:",
+          "description": "Learn in minutes what will serve you for a lifetime. Clear concepts, real examples and words you'll remember effortlessly."
         },
         "personalized": {
-          "title": "Personalized content:",
-          "description": "According to your interests and style."
+          "title": "Content with soul:",
+          "description": "Each message is unique, adapted to your style, interests and level. Vocaria doesn't fill you with data, it delivers clarity and meaning."
         },
         "reminders": {
-          "title": "Automatic reminders:",
-          "description": "So you don't lose consistency."
+          "title": "Natural consistency:",
+          "description": "Vocaria accompanies you so you don't lose your rhythm. Small reminders, big progress. This is how the habit of learning is built without feeling pressure."
         }
       }
     }

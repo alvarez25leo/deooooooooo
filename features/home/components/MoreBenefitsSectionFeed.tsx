@@ -43,7 +43,7 @@ export default function MoreBenefitsSectionFeed() {
         >
           <LearningBubble
             avatar={instruction.avatar}
-            className="max-w-sm mx-auto"
+            className="max-w-md mx-auto"
             logoPosition={instruction.logoPosition}
             text={instruction.text}
             title={instruction.title}

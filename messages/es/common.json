@@ -409,78 +409,89 @@
   },
   "home": {
     "hero": {
-      "badge": "MICROAPRENDIZAJE PERSONALIZADO EN WHATSAPP",
-      "title": "Aprende lo que importa, sin perder tiempo buscando.",
-      "description": "Recibe palabras y conceptos breves, con ejemplos claros y adaptados a tu estilo. Todo en mensajes cortos, sin apps nuevas y sin esfuerzo extra.",
-      "cta": "Empieza ahora gratis"
+      "badge": "Microaprendizaje que transforma cómo hablas y piensas",
+      "title1": "Aprende sin buscar.",
+      "title2": "Las palabras que cambian cómo piensas, hablas y conectas.",
+      "description": "Recibe cada día una palabra o concepto —en inglés o español— con ejemplos reales y significado claro. Apréndelo, recuérdalo y úsalo naturalmente en tus conversaciones, presentaciones o proyectos.",
+      "cta": "Aprende tu primera palabra hoy"
     },
     "benefits": {
       "title": "Aprende sin presión,",
-      "subtitle": "solo mensajes breves y claros",
-      "description": "Vocaria está hecho para personas curiosas que quieren aprender todos los días de manera práctica, sin apps nuevas y sin perder tiempo.",
+      "subtitle": "Solo mensajes que te hacen pensar, recordar y conectar.",
+      "description1": "Vocaria es para quienes quieren aprender de forma natural —personas curiosas, creativas y con ganas de entender mejor el lenguaje del mundo que las rodea.",
+      "description2": "Sin apps nuevas, sin estrés. Solo mensajes claros que te inspiran y te ayudan a comunicarte mejor cada día.",
       "items": {
         "personalized": {
           "title": "100% Personalizado",
-          "description": "La IA aprende tu nivel, intereses y objetivos. Cada lección es única para ti, no contenido genérico."
+          "description": "Vocaria aprende de ti y adapta cada palabra a tus intereses y ritmo."
         },
         "natural": {
           "title": "Mensajes Naturales",
-          "description": "Conversaciones reales, no ejercicios robóticos. Aprende como realmente hablarías en la vida real."
+          "description": "Aprendes en el mismo lenguaje con el que hablas, sin frases robóticas."
         },
         "micro": {
           "title": "Micro-Lecciones Diarias",
-          "description": "3-5 minutos al día. Suficiente para progresar, tan corto que siempre tendrás tiempo."
+          "description": "5 minutos al día, suficiente para progresar sin sentir presión."
         },
         "repetition": {
           "title": "Repetición Inteligente",
-          "description": "El sistema detecta lo que olvidas y lo refuerza automáticamente. Aprendizaje científico sin esfuerzo"
+          "description": "Refuerza lo que olvidas y convierte el aprendizaje en hábito."
         }
       }
     },
     "faq": {
-      "badge": "Preguntas Frecuentes",
-      "title": "Resuelve tus dudas",
+      "badge": "Preguntas reales",
+      "title": "respuestas simples.",
       "subtitle": "Preguntas Frecuentes",
-      "description": "Aprende sin salir de tu app de mensajería favorita. Vocaria te permite consumir y gestionar contenidos directamente desde WhatsApp: simple, rápido y sin distracciones. Todo en un solo lugar, con la seguridad y soporte que necesitas.",
+      "description1": "Queremos que aprendas sin interrupciones y con toda la confianza.",
+      "description2": "Aquí te dejamos algunas respuestas rápidas sobre cómo funciona Vocaria.",
       "items": {
-        "what": {
+        "faq1": {
           "title": "¿Qué es Vocaria?",
-          "content": "Vocaria es una plataforma digital que ofrece explicar brevemente el servicio principal de Vocaria, por ejemplo: \"soluciones de comunicación empresarial basadas en voz e inteligencia artificial\"."
+          "content": "Tu compañero de aprendizaje en WhatsApp. Te envía palabras y conceptos con ejemplos reales, para que los uses naturalmente en tu día a día."
         },
-        "register": {
-          "title": "¿Necesito registrarme para usar Vocaria?",
-          "content": "Si, es necesario crear una cuenta para acceder a todas las funcionalidades."
+        "faq2": {
+          "title": "¿Necesito registrarme?",
+          "content": "Sí, solo una vez. En menos de un minuto estarás listo para aprender sin buscar."
         },
-        "devices": {
-          "title": "¿Puedo usar Vocaria desde cualquier dispositivo?",
-          "content": "Sí, puedes acceder a Vocaria desde cualquier dispositivo con conexión a Internet."
+        "faq3": {
+          "title": "¿Puedo usarlo desde cualquier dispositivo?",
+          "content": "Sí. Funciona directamente desde WhatsApp, ya sea móvil o web."
         },
-        "cancel": {
+        "faq4": {
           "title": "¿Puedo cancelar mi cuenta?",
-          "content": "Puedes cancelar tu cuenta en cualquier momento desde la configuración de tu perfil."
+          "content": "Claro. Solo escribe “Detener” y pausaremos tus envíos (aunque muchos regresan 😉)."
+        },
+        "faq5": {
+          "title": "¿Puedo elegir los temas?",
+          "content": "Sí, Vocaria se adapta a ti: tecnología, mentalidad, deporte, marketing y más."
+        },
+        "faq6": {
+          "title": "¿Tiene costo?",
+          "content": "Comienza gratis y sin compromiso. Si te gusta, podrás acceder a rutas avanzadas más adelante."
         }
       }
     },
     "testimonials": {
       "badge": "Testimonios",
-      "title": "Lo que dicen nuestros usuarios",
-      "subtitle": ", personas reales con resultados reales.",
-      "description": "Miles de personas ya están aprendiendo de forma inteligente con Vocaria. Descubre cómo está transformando su manera de adquirir conocimiento.",
+      "title": "Personas reales",
+      "subtitle": ", aprendizajes reales.",
+      "description": "Cada día más personas descubren que aprender no requiere esfuerzo, solo curiosidad.Estas son algunas de sus experiencias con Vocaria.",
       "items": {
-        "carlos1": {
-          "name": "Carlos González",
-          "role": "Emprendedor",
-          "testimonial": "Vocaria cambió mi forma de aprender. Ahora entiendo conceptos de marketing que antes me parecían imposibles, todo desde WhatsApp y en minutos."
+        "user1": {
+          "name": "Diego Fernández",
+          "role": "Emprendedor tech",
+          "testimonial": "Vocaria me quitó la frustración de tener que buscar todo el tiempo. Ahora aprendo palabras que uso en mis reuniones y suenan naturales."
         },
-        "carlos2": {
-          "name": "Carlos Rodríguez",
-          "role": "Estudiante de Negocios",
-          "testimonial": "Lo mejor es que puedo aprender mientras voy en el metro. Los conceptos llegan justo cuando los necesito y son súper claros."
+        "user2": {
+          "name": "Roberto Salas",
+          "role": "Marketer Digital",
+          "testimonial": "Una app me enseña por WhatsApp… y sin darme cuenta ya incorporé decenas de conceptos. Es aprender sin sentir que estudio."
         },
-        "ana": {
-          "name": "Ana Martínez",
-          "role": "Profesional en Ventas",
-          "testimonial": "Increíble cómo algo tan simple puede ser tan efectivo. Ahora manejo términos que antes no entendía y mi equipo lo nota."
+        "user3": {
+          "name": "Sofía Rivas",
+          "role": "Coach de liderazgo",
+          "testimonial": "Me encanta cómo cada palabra viene con un ejemplo real. No solo aprendo, conecto con el significado."
         }
       }
     },
@@ -502,39 +513,42 @@
     },
     "instructions": {
       "title": "Aprende en 3 pasos simples,",
-      "subtitle": "sin apps nuevas ni complicaciones.",
+      "subtitle": "Sin apps nuevas, sin complicaciones. Solo curiosidad, intención y tus ganas de aprender.",
       "items": {
         "register": {
           "title": "Regístrate en segundos",
-          "description": "Deja tu nombre, correo y WhatsApp. Nada más."
+          "description": "Solo tu nombre y tu WhatsApp. En menos de un minuto, ya formas parte de una comunidad que aprende sin buscar."
         },
         "personalize": {
           "title": "Personaliza tu experiencia",
-          "description": "Elige qué temas quieres aprender, cómo prefieres que te hable tu bot y cada cuánto recibir mensajes."
+          "description": "Elige los temas que más te inspiran —tecnología, liderazgo, deporte, mentalidad o lo que te mueve.Vocaria se adapta a ti: tono, ritmo y frecuencia, todo a tu manera."
         },
         "learn": {
           "title": "Aprende directo en WhatsApp",
-          "description": "Recibe conceptos claros, ejemplos y recordatorios prácticos en tu chat favorito."
+          "description": "Recibe palabras y conceptos con ejemplos reales, en el mismo chat donde hablas con tus amigos. Simple, natural y sin esfuerzo: el aprendizaje como debería ser."
         }
       }
     },
     "moreBenefits": {
+      "title": "Aprende como hablas. ",
+      "subtitle": "En el mismo chat donde conversas, ahora también creces.",
+      "description": "Una palabra al día puede cambiar tu forma de hablar, de pensar y de conectar.",
       "items": {
         "access": {
-          "title": "Fácil acceso:",
-          "description": "Todo llega directo a tu WhatsApp."
+          "title": "Acceso sin fricción:",
+          "description": "Todo llega directo a tu WhatsApp. No necesitas apps nuevas ni recordatorios externos: Vocaria se adapta a ti, estés donde estés."
         },
         "fast": {
-          "title": "Aprendizaje rápido:",
-          "description": "Conceptos en minutos, no en horas."
+          "title": "Aprendizaje instantáneo:",
+          "description": "Aprende en minutos lo que te servirá toda la vida. Conceptos claros, ejemplos reales y palabras que recordarás sin esfuerzo."
         },
         "personalized": {
-          "title": "Contenido personalizado:",
-          "description": "Según tus intereses y tu estilo."
+          "title": "Contenido con alma:",
+          "description": "Cada mensaje es único, adaptado a tu estilo, tus intereses y tu nivel. Vocaria no te llena de datos, te entrega claridad y sentido."
         },
         "reminders": {
-          "title": "Recordatorios automáticos:",
-          "description": "Para que no pierdas la constancia."
+          "title": "Constancia natural:",
+          "description": "Vocaria te acompaña para que no pierdas el ritmo. Pequeños recordatorios, grandes progresos. Así se construye el hábito de aprender sin sentir presión."
         }
       }
     }

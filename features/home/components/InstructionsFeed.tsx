@@ -33,7 +33,7 @@ export default function InstructionsFeed() {
   const DURATION = 4.2;
 
   return (
-    <section className="w-full flex flex-col items-center gap-5 mx-auto max-w-6xl px-10 md:px-0 lg:px-20">
+    <section className="w-full flex flex-col items-center gap-5 mx-auto max-w-6xl px-10 md:px-0 lg:px-10">
       {instructions.map((instruction, index) => (
         <SineFloat
           key={index}

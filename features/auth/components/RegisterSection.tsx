@@ -12,8 +12,10 @@ export default function RegisterSection() {
       <div className="text-white flex flex-1 flex-col gap-2">
         <div className="text-5xl">
           <HeadlineRise from="left">
-            <span className="font-bold">{t("title")}</span>
-            <span className="font-extralight">{t("subtitle")}</span>
+            <h2>
+              <span className="font-bold">{t("title")}</span>
+              <span className="font-extralight">{t("subtitle")}</span>
+            </h2>
           </HeadlineRise>
         </div>
         <HeadlineRise from="left">

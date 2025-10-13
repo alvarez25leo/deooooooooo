@@ -21,24 +21,24 @@ export default function HeroSection() {
   return (
     <section className="w-full flex gap-2 items-center justify-center flex-col">
       {!startedFromCta && (
-        <div className="text-purple-600 border border-purple-200 shadow-lg px-5 py-2.5 rounded-full font-bold text-center mb-4 uppercase">
+        <h1 className="text-purple-600 border border-purple-200 shadow-lg px-5 py-2.5 rounded-full font-bold text-center mb-4 uppercase">
           🚀 {t("badge")}
-        </div>
+        </h1>
       )}
 
       <HeadlineRise from="up">
-        <h1 className="text-center text-5xl max-w-2xl mx-auto font-bold font-namdhinggo">
-          <p>{t("title1")}</p>
-          <p>{t("title2")}</p>
-        </h1>
+        <h2 className="text-center text-5xl max-w-2xl mx-auto font-bold font-namdhinggo">
+          <span className="block">{t("title1")}</span>
+          <span className="block">{t("title2")}</span>
+        </h2>
       </HeadlineRise>
 
       {!startedFromCta ? (
         <>
           <HeadlineRise from="up">
-            <p className="text-center max-w-2xl text-lg my-2 whitespace-pre-line)">
+            <h3 className="text-center max-w-2xl text-lg my-2 whitespace-pre-line)">
               {t("description")}
-            </p>
+            </h3>
           </HeadlineRise>
           <CTAButton
             animate={true}

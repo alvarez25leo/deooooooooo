@@ -48,8 +48,10 @@ export default function FaqSection() {
           <span className="font-semibold">{t("badge")}</span>
         </div>
         <HeadlineRise from="left">
-          <span className="font-bold">{t("title")}</span>
-          <span className="font-extralight">{t("subtitle")}</span>
+          <h2>
+            <span className="font-bold">{t("title")}</span>
+            <span className="font-extralight">{t("subtitle")}</span>
+          </h2>
         </HeadlineRise>
         <HeadlineRise from="left">
           <div className="text-lg font-normal text-gray-600 leading-relaxed mt-6">
